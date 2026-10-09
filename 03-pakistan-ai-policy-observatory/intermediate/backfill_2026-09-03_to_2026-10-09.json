@@ -1,0 +1,726 @@
+{
+  "window": { "from": "2026-09-03", "to": "2026-10-09" },
+  "provenance": "retrospective backfill",
+  "generated": "2026-10-09",
+  "method_note": "Compiled on 2026-10-09 by retrospective web search and direct opening of each cited page; not a live daily briefing. Absence of an item is not evidence that nothing happened. Source type 'official' means the actor's own or a government channel; 'press' covers all news outlets, including the state news agency (APP) and Radio Pakistan. See intermediate/backfill_notes.md.",
+  "events": [
+    {
+      "id": "BF-001",
+      "date": "2026-09-04",
+      "date_precision": "day",
+      "title": "Mari Energies annual report retargets Sky47's Karachi data centre (Indus-1) to 2027",
+      "summary": "Mari Energies' Integrated Annual Report 2026, transmitted to the Pakistan Stock Exchange on 4 September 2026, describes Sky47's Karachi facility as at pre-construction / site-preparation stage with completion targeted for 2027, replacing the September 2026 expectation tracked in the original window.",
+      "verified_facts": "The PSX company page lists 'Transmission of Annual Financial Statements for the Year Ended 2026-06-30' on 4 September 2026. The linked Integrated Annual Report 2026 states that Sky47 is 'advancing development of its second facility, Indus-1, at the Foundation Renewable Technology Zone in Port Qasim, Karachi, with pre-construction activities underway and overall completion targeted for 2027'. A second passage states that for the Karachi data center 'land handover and site preparation' are underway 'and launch targeted by June 2027'. The same report states the Islamabad facility attained Tier III Design Certification from the Uptime Institute and energised co-location data halls.",
+      "source_claims": "Targets and progress descriptions are the company's own statements in its annual report.",
+      "taxonomy": "COMPUTE_CLOUD_DATACENTRE",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "High",
+      "confidence_reason": "Primary company exchange disclosure opened and the relevant passages read directly; the event is the disclosed retargeting, not physical site status.",
+      "institution": "Mari Energies Limited; Sky47",
+      "geography": "Karachi (Port Qasim)",
+      "observatory_refs": ["W006", "BASE-SKY47-20260724-KARAKORAM01"],
+      "sources": [
+        {
+          "url": "https://dps.psx.com.pk/download/document/282238.pdf",
+          "publisher": "Mari Energies Limited via Pakistan Stock Exchange",
+          "title": "Integrated Annual Report 2026 (annual financial statements for year ended 30 June 2026)",
+          "type": "official",
+          "type_detail": "company exchange disclosure",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://dps.psx.com.pk/company/MARI",
+          "publisher": "Pakistan Stock Exchange",
+          "title": "MARI company page — announcements list",
+          "type": "official",
+          "type_detail": "exchange listing page",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Independent evidence of site status; Indus-1 capacity in MW (not stated in the passages read); customers, GPUs, power and cooling; whether the 2027 target holds. No other Mari Energies PSX material-information notice between 3 Sep and 9 Oct concerned Sky47 by title; the 9 Sep and 2/5 Oct notices opened concern a gas well and a board meeting with no price-sensitive announcement.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "BF-002",
+      "date": "2026-09-05",
+      "date_precision": "day",
+      "title": "Punjab inaugurates intelligence fusion centre and e-launches 'AI Hub Punjab'",
+      "summary": "Punjab Chief Minister Maryam Nawaz inaugurated the Provincial Intelligence Fusion and Threat Assessment Center (PIFTAC) in Lahore and e-launched an 'AI Hub Punjab' described as an AI-enabled system issuing digital alerts to district coordination committees.",
+      "verified_facts": "Radio Pakistan (5 Sep 2026) reports the Chief Minister inaugurated PIFTAC and an AI Hub in Lahore. APP (Lahore, 5 Sep) reports the AI-enabled system will 'issue digital alerts to district coordination committees'.",
+      "source_claims": "The Chief Minister said Punjab 'has become the first province in Pakistan to establish an Artificial Intelligence Hub' and that the hub was set up within a few months.",
+      "taxonomy": "AI_GOVERNANCE",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Medium",
+      "confidence_reason": "Two state-media reports of the government's own event; no provincial notification, design document or operating evidence opened.",
+      "institution": "Government of the Punjab (Chief Minister; Home Department)",
+      "geography": "Lahore / Punjab",
+      "sources": [
+        {
+          "url": "https://www.radio.gov.pk/05-09-2026/cm-punjab-inaugurates-provincial-intelligence-fusion-and-threat-assessment-center-in-lahore",
+          "publisher": "Radio Pakistan",
+          "title": "CM Punjab inaugurates Provincial Intelligence Fusion and Threat Assessment Center in Lahore",
+          "type": "press",
+          "type_detail": "state broadcaster",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.app.com.pk/domestic/ai-enabled-intelligence-system-to-strengthen-punjabs-security-responsecm/",
+          "publisher": "Associated Press of Pakistan (APP)",
+          "title": "AI-enabled intelligence system to strengthen Punjab's security response: CM",
+          "type": "press",
+          "type_detail": "state news agency",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Legal basis and operator of the AI Hub; data sources ingested; human review, privacy and oversight safeguards; relationship to the Punjab Office of AI (to be reconciled with the Punjab lane, PB-###); the 'first province' claim is the Chief Minister's and is not independently tested.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "BF-003",
+      "date": "2026-09-01",
+      "date_precision": "month",
+      "title": "PKCERT National Cybersecurity Handbook 2026–27 sets baseline rules for public-sector staff, including AI-tool and cloud use",
+      "summary": "A National Cybersecurity Handbook (2026–27) produced by PKCERT for federal, provincial and public-sector employees circulated in September 2026; it restricts submission of sensitive data to public AI tools and use of unsanctioned cloud services.",
+      "verified_facts": "The handbook PDF (hosted on an FBR download server) states it is 'produced and published by the National Cyber Emergency Response Team of Pakistan (PKCERT)', addresses Federal Government, Provincial Governments and Public Sector Organizations, and translates PISF 2026, the National Cyber Security Policy 2021 and CERT Rules 2023 into practice. It requires authorised AI tools only, warns against submitting classified data to public AI platforms, restricts users to authorised cloud services, and says not to restore services or reconnect affected segments 'until PKCERT issues formal security clearance'. PDF metadata title reads 'Cybersecurity Handbook - Final Draft B - 12 Aug 2026'; creation date 27 Aug 2026. Dawn and The Express Tribune reported it on 19 September 2026.",
+      "source_claims": "Dawn attributes the handbook to PKCERT and the Ministry of IT and Telecommunication; the Tribune names the National CERT and links it to PISF 2026.",
+      "taxonomy": "CYBERSECURITY",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Medium",
+      "confidence_reason": "Document text opened directly, but it was found on an FBR server rather than PKCERT's own site; formal issuance date and binding status are not established.",
+      "institution": "National CERT (PKCERT); MoITT (per Dawn)",
+      "geography": "Federal / Pakistan",
+      "sources": [
+        {
+          "url": "https://download1.fbr.gov.pk/Docs/202694119536714cybersecurityhandbook.pdf",
+          "publisher": "PKCERT (hosted by Federal Board of Revenue)",
+          "title": "National Cybersecurity Handbook (2026–27)",
+          "type": "official",
+          "type_detail": "official guidance text (third-party government host)",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.dawn.com/news/2031013/guidelines-issued-for-officials-to-prevent-cyberattack",
+          "publisher": "Dawn",
+          "title": "Guidelines issued for officials to prevent cyberattack",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://tribune.com.pk/story/2630134/public-servants-told-not-to-feed-sensitive-data-into-ai",
+          "publisher": "The Express Tribune",
+          "title": "Public servants told not to feed sensitive data into AI",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Exact issuance date and issuing instrument; whether the 'Final Draft B' file is the final version; not located on pkcert.gov.pk; enforcement and compliance monitoring.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "BF-004",
+      "date": "2026-09-08",
+      "date_precision": "day",
+      "title": "PTA reports notification of Telecommunication Equipment Standards Regulations (S.R.O. 1110(I)/2026)",
+      "summary": "Press reports of a PTA statement say the Telecommunication Equipment Standards Regulations, 2024 were notified in the Gazette as S.R.O. 1110(I)/2026, making a PTA Certificate of Compliance mandatory before covered telecom equipment is imported, installed or used.",
+      "verified_facts": "Profit (8 Sep 2026) and Daily Times (9 Sep 2026) report the PTA statement, the SRO number and the Certificate of Compliance requirement.",
+      "source_claims": "PTA is reported as saying the rules will improve interoperability, raise service standards and encourage domestic manufacturing.",
+      "taxonomy": "PLATFORM_TELECOM",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Low",
+      "confidence_reason": "Press-only; the Gazette text was not opened and pta.gov.pk refused connections on 2026-10-09.",
+      "institution": "Pakistan Telecommunication Authority",
+      "geography": "Federal / Pakistan",
+      "sources": [
+        {
+          "url": "https://profit.pakistantoday.com.pk/2026/09/08/pta-notifies-mandatory-standards-for-telecom-equipment",
+          "publisher": "Profit by Pakistan Today",
+          "title": "PTA notifies mandatory standards for telecom equipment",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://dailytimes.com.pk/1550073/pta-notifies-telecom-equipment-standards-regulations/",
+          "publisher": "Daily Times",
+          "title": "PTA notifies telecom equipment standards regulations",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Gazette text and notification date; effective date and transition arrangements; scope list of covered equipment; first enforcement actions.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "BF-005",
+      "date": "2026-09-01",
+      "date_precision": "month",
+      "title": "90-day Cybersecurity Strategic Action Plan reported; approval status contested",
+      "summary": "Press reports in mid-September describe a 90-day Cybersecurity Strategic Action Plan prioritising a Federal CERT, provincial CERTs and critical-infrastructure protection; one report says the federal government approved it, another that it was finalised pending approval by the national committee.",
+      "verified_facts": "Daily Times (14 Sep 2026) reports the federal government approved a 90-day plan at the 'second meeting of the National Committee for Information and Communications Security' and directed provinces to speed up CERTs and implement PISF 2026. The News (16 Sep 2026) reports the plan was formulated by the Cyber Security Working Committee, a tier-down committee of NCICS, with actions to be 'initiated within 90 days of approval by NCICS', Federal CERT 40% operational within 365 days, and a Cyber Warfare Escalation Matrix within 90 days.",
+      "source_claims": "Both reports rely on unnamed official sources.",
+      "taxonomy": "CYBERSECURITY",
+      "lifecycle": "CONTRADICTED_OR_UNRESOLVED",
+      "confidence": "Low",
+      "confidence_reason": "Press-only; no official text or meeting record opened; reports differ on whether NCICS approval had occurred.",
+      "institution": "National Committee for Information and Communications Security (NCICS); Cyber Security Working Committee; National CERT",
+      "geography": "Federal / Pakistan",
+      "sources": [
+        {
+          "url": "https://dailytimes.com.pk/1552780/pakistan-accelerates-cybersecurity-measures-amid-rising-threats/",
+          "publisher": "Daily Times",
+          "title": "Pakistan accelerates cybersecurity measures amid rising threats",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.thenews.pk/print/1437661-govt-finalises-90-day-national-cybersecurity-action-plan",
+          "publisher": "The News",
+          "title": "Govt finalises 90-day national cybersecurity action plan",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Official plan text; NCICS meeting date and minutes; whether approval occurred; start date of the 90-day clock; Federal CERT establishment instrument.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "BF-006",
+      "date": "2026-09-12",
+      "date_precision": "day",
+      "title": "Khyber Pakhtunkhwa education department sets up AI and digital unit",
+      "summary": "Khyber Pakhtunkhwa's Elementary and Secondary Education Department set up a seven-member AI and digital body to draft technical frameworks, automate manual workflows and build applications; reports call it an 'AI and Digital Institute' or an 'AI and Digital Governance Unit'.",
+      "verified_facts": "ARY News (12 Sep 2026) reports a seven-member 'AI and Digital Institute' to provide technical frameworks and guidelines. PhoneWorld (last updated 14 Sep 2026) reports a formally notified 'AI and Digital Governance Unit' chaired by the Special Secretary Development, reporting to the education secretary.",
+      "source_claims": "ARY describes it as 'the country's first' such institute.",
+      "taxonomy": "AI_GOVERNANCE",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Low",
+      "confidence_reason": "Press-only; the departmental notification was not located; the body's name differs between reports.",
+      "institution": "Elementary and Secondary Education Department, Khyber Pakhtunkhwa",
+      "geography": "Khyber Pakhtunkhwa",
+      "sources": [
+        {
+          "url": "https://arynews.tv/kp-sets-up-countrys-first-ai-and-digital-institute-to-modernize-education-sector",
+          "publisher": "ARY News",
+          "title": "KP sets up country's first AI and digital institute to modernize education sector",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.phoneworld.com.pk/kp-education-department-ai-digital-governance-unit/",
+          "publisher": "PhoneWorld",
+          "title": "KP Education Department Sets Up AI and Digital Governance Unit to Modernize Schools",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Notification text and date; correct name of the body; budget; data-protection arrangements for student data; relationship to the proposed KP AI Education Authority.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "BF-007",
+      "date": "2026-09-23",
+      "date_precision": "day",
+      "title": "Punjab seeks mobile-service suspension and downgrades around 27 September; PTA says no formal order received",
+      "summary": "Punjab's Home Department asked the federal Interior Ministry to jam or downgrade 2G/3G/4G at named Rawalpindi locations and across Attock district from 27 September; PTA and MoITT were reported as saying no federal direction had been issued.",
+      "verified_facts": "Daily Pakistan (23 Sep 2026) reports the Punjab Home Department's request for 2G/3G/4G jamming at selected Rawalpindi points and downgrades in Attock from 27 September. Digital Pakistan (25 Sep 2026) reports PTA officials saying it 'will act only after receiving formal instructions from the competent federal authorities', that MoITT said the Interior Ministry had issued no direction, and that the Attock request was dated 21 September.",
+      "source_claims": "Daily Pakistan's headline says services 'to be suspended' in Islamabad, Rawalpindi and Attock on 26–27 September, while its body describes a request for downgrading or jamming.",
+      "taxonomy": "PLATFORM_TELECOM",
+      "lifecycle": "CONTRADICTED_OR_UNRESOLVED",
+      "confidence": "Low",
+      "confidence_reason": "Press-only; no Interior Ministry or PTA notice opened; whether any suspension was implemented is not established.",
+      "institution": "Punjab Home Department; Ministry of Interior; PTA",
+      "geography": "Rawalpindi, Attock, Islamabad",
+      "sources": [
+        {
+          "url": "https://en.dailypakistan.com.pk/23-Sep-2026/mobile-services-to-be-suspended-in-islamabad-rawalpindi-attock-on-sept-26-27",
+          "publisher": "Daily Pakistan",
+          "title": "Mobile Services to be suspended in Islamabad, Rawalpindi, Attock on Sept 26-27",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://digitalpakistan.pk/pta-says-no-formal-order-yet-to-suspend-internet/",
+          "publisher": "Digital Pakistan",
+          "title": "PTA Says No Formal Order Yet to Suspend Internet",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Whether the Interior Ministry issued a direction; whether services were suspended or downgraded on 26–27 September and where; legal basis cited. See BF-008 for the separate fibre-cut disruption PTA reported.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "BF-008",
+      "date": "2026-09-28",
+      "date_precision": "day",
+      "title": "PTA attributes twin-city internet disruption to an optical fibre cut; services restored",
+      "summary": "PTA said an internet disruption in parts of Rawalpindi and Islamabad was caused by a cut optical fibre cable in one operator's network that also affected other providers, and later said services were completely restored.",
+      "verified_facts": "The Nation (28 Sep 2026) reports PTA attributing the disruption to 'a cut in an optical fibre cable' with central and southern Pakistan unaffected. Dunya News (updated 28 Sep 2026) reports PTA saying services in Rawalpindi and Islamabad 'have now been completely restored'.",
+      "source_claims": "The cause is PTA's attribution; neither article links the disruption to the suspension request in BF-007.",
+      "taxonomy": "CONNECTIVITY_ENERGY_RESILIENCE",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Low",
+      "confidence_reason": "Press reports of a PTA statement; PTA's own release could not be opened (pta.gov.pk refused connections).",
+      "institution": "Pakistan Telecommunication Authority",
+      "geography": "Rawalpindi / Islamabad",
+      "sources": [
+        {
+          "url": "https://www.nation.com.pk/28-Sep-2026/internet-disrupted-parts-rawalpindi-islamabad",
+          "publisher": "The Nation",
+          "title": "Internet disrupted in parts of Rawalpindi, Islamabad",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://dunyanews.tv/en/Technology/974937-internet-services-fully-restored-in-rawalpindi-islamabad",
+          "publisher": "Dunya News",
+          "title": "Internet services fully restored in Rawalpindi, Islamabad",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Exact start date and duration of the disruption (the opened reports are dated 28 Sep); operator affected; independent measurement; whether any separate government-ordered suspension also occurred.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "BF-009",
+      "date": "2026-09-24",
+      "date_precision": "day",
+      "title": "IT minister inaugurates Huawei's first national spare-parts repair centre for telecom equipment",
+      "summary": "MoITT reports that Federal Minister Shaza Fatima Khawaja inaugurated Huawei's first national-level spare parts repair centre in Islamabad, intended to repair, test and maintain Huawei telecom equipment locally and reduce reliance on overseas repair.",
+      "verified_facts": "MoITT news item dated 24 September 2026 records the inauguration in Islamabad with Huawei Pakistan's CEO attending, and describes repair, testing and maintenance of Huawei telecom equipment nationwide.",
+      "source_claims": "The minister framed it within the 'Digital Nation Pakistan' vision; Huawei described it as building sustainable technical expertise.",
+      "taxonomy": "CONNECTIVITY_ENERGY_RESILIENCE",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "High",
+      "confidence_reason": "Direct ministry release opened; the event is the inauguration, not operating performance.",
+      "institution": "MoITT; Huawei Pakistan",
+      "geography": "Islamabad",
+      "sources": [
+        {
+          "url": "https://www.moitt.gov.pk/NewsDetail/ZDRmYjc5MGUtZDYwYy00MmFmLWEzN2YtNmJjYzU2ZDEwY2M4",
+          "publisher": "Ministry of IT and Telecommunication (MoITT)",
+          "title": "Minister IT Inagurates Huawei's First National-Level Spare Parts Repair Center in Pakistan",
+          "type": "official",
+          "type_detail": "official ministry release",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Investment, staffing and capacity; whether any government incentive or agreement underlies the centre; supply-chain security review.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "BF-010",
+      "date": "2026-09-26",
+      "date_precision": "day",
+      "title": "NADRA releases PakID 5.8.0 with family digital IDs and QR verification",
+      "summary": "NADRA released version 5.8.0 of its PakID app, letting users obtain and share digital IDs of a spouse and eligible children, verify child registration and cancellation certificates by QR code, and complete biometric verification for Hajj/Umrah vaccinations.",
+      "verified_facts": "ARY News (26 Sep 2026) reports the update 'according to a statement issued by NADRA' and lists the three features. Biometric Update (29 Sep 2026) reports the same features and separately reports iris scanning for minors at NADRA counters.",
+      "source_claims": "Feature descriptions are NADRA's statement as relayed by press.",
+      "taxonomy": "DIGITAL_IDENTITY_DPI",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Low",
+      "confidence_reason": "Press relays of a NADRA statement; NADRA's own X post returned HTTP 402 and the Google Play listing did not render.",
+      "institution": "National Database and Registration Authority (NADRA)",
+      "geography": "Federal / Pakistan",
+      "sources": [
+        {
+          "url": "https://arynews.tv/nadra-introduces-new-features-in-updated-pak-id-app",
+          "publisher": "ARY News",
+          "title": "NADRA introduces new features in updated Pak ID app",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.biometricupdate.com/202609/nadra-adds-family-digital-ids-qr-verification-to-pakid-as-iris-use-expands",
+          "publisher": "Biometric Update",
+          "title": "NADRA adds family digital IDs, QR verification to PakID as iris use expands",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "NADRA's own release text; legal basis for family digital IDs; consent, data-sharing and retention terms; security assessment of the app.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "BF-011",
+      "date": "2026-09-28",
+      "date_precision": "day",
+      "title": "Pakistan Digital Authority meeting advances National Digital Master Plan",
+      "summary": "A meeting on the Pakistan Digital Authority chaired by Economic Affairs Minister Ahad Khan Cheema directed sector-wise digitalisation plans with timelines, agreed training with NITB, and sought to place the National Digital Master Plan on the agenda of a Prime Minister–chief ministers meeting.",
+      "verified_facts": "Radio Pakistan (28 Sep 2026) reports Cheema chaired a meeting on the PDA and said the government is advancing a National Digital Master Plan, with discussion of unified patient records. The Nation (29 Sep 2026) lists attendance by the IT minister and PDA chairman, sector plans with 'practical outcomes and realistic timelines', PDA–NITB training cooperation, a call for dedicated AI experts and digitally literate focal persons in ministries, and the plan to seek a place on the PM–chief ministers agenda.",
+      "source_claims": "Cheema said digitalisation and AI-driven transformation 'should deliver tangible outcomes across government'.",
+      "taxonomy": "DIGITAL_IDENTITY_DPI",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Medium",
+      "confidence_reason": "State-broadcaster and press reports agree on the meeting; the Master Plan text and any formal decision record were not opened.",
+      "institution": "Pakistan Digital Authority; Ministry of Economic Affairs; MoITT",
+      "geography": "Islamabad / federal",
+      "sources": [
+        {
+          "url": "https://www.radio.gov.pk/28-09-2026/govt-advancing-national-digital-master-plan-ahad-cheema",
+          "publisher": "Radio Pakistan",
+          "title": "Govt advancing national digital master plan: Ahad Cheema",
+          "type": "press",
+          "type_detail": "state broadcaster",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.nation.com.pk/29-Sep-2026/govt-advancing-national-digital-masterplan-drive-growth-improve-public-services-cheema",
+          "publisher": "The Nation",
+          "title": "Govt advancing National Digital Masterplan to drive growth, improve public services: Cheema",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Master Plan text and approval status; sector plan deliverables and dates; whether it reached the PM–chief ministers agenda.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "BF-012",
+      "date": "2026-09-01",
+      "date_precision": "month",
+      "title": "National CERT directs provincial and sectoral CERTs to operationalise SOCs and connect to national SOC",
+      "summary": "National CERT directed provincial and sectoral CERTs to establish and operationalise Security Operations Centres by November 2026, connect to the National Cyber Security Operations Center and nominate a technical focal person within seven days.",
+      "verified_facts": "PhoneWorld (last updated 29 Sep 2026) reports the directive, citing the CERT Rules, with the November 2026 SOC deadline, the seven-day focal-person requirement and continuous sharing of medium- and high-severity incidents.",
+      "source_claims": "The report characterises the arrangement as a 'coordinated national cybersecurity monitoring network'.",
+      "taxonomy": "CYBERSECURITY",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Low",
+      "confidence_reason": "Single press report opened; directive text and date not located; ProPakistani's report returned HTTP 403.",
+      "institution": "National CERT; provincial and sectoral CERTs",
+      "geography": "Federal and provincial",
+      "sources": [
+        {
+          "url": "https://www.phoneworld.com.pk/pakistan-orders-provincial-and-sectoral-certs-to-activate-security-operations-centers-by-november-2026/",
+          "publisher": "PhoneWorld",
+          "title": "Pakistan Orders Provincial and Sectoral CERTs to Activate Security Operations Centers by November 2026",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Directive text, date and signatory; which CERTs exist and have SOCs; compliance by November 2026.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "BF-013",
+      "date": "2026-10-01",
+      "date_precision": "day",
+      "title": "National CERT advisory NCA-18 on safe and secure use of generative AI",
+      "summary": "National CERT issued Advisory No. 18 on the safe and secure use of generative AI tools, advising organisations to adopt a GenAI acceptable-use policy, an approved AI-tool registry, human review of AI outputs, DLP monitoring of AI interfaces and incident reporting to National CERT.",
+      "verified_facts": "The advisory PDF, reference 'NCA-18.011026 – National CERT Advisory', lists eight 'mandatory security & governance measures' including alignment with the NIST AI RMF and OWASP Top 10 for LLM Applications, and requires reporting of AI-related incidents to National CERT. It is listed as Advisory No 18 on pkcert.gov.pk's advisories page.",
+      "source_claims": "The advisory frames unauthorised 'Shadow AI' as exposing sensitive information, credentials and source code.",
+      "taxonomy": "AI_GOVERNANCE",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "High",
+      "confidence_reason": "Primary advisory text opened. Date inferred from the reference code (NCA-18.011026, matching the NCA-17.240826 / 24 Aug pattern) and PDF creation metadata of 1 Oct 2026; the listing page shows no dates.",
+      "institution": "National CERT (PKCERT)",
+      "geography": "Federal / Pakistan",
+      "sources": [
+        {
+          "url": "https://pkcert.gov.pk/advisory/26/18.pdf",
+          "publisher": "National CERT Pakistan (PKCERT)",
+          "title": "NCA-18: Safe and Secure Use of Generative Artificial Intelligence (GenAI) Tools and Platforms",
+          "type": "official",
+          "type_detail": "official advisory",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://pkcert.gov.pk/advisories.asp",
+          "publisher": "National CERT Pakistan (PKCERT)",
+          "title": "Advisories register (2026)",
+          "type": "official",
+          "type_detail": "official cybersecurity authority register",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Legal force of 'mandatory' language in an advisory; uptake by ministries; relationship to the handbook in BF-003 and to any federal AI-use policy.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "BF-014",
+      "date": "2026-10-01",
+      "date_precision": "day",
+      "title": "PTA tells Islamabad High Court it lacks power to impose age verification or restrict minors' social media use",
+      "summary": "In the Islamabad High Court petition on children's social media use, PTA reported that it has no statutory power to impose mandatory age verification or restrict minors' access, pointing to the future Social Media Protection and Regulatory Authority under the 2025 PECA amendment.",
+      "verified_facts": "Dawn (1 Oct 2026) reports PTA's report to the IHC, filed 'on Thursday', stating it is a statutory regulator limited to powers granted by law, that major platforms operate as unlicensed OTT services, that HTTPS makes single-URL blocking nearly impossible, and asking the court to dismiss relief beyond its mandate.",
+      "source_claims": "PTA's blocking statistics and its account of SMPRA's future role are PTA's claims as reported.",
+      "taxonomy": "PLATFORM_TELECOM",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Low",
+      "confidence_reason": "Single press report of a court filing; the filing and any court order were not opened.",
+      "institution": "PTA; Islamabad High Court",
+      "geography": "Islamabad / federal",
+      "observatory_refs": ["W011", "EVT-PLAT-20260831-IHC-U16"],
+      "sources": [
+        {
+          "url": "https://www.dawn.com/news/2034012/pta-says-it-lacks-authority-to-impose-mandatory-age-verification-or-restrict-social-media-access-for-minors",
+          "publisher": "Dawn",
+          "title": "PTA says it lacks authority to impose mandatory age verification or restrict social media access for minors",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Authenticated filing; petition number; exact filing date (Dawn says Thursday, i.e. 1 Oct); court directions and next hearing; status of SMPRA.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "BF-015",
+      "date": "2026-10-04",
+      "date_precision": "day",
+      "title": "National CERT flags phishing domains impersonating NADRA, FBR, PTA and other agencies",
+      "summary": "National CERT's Threat Intelligence Centre identified suspected phishing domains impersonating federal and provincial bodies, active on 4 October, and advised the public not to share personal information on unauthorised websites.",
+      "verified_facts": "Dawn (6 Oct 2026) reports the domains were active on 4 October and names impersonated bodies including NADRA, FBR, HEC, PTA, FIA, SECP, BISP, the PM's Youth Programme and Punjab Safe Cities.",
+      "source_claims": "The report describes the domains as apparently intended to steal citizens' sensitive information.",
+      "taxonomy": "CYBERSECURITY",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Low",
+      "confidence_reason": "Single press report; the National CERT alert itself was not located on pkcert.gov.pk.",
+      "institution": "National CERT",
+      "geography": "Federal / Pakistan",
+      "sources": [
+        {
+          "url": "https://www.dawn.com/news/2035052",
+          "publisher": "Dawn",
+          "title": "Phishing domains impersonate govt agencies",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "National CERT's own alert text; domain list; takedown status; whether any data was compromised.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "BF-016",
+      "date": "2026-10-05",
+      "date_precision": "day",
+      "title": "Sovereign National AI Infrastructure RFP closes on 5 October after deadline extension",
+      "summary": "The PPRA record for Ignite's 'Sovereign National AI Infrastructure' tender under the National AI Innovation Hub shows proposal submission extended from 21 September to 5 October 2026 and the tender closed; no opening, evaluation or award result is published.",
+      "verified_facts": "PPRA EPMS record TS0000010170E (MoITT / Ignite National Technology Fund, ref. P57167) states 'This tender has closed', closing 'Oct 05, 2026 03:00 PM', opening 03:30 PM, and remarks that 'The date of submission of proposal has been extended from September 21, 2026 to October 5, 2026.' Corrigendum #1 (17 Sep 2026) still lists 21 September. Method: two-stage two-envelope, QCBS; bid security 2,000,000; bid validity 360 days.",
+      "source_claims": "",
+      "taxonomy": "COMPUTE_CLOUD_DATACENTRE",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "High",
+      "confidence_reason": "Official procurement record opened; the event is the closing/extension only, with no award inferred.",
+      "institution": "Ignite National Technology Fund; MoITT",
+      "geography": "Islamabad / national",
+      "observatory_refs": ["W004", "BASE-SOVAI-RFP-20260724"],
+      "sources": [
+        {
+          "url": "https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000010170E",
+          "publisher": "Public Procurement Regulatory Authority (EPMS)",
+          "title": "Sovereign National AI Infrastructure RFP — TS0000010170E",
+          "type": "official",
+          "type_detail": "official procurement record",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Date the extension was issued (not shown on the corrigendum displayed); number of bids; technical evaluation; award; capacity, site, energy and access model.",
+      "provenance": "retrospective backfill"
+    }
+  ],
+  "watchlist_followups": [
+    {
+      "watch_id": "W001",
+      "topic": "PVARA transition deadline",
+      "trigger": "2026-09-05",
+      "trigger_in_window": true,
+      "status": "Partly evidenced",
+      "finding": "PVARA's licensing page on 9 Oct still states that transitional persons had to 'submit an NOC application by September 5, 2026, or cease operations' and lists no licence or NOC grants; it also still refers to licensing 'when full licensing becomes available'. TechJuice reports the PVARA chairman said seventy companies had applied (the page gives only a relative date) and that the NOC is not a licence. No published reasons, decisions or transitional enforcement were found.",
+      "related_event_ids": [],
+      "sources": [
+        {
+          "url": "https://pvara.gov.pk/licensing",
+          "publisher": "Pakistan Virtual Assets Regulatory Authority (PVARA)",
+          "title": "VASP licensing",
+          "type": "official",
+          "type_detail": "official regulator guidance",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.techjuice.pk/pvara-confirms-70-applications-binance-global-exchanges-eye-pakistans-crypto-market/",
+          "publisher": "TechJuice",
+          "title": "PVARA Confirms 70 Applications: Binance, Global Exchanges Eye Pakistan's Crypto Market",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "provenance": "retrospective backfill"
+    },
+    {
+      "watch_id": "W002",
+      "topic": "WHO Balochistan GIS/NEIR RFP",
+      "trigger": "2026-09-06 11:00 PKT",
+      "trigger_in_window": true,
+      "status": "No outcome evidenced as of 2026-10-09",
+      "finding": "The UNGM notice still shows 'Deadline on: 06-Sep-2026 11:00 (GMT 5.00)' and published 28-Aug-2026, retains superseded earlier dates in the body text, and shows no award information.",
+      "related_event_ids": [],
+      "sources": [
+        {
+          "url": "https://www.ungm.org/Public/Notice/310156",
+          "publisher": "UN Global Marketplace / WHO",
+          "title": "RFP EM/PAK — GIS-Enabled Digital EPI Microplanning and NEIR Integration in Baluchistan",
+          "type": "official",
+          "type_detail": "international institution procurement",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "provenance": "retrospective backfill"
+    },
+    {
+      "watch_id": "W003",
+      "topic": "NTC power/resilience procurements",
+      "trigger": "2026-09-10",
+      "trigger_in_window": true,
+      "status": "No outcome evidenced as of 2026-10-09",
+      "finding": "PPRA record TS0000011042E (NTC Peshawar battery banks) shows 'This tender has closed' with closing 10 September 2026 11:00 AM; corrigenda #1 and #2 still list 25 August, so the deadline conflict persists. No evaluation, award, installation or acceptance is shown.",
+      "related_event_ids": [],
+      "sources": [
+        {
+          "url": "https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000011042E",
+          "publisher": "Public Procurement Regulatory Authority (EPMS)",
+          "title": "Replacement of NTC Peshawar transmission-hall battery banks — TS0000011042E",
+          "type": "official",
+          "type_detail": "official procurement record",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "provenance": "retrospective backfill"
+    },
+    {
+      "watch_id": "W004",
+      "topic": "Sovereign National AI Infrastructure RFP",
+      "trigger": "2026-09-21 15:00 PKT",
+      "trigger_in_window": true,
+      "status": "No outcome evidenced as of 2026-10-09",
+      "finding": "Submission was extended to 5 October 2026 (15:00, opening 15:30) and the tender shows as closed (BF-016). No bid-opening record, evaluation, award or contract is published.",
+      "related_event_ids": ["BF-016"],
+      "sources": [
+        {
+          "url": "https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000010170E",
+          "publisher": "Public Procurement Regulatory Authority (EPMS)",
+          "title": "Sovereign National AI Infrastructure RFP — TS0000010170E",
+          "type": "official",
+          "type_detail": "official procurement record",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "provenance": "retrospective backfill"
+    },
+    {
+      "watch_id": "W005",
+      "topic": "State Life Karachi core switches",
+      "trigger": "2026-09-23",
+      "trigger_in_window": true,
+      "status": "No outcome evidenced as of 2026-10-09",
+      "finding": "PPRA record TS0000012358E now shows closing 'October 05, 2026' 11:00 AM and 'This tender has closed'; Corrigendum #1 (22 Sep 2026) lists 23 September, so the record is internally inconsistent. No evaluation, award, delivery or commissioning is shown.",
+      "related_event_ids": [],
+      "sources": [
+        {
+          "url": "https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000012358E",
+          "publisher": "Public Procurement Regulatory Authority (EPMS)",
+          "title": "State Life Karachi data-centre core switches — TS0000012358E",
+          "type": "official",
+          "type_detail": "official procurement record",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "provenance": "retrospective backfill"
+    },
+    {
+      "watch_id": "W006",
+      "topic": "Sky47 Port Qasim expansion",
+      "trigger": "2026-09-30 target",
+      "trigger_in_window": true,
+      "status": "Target superseded",
+      "finding": "Mari Energies' Integrated Annual Report 2026 (on PSX from 4 Sep) places the Karachi facility (Indus-1) at pre-construction / site preparation with completion targeted for 2027 and launch by June 2027 (BF-001). No commissioning evidence exists for the 30 September target.",
+      "related_event_ids": ["BF-001"],
+      "sources": [
+        {
+          "url": "https://dps.psx.com.pk/download/document/282238.pdf",
+          "publisher": "Mari Energies Limited via Pakistan Stock Exchange",
+          "title": "Integrated Annual Report 2026",
+          "type": "official",
+          "type_detail": "company exchange disclosure",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "provenance": "retrospective backfill"
+    },
+    {
+      "watch_id": "W007",
+      "topic": "Google Pakistan invoicing transition",
+      "trigger": "2026-10-01",
+      "trigger_in_window": true,
+      "status": "No outcome evidenced as of 2026-10-09",
+      "finding": "The Google Ads 'Taxes in your country' page as retrieved on 9 Oct (from outside Pakistan) says Pakistani Google Ads contracts are 'registered with Google Asia Pacific Pte. Ltd., Singapore' and cites the 5% withholding on offshore digital services. The 'Google Pakistan (Private) Limited' text recorded on 3 Sep was not visible in this retrieval; the page may vary by locale or account. No local-entity invoice was seen.",
+      "related_event_ids": [],
+      "sources": [
+        {
+          "url": "https://support.google.com/google-ads/answer/2375370?hl=en-GB",
+          "publisher": "Google Ads Help",
+          "title": "Taxes in your country",
+          "type": "official",
+          "type_detail": "direct company operational guidance",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "provenance": "retrospective backfill"
+    },
+    {
+      "watch_id": "W011",
+      "topic": "Under-16 platform proposals",
+      "trigger": "Next court/parliament update",
+      "trigger_in_window": false,
+      "status": "Partly evidenced",
+      "finding": "Event-triggered item with an in-window development: PTA's report to the Islamabad High Court (reported 1 Oct) says it lacks power to impose age verification or restrict minors' access (BF-014). No authenticated order, bill, PTA instrument or Punjab resolution text was opened.",
+      "related_event_ids": ["BF-014"],
+      "sources": [
+        {
+          "url": "https://www.dawn.com/news/2034012/pta-says-it-lacks-authority-to-impose-mandatory-age-verification-or-restrict-social-media-access-for-minors",
+          "publisher": "Dawn",
+          "title": "PTA says it lacks authority to impose mandatory age verification or restrict social media access for minors",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "provenance": "retrospective backfill"
+    }
+  ]
+}

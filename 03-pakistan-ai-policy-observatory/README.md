@@ -1,23 +1,20 @@
-# III — Pakistan’s AI policy is becoming infrastructure. Almost none of it can be shown to run.
+# III — Pakistan AI & tech policy: on paper, and what runs
 
-Project, Meaning, Man and Model. Read it live: https://meaning-man-and-model.vercel.app/pakistan-ai-policy-observatory.html, or open `index.html` in this folder, where the student guide’s data links resolve to the files beside it.
+Project, Meaning, Man and Model. Open [`index.html`](index.html) locally; its data links resolve to the files beside it. The [live entry](https://meaning-man-and-model.vercel.app/pakistan-ai-policy-observatory.html) is a separate publication state.
 
-> **About this folder.** This is a public snapshot of the PDP 2026 research package, taken from its source repository at commit `89632d5`. The source repository is still private, so its README below describes it as private and pre-release. Everything listed below is included here except the source repository's CI workflows (`.github/`) and one unrelated file the audit excluded from the corpus. To rebuild and check the observatory from this folder:
+> **Local living-edition update — publication pending.** This folder stages the 9 October 2026 combined edition from PDP-2026 commit `396630a`. It includes the 51-instrument register, 16 retrospective events, 8 watchlist follow-ups, 8 Punjab events and 7 promises, alongside the unchanged original 52-record / 111-source evidence package. The living update has not been pushed or deployed in this task. Source-repository CI and internal planning files are excluded.
 >
-> ```bash
-> node tools/build_html_report.mjs
-> node tools/verify_outputs.mjs
-> ```
+> Rebuild locally with `node tools/build_html_report.mjs`, run `node tools/verify_outputs.mjs`, then rebuild once more so the page reflects the current check count. Run all tests with `node --test tools/*.test.mjs`. The source edition passed 57 offline output checks and 71 tests. The live URL audit did **not** pass: see the [dated access report](intermediate/living_link_health_2026-10-09.md).
 >
-> Both run offline; all 45 checks pass on this snapshot, and the rebuilt `index.html` is byte-identical to the one committed. Rebuilding the Word report and Excel register needs the Python dependencies in `requirements.txt`, as described below.
+> Only HTML is living. DOCX/XLSX and original-window data remain frozen at 18 Aug–3 Sep 2026. The generator and required living inputs are included; rebuilding this snapshot must reproduce its committed HTML.
 
 ---
 
 # PDP 2026
 
-Source-bounded research on Pakistan's AI policy and digital-infrastructure developments observed between 2026-08-18 and 2026-09-03 UTC.
+Source-bounded research on Pakistan's AI and technology policy: the instruments on paper beside the evidence of what runs. The HTML is a living edition updated through 2026-10-09; the verified monitoring window remains 2026-08-18–2026-09-03 UTC.
 
-This repository remains private as of 2026-09-03. The files below are the candidate publication package, not a live public release.
+The source repository was recorded as private on 2026-09-03. The files below are the candidate publication package, not a live public release.
 
 ## What this project is
 
@@ -41,6 +38,39 @@ This repository remains private as of 2026-09-03. The files below are the candid
 
 Machine-readable evidence, source, exclusion, watchlist, briefing, and coverage registers live under `intermediate/`. Reproducibility and verification utilities live under `tools/`.
 
+## Living edition — 9 October 2026
+
+The combined Entry III adds a searchable **51-instrument register**, **16 retrospective events** from 3 September to 9 October and **8 watchlist follow-ups**, plus a Punjab Office of AI lane with **8 events and 7 promises**. The original evidence ledger and its coverage gaps remain intact. The reading guide explains why an instrument on paper, a reported event, and evidence of delivery are different claims.
+
+| Living input | Boundary |
+| --- | --- |
+| [Register](register/policies.json), [provenance](register/PROVENANCE.md) and [schema](register/content-schema.md) | Byte-identical PakTechPolicy import at commit `0e8c6ea`; changes land upstream first. Legal status was last checked upstream on 25 July 2026, not reverified for this edition. |
+| [Backfill](intermediate/backfill_2026-09-03_to_2026-10-09.json) and [research notes](intermediate/backfill_notes.md) | Retrospective backfill, not continuous monitoring. Nine of sixteen events have Low confidence; blocked sources and coverage limits remain visible. |
+| [Punjab lane](intermediate/punjab_ai_office.json) and [research notes](intermediate/punjab_notes.md) | Press evidence, including state media; official provincial pages were unavailable. Promises retain attribution and separate delivery status. Unverified handles remain unlinked. |
+
+The DOCX and XLSX downloads stay **frozen at the 18 August–3 September edition**. Only the HTML contains these additions. Existing section anchors are preserved; section numerals now run II–XIII beneath the reading guide, so older citations by numeral need their heading checked.
+
+For the living edition, run only the Node commands below from the repository root (Node.js 22 or later; developed locally with Node 24). The second build incorporates the regenerated verification summary:
+
+```bash
+node tools/build_html_report.mjs
+node tools/verify_outputs.mjs
+node tools/build_html_report.mjs
+node --test tools/*.test.mjs
+```
+
+The verifier runs register, backfill and Punjab contracts, validates cross-references, and checks every rendered record anchor, counts, retrospective labels, coverage caveats, month-only dates, unverified disclosures, promise statuses and attribution, and embedded scripts. Negative fixtures exercise these gates. CI runs the entire Node test suite.
+
+For an explicitly requested live audit of the new material:
+
+```bash
+node tools/check_link_health.mjs --living-only --output tmp/link-health/living-2026-10-09.json
+```
+
+The extractor covers primary and secondary register URLs, backfill event and watchlist follow-up sources, Punjab actor/handle URLs, events, promise sources and delivery evidence. It checks each exact living URL once and retains every dataset, record ID and field path in the report (152 unique URLs across 201 citation occurrences in this edition). `--include-living` adds the frozen source register; without either flag, the command audits the original 111 sources. These options use the existing URL safety, DNS/redirect and WAF policy checks. Reachability does not establish source quality, current legal status or delivery; WAF and network failures need review.
+
+All work remains local unless separately approved. Pushing, hosting or deployment, changing visibility, renaming the repository, archival submissions, restarting daily briefs, and rebuilding frozen Office artifacts are separate human gates.
+
 ## For students
 
 Use this repository as an evidence observatory rather than a news feed. Start with the interactive report for orientation, then move into the repository when you need to test a claim, analyse the data, reproduce an artifact, or cite the work. The central reading rule is that verified facts, source claims, lifecycle stage, confidence, and unresolved issues remain separate.
@@ -59,7 +89,8 @@ Use this repository as an evidence observatory rather than a news feed. Start wi
 | [`README.md`](README.md) | Scope, deliverables, build instructions, licensing, and publication gates. |
 | [`intermediate/`](intermediate/) | Canonical reviewed data, source provenance, coverage gaps, exclusions, and reproducibility notes. |
 | [`tools/`](tools/) | Deterministic builders, audits, and verification utilities. |
-| [`outputs/`](outputs/) | Reader-ready DOCX report and XLSX audit workbook. |
+| [`outputs/`](outputs/) | Frozen 18 August–3 September DOCX report and XLSX audit workbook. |
+| [`register/`](register/) | Imported policy instruments, upstream provenance and content contract. |
 | [`CITATION.cff`](CITATION.cff) | Pre-release citation metadata for the monitoring package. |
 
 ### Data access
@@ -87,9 +118,9 @@ Every record keeps these fields distinct:
 - `confidence` attaches to the stated claim, not to eventual delivery.
 - `unresolved_issues` and `forward_implications` remain visible rather than silently harmonized away.
 
-## Rebuild and verify
+## Rebuild the frozen artifacts (separate manual task)
 
-Prerequisites are Node.js 22, Python 3.11+, Pandoc, and native Excel for the workbook formula-cache step. Run from the repository root:
+These commands regenerate the original monitoring package. They are not needed for the living HTML edition above and are outside the current consolidation scope. Prerequisites are Node.js 22 or later, Python 3.11+, Pandoc, and native Excel for the workbook formula-cache step. After approval to rebuild the frozen edition, run from the repository root:
 
 ```bash
 python3 -m venv .venv
@@ -111,7 +142,7 @@ source .venv/bin/activate
 python tools/sanitize_workbook_metadata.py
 node tools/verify_outputs.mjs
 python tools/verify_workbook.py --require-cached-formulas
-node --test tools/link_health.test.mjs
+node --test tools/*.test.mjs
 ```
 
 The workbook is generated with OpenPyXL 3.1.5 and recalculated in native Excel so formula caches can be independently checked. Do not treat a newly generated workbook as complete until the cached-formula verifier passes. The optional `tools/render_workbook_previews.py` visual-QA helper additionally requires Pillow 11.3.0; it is not part of the rebuild or CI gate.
@@ -159,4 +190,8 @@ When the repository is private, these licenses describe intended publication sco
 
 ## Current status
 
-As of 2026-09-03, this repository is a private, locally verifiable publication candidate. It is designed so that publication can be reviewed deliberately rather than inferred from the presence of finished artifacts.
+The consolidated living edition was prepared locally on 2026-10-09. Publication, repository visibility, deployment and scheduled monitoring remain separate approval gates; finished local artifacts do not imply a public release. The DOCX/XLSX and original evidence model retain the frozen 18 August–3 September window.
+
+## Link audit — 9 October 2026
+
+The [complete living-edition audit](intermediate/living_link_health_2026-10-09.md) checked 152 distinct URLs: 123 healthy, 3 allowlisted access-protection responses, 11 HTTP 404s, 12 other HTTP errors and 3 network failures. All failures are in the imported register. The audit returned exit code 1; it is not a clean publication-readiness result. The register remains unchanged pending upstream source review. HTTP access does not establish current legal status or claim accuracy.

@@ -1,0 +1,723 @@
+{
+  "window": {
+    "from": "2026-02-01",
+    "to": "2026-10-09"
+  },
+  "provenance": "retrospective backfill",
+  "generated": "2026-10-09",
+  "method_note": "Compiled on 2026-10-09 by retrospective web search and direct opening of each cited page; not a live briefing. The office's own website and punjab.gov.pk could not be reached, so every source is press (APP and Radio Pakistan are state media, typed 'press'). Promises are attributed claims, not facts. Absence of a report is not evidence that nothing happened. See intermediate/punjab_notes.md.",
+  "actor": {
+    "office": "Office of AI, Government of the Punjab (reported as 'Office of AI Punjab')",
+    "head": {
+      "name": "Ali Mustafa Dar",
+      "role": "Adviser to the Chief Minister of Punjab on Artificial Intelligence and Special Initiatives",
+      "appointed": "2026-02-09",
+      "terms_reported": "Pro bono; provincial cabinet-minister status (Khaleej Times, quoting the notification)",
+      "sources": [
+        {
+          "url": "https://www.geo.tv/latest/649900-ali-dar-appointed-cm-maryams-aide-on-punjab-ai-and-special-initiatives",
+          "publisher": "Geo News",
+          "title": "Ali Dar appointed CM Maryam's aide on Punjab AI and special initiatives",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.khaleejtimes.com/world/asia/pakistan-punjab-cm-maryam-appoints-ali-dar-as-adviser-on-ai-and-special-initiatives",
+          "publisher": "Khaleej Times",
+          "title": "Pakistan: Punjab CM Maryam appoints Ali Dar as adviser on AI and Special Initiatives",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.nation.com.pk/28-Jul-2026/punjab-s-ai-future-begins-people",
+          "publisher": "The Nation",
+          "title": "Punjab's AI Future Begins with People (column by Ali Mustafa Dar)",
+          "type": "press",
+          "type_detail": "signed column by the office's head, published in the press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ]
+    },
+    "establishing_instrument": "Not located. The office is referred to in press reports from March 2026 (PB-003); no notification creating it was found.",
+    "official_website": null,
+    "official_handles": [],
+    "unverified_handles": [
+      {
+        "platform": "X",
+        "handle": "@AIOfficePunjab",
+        "status": "Unverified",
+        "reason": "Seen only in search results; no official government page linking the account was opened, and the account was not read."
+      },
+      {
+        "platform": "LinkedIn",
+        "handle": "alimdar82",
+        "status": "Unverified",
+        "reason": "Seen only in search results; not linked from any official page opened, and not read."
+      }
+    ],
+    "related_backfill_ids": [
+      "BF-002"
+    ],
+    "related_backfill_note": "BF-002 (5 Sep 2026: Chief Minister inaugurates PIFTAC and e-launches 'AI Hub Punjab') stays in the backfill. Its relationship to the Office of AI is not established by any source opened, so it is not repeated here."
+  },
+  "events": [
+    {
+      "id": "PB-001",
+      "date": "2026-02-09",
+      "date_precision": "day",
+      "title": "Ali Mustafa Dar appointed Adviser to the Punjab Chief Minister on Artificial Intelligence and Special Initiatives",
+      "summary": "A Punjab government notification appointed Ali Mustafa Dar as the Chief Minister's Adviser on Artificial Intelligence and Special Initiatives, on a pro bono basis with immediate effect.",
+      "verified_facts": "Geo News (9 Feb 2026) reports the appointment as Adviser to Chief Minister Maryam Nawaz and that the posting is effective immediately per the notification. Khaleej Times (11 Feb 2026) reports the notification was issued under Article 130(11) of the Constitution, quotes it as appointing him 'on pro bono basis with immediate effect', and reports that advisers hold provincial cabinet-minister status. In a signed column in The Nation (28 Jul 2026) Dar writes that in February the Chief Minister entrusted him with leading the Office of AI.",
+      "source_claims": "Geo News describes the appointment as effectively creating a new department for AI-based initiatives; that characterisation is the outlet's.",
+      "taxonomy": "AI_GOVERNANCE",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Low",
+      "confidence_reason": "The notification text itself was not opened; private-press reports only, consistent with each other and with the appointee's own later column.",
+      "institution": "Government of the Punjab (Chief Minister)",
+      "geography": "Lahore / Punjab",
+      "sources": [
+        {
+          "url": "https://www.geo.tv/latest/649900-ali-dar-appointed-cm-maryams-aide-on-punjab-ai-and-special-initiatives",
+          "publisher": "Geo News",
+          "title": "Ali Dar appointed CM Maryam's aide on Punjab AI and special initiatives",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.khaleejtimes.com/world/asia/pakistan-punjab-cm-maryam-appoints-ali-dar-as-adviser-on-ai-and-special-initiatives",
+          "publisher": "Khaleej Times",
+          "title": "Pakistan: Punjab CM Maryam appoints Ali Dar as adviser on AI and Special Initiatives",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.nation.com.pk/28-Jul-2026/punjab-s-ai-future-begins-people",
+          "publisher": "The Nation",
+          "title": "Punjab's AI Future Begins with People (column by Ali Mustafa Dar)",
+          "type": "press",
+          "type_detail": "signed column by the office's head, published in the press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Notification text and number; whether the Office of AI has a separate legal or administrative instrument establishing it (none located); staffing and budget of the office.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "PB-002",
+      "date": "2026-03-12",
+      "date_precision": "day",
+      "title": "Chief Minister approves Punjab's first AI Roadmap with month-by-month 2026 milestones",
+      "summary": "Chief Minister Maryam Nawaz chaired a meeting in Lahore that approved Punjab's first Artificial Intelligence Roadmap, with a 2029 goal and dated 2026 milestones briefed by Adviser Ali Dar; the milestones are tracked as promises PP-001 to PP-007.",
+      "verified_facts": "Radio Pakistan (12 Mar 2026) reports the Chief Minister approved the province's first AI Roadmap, approved an AI Technical Advisory Board, and that the Roadmap Manifesto would launch in the current month and the AI Delivery Unit would be launched internationally in June. The News and The Nation (13 Mar 2026) report Ali Dar briefed the meeting on projections; both attribute the dated milestones to the roadmap's implementation timeline rather than to a named speaker. The News lists March (manifesto), June (AI Delivery Unit), July (AI Governance Policy) and August (Global Tech Partnership and Citizen Portal). The Nation lists the same and adds April (AI taught in 155 more schools, which it attributes to 'officials'), September (Health Board App), October (AI-based smog systems) and November (Kissan AI Board). Sabah News (12 Mar) says Ali Dar 'presented the schedule'.",
+      "source_claims": "Projections attributed to officials: more than 100,000 jobs in three years, a 5-10% rise in provincial GDP and $10-20 billion in foreign exchange; the goal of making Punjab South Asia's leading AI province by 2029.",
+      "taxonomy": "AI_GOVERNANCE",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Medium",
+      "confidence_reason": "State broadcaster report of the government's own meeting, corroborated by two newspapers; the roadmap document itself was not located or opened.",
+      "institution": "Government of the Punjab (Chief Minister; Adviser on AI and Special Initiatives)",
+      "geography": "Lahore / Punjab",
+      "sources": [
+        {
+          "url": "https://www.radio.gov.pk/12-03-2026/cm-punjab-approves-ai-roadmap-for-province",
+          "publisher": "Radio Pakistan",
+          "title": "CM Punjab approves AI Roadmap for province",
+          "type": "press",
+          "type_detail": "state broadcaster",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.thenews.pk/print/1404291",
+          "publisher": "The News",
+          "title": "Maryam okays Punjab's first AI roadmap",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.nation.com.pk/13-Mar-2026/cm-maryam-approves-punjab-s-first-ai-roadmap",
+          "publisher": "The Nation",
+          "title": "CM Maryam approves Punjab's first AI roadmap",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://sabahnews.net/english/news/punjabs-first-artificial-intelligence-roadmap-prepared-maryam-nawaz-approves-it/",
+          "publisher": "Sabah News",
+          "title": "Punjab's first Artificial Intelligence roadmap prepared; Maryam Nawaz approves it",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "The roadmap text has not been published or located; the basis of the economic projections is not stated; membership of the AI Technical Advisory Board is not reported.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "PB-003",
+      "date": "2026-03-20",
+      "date_precision": "day",
+      "title": "Review of 'Office of AI Punjab' reports approval of an AI Delivery Unit and start of work on an AI governance policy",
+      "summary": "A meeting chaired by Senior Provincial Minister Marriyum Aurangzeb reviewed the Office of AI Punjab project; reports say an AI Delivery Unit was approved, the Chief Minister's Office is to become an 'AI Office of CM', and work had begun on an AI governance policy.",
+      "verified_facts": "Dunya News (20 Mar 2026) reports the government 'has also approved the establishment of' an AI Delivery Unit and refers to the 'Office of AI Punjab' project reviewed at a meeting chaired by Marriyum Aurangzeb. 24 News HD (20 Mar 2026) reports the meeting was told 'work has begun on a comprehensive AI governance policy for Punjab' and that it would be implemented with international partners including the UK Foreign, Commonwealth & Development Office.",
+      "source_claims": "That the Chief Minister's Office will be Pakistan's first office run fully through AI is the reports' framing of officials' statements; the FCDO partnership is reported, not confirmed by FCDO.",
+      "taxonomy": "AI_GOVERNANCE",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Low",
+      "confidence_reason": "Two private-press reports dated 20 Mar 2026 (report date; the meeting day is not stated); no official record opened.",
+      "institution": "Government of the Punjab (Senior Minister; Office of AI)",
+      "geography": "Lahore / Punjab",
+      "sources": [
+        {
+          "url": "https://dunyanews.tv/en/Technology/941600-punjab-to-launch-regions-first-aidriven-governance-system-under-mary",
+          "publisher": "Dunya News",
+          "title": "Punjab to launch region's first AI-driven governance system under Maryam Nawaz",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.24newshd.tv/20-Mar-2026/punjab-launch-ai-based-governance-system",
+          "publisher": "24 News HD",
+          "title": "Punjab to launch AI-based governance system",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Meeting date; the approving instrument for the AI Delivery Unit; FCDO's role is unconfirmed by FCDO; no draft governance policy has been published.",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "PB-004",
+      "date": "2026-04-09",
+      "date_precision": "day",
+      "title": "Office of AI and Bank of Punjab sign MoU for a Punjab AI Data Center and Financial Data Warehouse",
+      "summary": "The Punjab Office of AI and the Bank of Punjab signed a memorandum of understanding covering a planned Punjab AI Data Center and Financial Data Warehouse at Nawaz Sharif IT City and AI-based lending tools.",
+      "verified_facts": "Profit (10 Apr 2026) reports the MoU was signed 'on Thursday' (9 Apr 2026) between the government's Office of Artificial Intelligence and the Bank of Punjab, and that a Punjab AI Data Center and a Financial Data Warehouse 'will be established at Nawaz Sharif IT City'. Dunya News (updated 9 Apr 2026) and Digital Pakistan (11 Apr 2026) report the same scope and name Ali Dar as leading the initiative. No report names the individual signatories.",
+      "source_claims": "AI-based credit tools for farmers, SMEs and housing, and more than 100,000 jobs, are officials' stated aims; the 2029 'largest AI-enabled province in South Asia' target is the government's.",
+      "taxonomy": "FUNDING_INVESTMENT_PARTNERSHIP",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Low",
+      "confidence_reason": "Private-press reports only; the MoU text and any Bank of Punjab release were not located.",
+      "institution": "Office of AI, Government of the Punjab; The Bank of Punjab",
+      "geography": "Lahore / Punjab",
+      "sources": [
+        {
+          "url": "https://profit.pakistantoday.com.pk/2026/04/10/punjab-ai-office-bank-of-punjab-ink-mou-to-build-digital-finance-and-data-infrastructure/",
+          "publisher": "Profit by Pakistan Today",
+          "title": "Punjab AI office, Bank of Punjab ink MoU to build digital finance and data infrastructure",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://dunyanews.tv/en/Business/945011-punjab-signs-mou-to-boost-ai-and-digital-growth",
+          "publisher": "Dunya News",
+          "title": "Punjab signs MoU to boost AI and digital growth",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://digitalpakistan.pk/bank-of-punjab-office-of-ai-sign-mou-for-ai-infrastructure/",
+          "publisher": "Digital Pakistan",
+          "title": "Bank of Punjab, Office of AI Sign MoU for AI Infrastructure",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "MoU text, term and signatories; budget, ownership and timeline for the data centre and warehouse; data-protection terms for financial data; relationship to the data centres discussed with Huawei (PB-007).",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "PB-005",
+      "date": "2026-08-10",
+      "date_precision": "day",
+      "title": "Adviser reviews the AI-enabled Delivery Unit, described as still being established",
+      "summary": "Adviser Ali Dar chaired a review of the AI-enabled Delivery Unit's milestones, pilot projects and implementation plans; the report describes the unit as 'being established', after Dar wrote in July that young staff had joined it.",
+      "verified_facts": "The Nation (11 Aug 2026) reports a review session held on Monday (10 Aug 2026), chaired by Ali Dar, on 'the world's first AI-enabled Delivery Unit being established by the Punjab government'. In his column in The Nation (28 Jul 2026), Dar writes that 'a few weeks ago' the office welcomed young talent into the AI-enabled Delivery Unit.",
+      "source_claims": "'World's first' and 'first of its kind globally' are the government's and Dar's own descriptions and are not tested here.",
+      "taxonomy": "PROCUREMENT_PROGRAM_DELIVERY",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Low",
+      "confidence_reason": "Press report plus the head's own signed column; no official description of the unit's mandate, staffing or budget opened.",
+      "institution": "Office of AI / AI-enabled Delivery Unit, Government of the Punjab",
+      "geography": "Lahore / Punjab",
+      "sources": [
+        {
+          "url": "https://www.nation.com.pk/11-Aug-2026/ai-improve-delivery-monitoring-govt-projects-says-ali-dar",
+          "publisher": "The Nation",
+          "title": "AI to improve delivery, monitoring of govt projects, says Ali Dar",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.nation.com.pk/28-Jul-2026/punjab-s-ai-future-begins-people",
+          "publisher": "The Nation",
+          "title": "Punjab's AI Future Begins with People (column by Ali Mustafa Dar)",
+          "type": "press",
+          "type_detail": "signed column by the office's head, published in the press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Unit's legal basis, staffing numbers, budget and pilot projects; whether any international launch took place (see PP-003).",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "PB-006",
+      "date": "2026-08-15",
+      "date_precision": "day",
+      "title": "Chief Minister reviews 'Punjab AI Vision 2029' and the AI Office's first two months; formal launch still pending",
+      "summary": "Chief Minister Maryam Nawaz met Adviser Ali Mustafa Dar on Punjab AI Vision 2029, set the goal of the most AI-enabled province in South Asia by 2029, was briefed on its six pillars, and discussed its formal launch.",
+      "verified_facts": "Radio Pakistan (15 Aug 2026) reports the meeting, the 2029 goal, a briefing on the Vision's 'six basic pillars' and discussion of its 'proper launching'. Pakistan Today (15 Aug 2026) reports a briefing on the 'world's first AI-enabled Delivery Unit established in Punjab' and a review of the AI Office's performance over the past two months. The Nation (16 Aug 2026) reports the meeting prepared for 'the formal launch of the vision' with no date. The Express Tribune (16 Aug 2026) says the vision was at the consultation stage.",
+      "source_claims": "Pakistan Today's headline says the Vision was launched; the body and the other reports describe preparations for a launch. The six pillars are not itemised in any report opened.",
+      "taxonomy": "AI_GOVERNANCE",
+      "lifecycle": "CONTRADICTED_OR_UNRESOLVED",
+      "confidence": "Medium",
+      "confidence_reason": "State broadcaster plus three newspapers agree on the meeting; they differ on whether the Vision was launched and whether the Delivery Unit is established.",
+      "institution": "Government of the Punjab (Chief Minister; Adviser on AI and Special Initiatives)",
+      "geography": "Lahore / Punjab",
+      "sources": [
+        {
+          "url": "https://www.radio.gov.pk/15-08-2026/punjab-cm-sets-2029-target-for-ai-enabled-province",
+          "publisher": "Radio Pakistan",
+          "title": "Punjab CM sets 2029 target for AI-enabled province",
+          "type": "press",
+          "type_detail": "state broadcaster",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.pakistantoday.com.pk/2026/08/15/punjab-sets-2029-target-to-become-south-asias-ai-powerhouse",
+          "publisher": "Pakistan Today",
+          "title": "Punjab launches AI Vision 2029 to become AI powerhouse",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.nation.com.pk/16-Aug-2026/punjab-cm-sets-2029-target-ai-enabled-province",
+          "publisher": "The Nation",
+          "title": "Punjab CM sets 2029 target for AI-enabled province",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://tribune.com.pk/story/2624141/cm-foresees-punjab-as-regional-ai-leader",
+          "publisher": "The Express Tribune",
+          "title": "CM foresees Punjab as regional AI leader",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Whether AI Vision 2029 has been formally launched or published; the six pillars; the AI Governance Policy and Citizen Portal promised for July and August are not mentioned in any report of this meeting (see PP-004, PP-005).",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "PB-007",
+      "date": "2026-08-28",
+      "date_precision": "day",
+      "title": "Chief Minister and Huawei agree to train 1,000 Punjab master trainers; AI Delivery Unit and IT City data centres discussed",
+      "summary": "During the Chief Minister's meeting with senior Huawei officials in China, the two sides agreed to train 1,000 young people from Punjab as Huawei master trainers and discussed data centres at Nawaz Sharif IT City and an AI Delivery Unit.",
+      "verified_facts": "APP (Lahore, 28 Aug 2026) reports Maryam Nawaz met senior Huawei officials in China; the sides 'agreed to train 1,000 young people from Punjab as Huawei master trainers', 300 women trainers are to receive AI training, a proposal for an Artificial Intelligence Delivery Unit was reviewed, data centres at Nawaz Sharif IT City were discussed, and a focal person is to be named. Ali Dar briefed the meeting.",
+      "source_claims": "Ali Dar said Punjab 'had become the first province in Pakistan to establish an AI office' and cited AI use in Safe Cities, agriculture and traffic management; these are his claims. The report gives both 'six data centres, including a sovereign one' and a 'four-tier data centre'.",
+      "taxonomy": "FUNDING_INVESTMENT_PARTNERSHIP",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Low",
+      "confidence_reason": "Single state-agency report; no signed agreement or Huawei statement opened; internal inconsistency on data-centre figures.",
+      "institution": "Government of the Punjab (Chief Minister; Office of AI); Huawei",
+      "geography": "Lahore / Punjab",
+      "sources": [
+        {
+          "url": "https://www.app.com.pk/punjab/punjab-cm-huawei-agree-to-expand-ai-digital-cooperation/",
+          "publisher": "Associated Press of Pakistan (APP)",
+          "title": "Punjab CM, Huawei agree to expand AI, digital cooperation",
+          "type": "press",
+          "type_detail": "state news agency",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Whether a written agreement was signed; meeting date in China (APP dateline 28 Aug); data-centre count, tier and sovereignty; why a Delivery Unit 'proposal' was reviewed after earlier reports said the unit was established (PB-005, PB-006).",
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "PB-008",
+      "date": "2026-09-26",
+      "date_precision": "day",
+      "title": "AI Curriculum and Training Initiative launched to train more than 160,000 teachers",
+      "summary": "An AI Curriculum and Training Initiative to train more than 160,000 teachers was launched in Lahore with the School Education Department, PECTAA, PMIU-PESRP, UNICEF and the Office of AI; Adviser Ali Dar was chief guest.",
+      "verified_facts": "The Nation (27 Sep 2026) reports an inaugural ceremony 'on Saturday' (26 Sep 2026) in Lahore, attended by Ali Dar as chief guest, bringing together the School Education Department, PECTAA, PMIU-PESRP, UNICEF and the Office of AI, with the aim to 'train more than 160,000 teachers'. TechJuice reports the same participants and the 160,000 figure.",
+      "source_claims": "That thousands (TechJuice) or millions (The Nation) of students will benefit is attributed to Ali Dar and the organisers.",
+      "taxonomy": "WORKFORCE_RESEARCH_EDUCATION",
+      "lifecycle": "IN_SPAN_DEVELOPMENT",
+      "confidence": "Low",
+      "confidence_reason": "Private-press reports only; no School Education Department or UNICEF release opened; no schedule or budget published.",
+      "institution": "School Education Department, Punjab; PECTAA; PMIU-PESRP; UNICEF; Office of AI",
+      "geography": "Lahore / Punjab",
+      "sources": [
+        {
+          "url": "https://www.nation.com.pk/27-Sep-2026/ai-curriculum-prepare-punjab-students-future-technologies-says-ali-dar",
+          "publisher": "The Nation",
+          "title": "AI curriculum to prepare Punjab students for future technologies, says Ali Dar",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.techjuice.pk/punjab-to-train-160000-teachers-under-ai-curriculum/",
+          "publisher": "TechJuice",
+          "title": "Punjab to Train 160,000 Teachers Under AI Curriculum",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "unresolved_issues": "Training schedule, phases, budget and delivery partner; how many teachers have been trained; whether the 160,000 covers all public-school teachers; UNICEF's role in its own words.",
+      "provenance": "retrospective backfill"
+    }
+  ],
+  "promises": [
+    {
+      "id": "PP-001",
+      "promise": "The Punjab 'AI Roadmap Manifesto' would be launched in March 2026.",
+      "made_by": "Punjab AI Roadmap implementation timeline, approved by Chief Minister Maryam Nawaz Sharif; The News and The Nation attribute the dates to the timeline, not to a named speaker, and Sabah News reports Adviser Ali Dar 'presented the schedule'",
+      "made_where": "AI Roadmap approval meeting chaired by the Chief Minister, Lahore",
+      "made_on": "2026-03-12",
+      "made_on_precision": "day",
+      "promised_date": "2026-03-01",
+      "promised_date_precision": "month",
+      "status": "Not evidenced as of 2026-10-09",
+      "finding": "No report of a manifesto launch, and no published manifesto text, was found in searches on 2026-10-09. Absence of a report is not proof that nothing was released.",
+      "related_event_ids": [
+        "PB-002"
+      ],
+      "promise_sources": [
+        {
+          "url": "https://www.radio.gov.pk/12-03-2026/cm-punjab-approves-ai-roadmap-for-province",
+          "publisher": "Radio Pakistan",
+          "title": "CM Punjab approves AI Roadmap for province",
+          "type": "press",
+          "type_detail": "state broadcaster",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.nation.com.pk/13-Mar-2026/cm-maryam-approves-punjab-s-first-ai-roadmap",
+          "publisher": "The Nation",
+          "title": "CM Maryam approves Punjab's first AI roadmap",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://sabahnews.net/english/news/punjabs-first-artificial-intelligence-roadmap-prepared-maryam-nawaz-approves-it/",
+          "publisher": "Sabah News",
+          "title": "Punjab's first Artificial Intelligence roadmap prepared; Maryam Nawaz approves it",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "evidence_sources": [],
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "PP-002",
+      "promise": "AI would be taught in 155 more schools from April 2026 (in addition to 100 schools already teaching it).",
+      "made_by": "Officials briefing Chief Minister Maryam Nawaz Sharif at the roadmap approval meeting (The Nation: 'Officials informed the meeting'; Sabah News: 'it was informed'; outlets do not name the speaker)",
+      "made_where": "AI Roadmap approval meeting chaired by the Chief Minister, Lahore",
+      "made_on": "2026-03-12",
+      "made_on_precision": "day",
+      "promised_date": "2026-04-01",
+      "promised_date_precision": "month",
+      "status": "Not evidenced as of 2026-10-09",
+      "finding": "No report confirming AI teaching in 155 additional schools was found. The 26 Sep 2026 teacher-training launch (PB-008) is a different programme and does not evidence this target.",
+      "related_event_ids": [
+        "PB-002"
+      ],
+      "promise_sources": [
+        {
+          "url": "https://www.nation.com.pk/13-Mar-2026/cm-maryam-approves-punjab-s-first-ai-roadmap",
+          "publisher": "The Nation",
+          "title": "CM Maryam approves Punjab's first AI roadmap",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://sabahnews.net/english/news/punjabs-first-artificial-intelligence-roadmap-prepared-maryam-nawaz-approves-it/",
+          "publisher": "Sabah News",
+          "title": "Punjab's first Artificial Intelligence roadmap prepared; Maryam Nawaz approves it",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "evidence_sources": [],
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "PP-003",
+      "promise": "The world's first AI Delivery Unit would be launched internationally in June 2026.",
+      "made_by": "Punjab AI Roadmap implementation timeline, approved by Chief Minister Maryam Nawaz Sharif; The News and The Nation attribute the dates to the timeline, not to a named speaker, and Sabah News reports Adviser Ali Dar 'presented the schedule'",
+      "made_where": "AI Roadmap approval meeting chaired by the Chief Minister, Lahore",
+      "made_on": "2026-03-12",
+      "made_on_precision": "day",
+      "promised_date": "2026-06-01",
+      "promised_date_precision": "month",
+      "status": "Partly evidenced",
+      "finding": "A unit exists in some form: Dar wrote on 28 Jul that young staff had joined it 'a few weeks ago', a 10 Aug review called it 'being established' and a 15 Aug report called it 'established' (PB-005, PB-006). The Nation (2 May), reporting Dar's visit to the Rawalpindi Chamber of Commerce, said the unit was 'expected to be launched next month'. No international launch event was found, and an APP report of 28 Aug says a Delivery Unit 'proposal' was reviewed with Huawei (PB-007).",
+      "related_event_ids": [
+        "PB-002",
+        "PB-003",
+        "PB-005",
+        "PB-006",
+        "PB-007"
+      ],
+      "promise_sources": [
+        {
+          "url": "https://www.radio.gov.pk/12-03-2026/cm-punjab-approves-ai-roadmap-for-province",
+          "publisher": "Radio Pakistan",
+          "title": "CM Punjab approves AI Roadmap for province",
+          "type": "press",
+          "type_detail": "state broadcaster",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.thenews.pk/print/1404291",
+          "publisher": "The News",
+          "title": "Maryam okays Punjab's first AI roadmap",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.nation.com.pk/13-Mar-2026/cm-maryam-approves-punjab-s-first-ai-roadmap",
+          "publisher": "The Nation",
+          "title": "CM Maryam approves Punjab's first AI roadmap",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://sabahnews.net/english/news/punjabs-first-artificial-intelligence-roadmap-prepared-maryam-nawaz-approves-it/",
+          "publisher": "Sabah News",
+          "title": "Punjab's first Artificial Intelligence roadmap prepared; Maryam Nawaz approves it",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "evidence_sources": [
+        {
+          "url": "https://www.nation.com.pk/28-Jul-2026/punjab-s-ai-future-begins-people",
+          "publisher": "The Nation",
+          "title": "Punjab's AI Future Begins with People (column by Ali Mustafa Dar)",
+          "type": "press",
+          "type_detail": "signed column by the office's head, published in the press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.nation.com.pk/11-Aug-2026/ai-improve-delivery-monitoring-govt-projects-says-ali-dar",
+          "publisher": "The Nation",
+          "title": "AI to improve delivery, monitoring of govt projects, says Ali Dar",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.pakistantoday.com.pk/2026/08/15/punjab-sets-2029-target-to-become-south-asias-ai-powerhouse",
+          "publisher": "Pakistan Today",
+          "title": "Punjab launches AI Vision 2029 to become AI powerhouse",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.nation.com.pk/02-May-2026/ali-mustafa-dar-announces-ai-delivery-unit-economic-zones-rawalpindi-rcci-visit",
+          "publisher": "The Nation",
+          "title": "Ali Mustafa Dar announces AI Delivery Unit, economic zones for Rawalpindi during RCCI visit",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "PP-004",
+      "promise": "An AI Governance Policy would be introduced in July 2026.",
+      "made_by": "Punjab AI Roadmap implementation timeline, approved by Chief Minister Maryam Nawaz Sharif; The News and The Nation attribute the dates to the timeline, not to a named speaker, and Sabah News reports Adviser Ali Dar 'presented the schedule'",
+      "made_where": "AI Roadmap approval meeting chaired by the Chief Minister, Lahore",
+      "made_on": "2026-03-12",
+      "made_on_precision": "day",
+      "promised_date": "2026-07-01",
+      "promised_date_precision": "month",
+      "status": "Not evidenced as of 2026-10-09",
+      "finding": "On 20 Mar 2026 a meeting was told work had begun on a comprehensive AI governance policy (PB-003). No draft, approval, notification or launch was found by 9 Oct, and reports of the 15 Aug Vision 2029 review do not mention it.",
+      "related_event_ids": [
+        "PB-002",
+        "PB-003",
+        "PB-006"
+      ],
+      "promise_sources": [
+        {
+          "url": "https://www.thenews.pk/print/1404291",
+          "publisher": "The News",
+          "title": "Maryam okays Punjab's first AI roadmap",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.nation.com.pk/13-Mar-2026/cm-maryam-approves-punjab-s-first-ai-roadmap",
+          "publisher": "The Nation",
+          "title": "CM Maryam approves Punjab's first AI roadmap",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://sabahnews.net/english/news/punjabs-first-artificial-intelligence-roadmap-prepared-maryam-nawaz-approves-it/",
+          "publisher": "Sabah News",
+          "title": "Punjab's first Artificial Intelligence roadmap prepared; Maryam Nawaz approves it",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "evidence_sources": [],
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "PP-005",
+      "promise": "A Global Tech Partnership and a Citizen Portal would be launched in August 2026, to coincide with Independence Day.",
+      "made_by": "Punjab AI Roadmap implementation timeline, approved by Chief Minister Maryam Nawaz Sharif; The News and The Nation attribute the dates to the timeline, not to a named speaker, and Sabah News reports Adviser Ali Dar 'presented the schedule'",
+      "made_where": "AI Roadmap approval meeting chaired by the Chief Minister, Lahore",
+      "made_on": "2026-03-12",
+      "made_on_precision": "day",
+      "promised_date": "2026-08-01",
+      "promised_date_precision": "month",
+      "status": "Not evidenced as of 2026-10-09",
+      "finding": "No launch report or portal was found. Reports of the 15 Aug 2026 Vision 2029 meeting mention neither (PB-006). A TechInsights article written in March used the past tense for this milestone but was describing the schedule, so it is not counted as evidence.",
+      "related_event_ids": [
+        "PB-002",
+        "PB-006"
+      ],
+      "promise_sources": [
+        {
+          "url": "https://www.thenews.pk/print/1404291",
+          "publisher": "The News",
+          "title": "Maryam okays Punjab's first AI roadmap",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://www.nation.com.pk/13-Mar-2026/cm-maryam-approves-punjab-s-first-ai-roadmap",
+          "publisher": "The Nation",
+          "title": "CM Maryam approves Punjab's first AI roadmap",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://sabahnews.net/english/news/punjabs-first-artificial-intelligence-roadmap-prepared-maryam-nawaz-approves-it/",
+          "publisher": "Sabah News",
+          "title": "Punjab's first Artificial Intelligence roadmap prepared; Maryam Nawaz approves it",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "evidence_sources": [],
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "PP-006",
+      "promise": "A Health Board App would be introduced in September 2026.",
+      "made_by": "Punjab AI Roadmap implementation timeline, approved by Chief Minister Maryam Nawaz Sharif; The News and The Nation attribute the dates to the timeline, not to a named speaker, and Sabah News reports Adviser Ali Dar 'presented the schedule'",
+      "made_where": "AI Roadmap approval meeting chaired by the Chief Minister, Lahore",
+      "made_on": "2026-03-12",
+      "made_on_precision": "day",
+      "promised_date": "2026-09-01",
+      "promised_date_precision": "month",
+      "status": "Not evidenced as of 2026-10-09",
+      "finding": "No report of a Health Board App launch was found.",
+      "related_event_ids": [
+        "PB-002"
+      ],
+      "promise_sources": [
+        {
+          "url": "https://www.nation.com.pk/13-Mar-2026/cm-maryam-approves-punjab-s-first-ai-roadmap",
+          "publisher": "The Nation",
+          "title": "CM Maryam approves Punjab's first AI roadmap",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://sabahnews.net/english/news/punjabs-first-artificial-intelligence-roadmap-prepared-maryam-nawaz-approves-it/",
+          "publisher": "Sabah News",
+          "title": "Punjab's first Artificial Intelligence roadmap prepared; Maryam Nawaz approves it",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "evidence_sources": [],
+      "provenance": "retrospective backfill"
+    },
+    {
+      "id": "PP-007",
+      "promise": "AI-based smog monitoring and mitigation systems would be integrated in October 2026 (Sabah: the Smog Program and Smog Bot connected with AI).",
+      "made_by": "Punjab AI Roadmap implementation timeline, approved by Chief Minister Maryam Nawaz Sharif; The News and The Nation attribute the dates to the timeline, not to a named speaker, and Sabah News reports Adviser Ali Dar 'presented the schedule'",
+      "made_where": "AI Roadmap approval meeting chaired by the Chief Minister, Lahore",
+      "made_on": "2026-03-12",
+      "made_on_precision": "day",
+      "promised_date": "2026-10-01",
+      "promised_date_precision": "month",
+      "status": "Not evidenced as of 2026-10-09",
+      "finding": "The promised month was still running on 9 Oct 2026. No report of the roadmap's AI smog integration was found up to that date.",
+      "related_event_ids": [
+        "PB-002"
+      ],
+      "promise_sources": [
+        {
+          "url": "https://www.nation.com.pk/13-Mar-2026/cm-maryam-approves-punjab-s-first-ai-roadmap",
+          "publisher": "The Nation",
+          "title": "CM Maryam approves Punjab's first AI roadmap",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        },
+        {
+          "url": "https://sabahnews.net/english/news/punjabs-first-artificial-intelligence-roadmap-prepared-maryam-nawaz-approves-it/",
+          "publisher": "Sabah News",
+          "title": "Punjab's first Artificial Intelligence roadmap prepared; Maryam Nawaz approves it",
+          "type": "press",
+          "access_date": "2026-10-09",
+          "opened": true
+        }
+      ],
+      "evidence_sources": [],
+      "provenance": "retrospective backfill"
+    }
+  ]
+}

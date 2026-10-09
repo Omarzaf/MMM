@@ -497,8 +497,7 @@ export async function runLinkHealthCheck(options = {}) {
   const datasetPath = path.isAbsolute(policy.dataset_path)
     ? policy.dataset_path
     : path.join(ROOT, policy.dataset_path);
-  const dataset = options.dataset ?? (await loadDataset(datasetPath));
-  const sources = collectSources(dataset);
+  const sources = options.sources ?? collectSources(options.dataset ?? (await loadDataset(datasetPath)));
   const concurrency = options.concurrency ?? policy.default_concurrency;
   const timeoutMs = options.timeoutMs ?? policy.default_timeout_ms;
   const maxRedirects = options.maxRedirects ?? policy.max_redirects;
@@ -530,6 +529,7 @@ export async function runLinkHealthCheck(options = {}) {
       url: source.url,
       publisher: source.publisher,
       document_title: source.document_title,
+      ...(source.references ? { references: source.references } : {}),
       final_url: probe.finalUrl || source.url,
       status: probe.status,
       redirects: probe.redirects,

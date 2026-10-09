@@ -1,0 +1,3603 @@
+{
+  "summary": {
+    "checked_at_utc": "2026-10-09T20:53:06.844Z",
+    "source_count": 152,
+    "healthy": 123,
+    "allowlisted_waf": 3,
+    "hard_broken": 11,
+    "http_error": 12,
+    "transient_network": 3
+  },
+  "results": [
+    {
+      "source_id": "LIVING-81ef6950aebb",
+      "url": "https://www.moitt.gov.pk/SiteImage/Policies/Data%20Governance%20Policy%20June%202026.pdf",
+      "publisher": "Ministry of Information Technology and Telecommunication",
+      "document_title": "Data Governance Policy 2026",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "data-governance-policy-2026-draft",
+          "field_path": "[0].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.moitt.gov.pk/SiteImage/Policies/Data%20Governance%20Policy%20June%202026.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-848487471568",
+      "url": "https://www.moitt.gov.pk/Policies",
+      "publisher": "Ministry of Information Technology and Telecommunication",
+      "document_title": "Data Governance Policy 2026",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "data-governance-policy-2026-draft",
+          "field_path": "[0].secondary_sources[0]"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "national-ai-policy-2025",
+          "field_path": "[3].secondary_sources[0]"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "national-semiconductor-policy-2024-draft",
+          "field_path": "[6].secondary_sources[0]"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "cloud-services-procurement-framework-2024",
+          "field_path": "[7].secondary_sources[0]"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "cloud-service-provider-accreditation-criteria-2024",
+          "field_path": "[8].secondary_sources[0]"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "pakistan-cloud-first-policy-2022",
+          "field_path": "[18].secondary_sources[0]"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "5g-strategic-plan-policy-guidelines-2021-draft",
+          "field_path": "[20].secondary_sources[0]"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "national-broadband-policy-2021-draft",
+          "field_path": "[21].secondary_sources[0]"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "5g-readiness-plan-2021-draft",
+          "field_path": "[24].secondary_sources[0]"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "digital-pakistan-policy-2018",
+          "field_path": "[37].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://www.moitt.gov.pk/Policies",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-09436663f1b2",
+      "url": "https://standards.pda.gov.pk/dnp-d.002ra.html",
+      "publisher": "Pakistan Digital Authority",
+      "document_title": "WASL — Pakistan National Data Exchange Layer: Reference Architecture",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "wasl-reference-architecture-2026",
+          "field_path": "[1].primary_source_url"
+        }
+      ],
+      "final_url": "https://standards.pda.gov.pk/dnp-d.002ra",
+      "status": 404,
+      "redirects": 2,
+      "error_code": null,
+      "error_message": null,
+      "category": "hard-broken",
+      "ok": false,
+      "reason": "Received 404; allowlist does not override hard-broken statuses.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-6d60cd3fe2af",
+      "url": "https://standards.pda.gov.pk/",
+      "publisher": "Pakistan Digital Authority",
+      "document_title": "WASL — Pakistan National Data Exchange Layer: Reference Architecture",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "wasl-reference-architecture-2026",
+          "field_path": "[1].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://standards.pda.gov.pk/",
+      "status": 403,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "http-error",
+      "ok": false,
+      "reason": "Received unexpected HTTP status 403.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-7f63ad19de9d",
+      "url": "https://pkcert.gov.pk/uploads/2026/03/PISF-Merged-Version.pdf",
+      "publisher": "National Cyber Emergency Response Team",
+      "document_title": "Pakistan Information Security Framework",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "pakistan-information-security-framework-2026",
+          "field_path": "[2].primary_source_url"
+        }
+      ],
+      "final_url": "https://pkcert.gov.pk/uploads/2026/03/PISF-Merged-Version.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-db3581fbd4ae",
+      "url": "https://www.moitt.gov.pk/SiteImage/Policies/National%20AI%20Policy.pdf",
+      "publisher": "Ministry of Information Technology and Telecommunication",
+      "document_title": "National Artificial Intelligence Policy",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "national-ai-policy-2025",
+          "field_path": "[3].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.moitt.gov.pk/SiteImage/Policies/National%20AI%20Policy.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-a94182fc8346",
+      "url": "https://www.moitt.gov.pk/SliderDetail/NWIyMzEwYzktYTIwYy00ZTk0LWI5ODUtYjg5NjZmYTYyMTg2",
+      "publisher": "Ministry of Information Technology and Telecommunication",
+      "document_title": "National Artificial Intelligence Policy",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "national-ai-policy-2025",
+          "field_path": "[3].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://www.moitt.gov.pk/SliderDetail/NWIyMzEwYzktYTIwYy00ZTk0LWI5ODUtYjg5NjZmYTYyMTg2",
+      "status": 500,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "http-error",
+      "ok": false,
+      "reason": "Received unexpected HTTP status 500.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-24a0baca1675",
+      "url": "https://na.gov.pk/uploads/documents/679b239e8d57f_451.pdf",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Digital Nation Pakistan Act, 2025",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "digital-nation-pakistan-act-2025",
+          "field_path": "[4].primary_source_url"
+        }
+      ],
+      "final_url": "https://na.gov.pk/uploads/documents/679b239e8d57f_451.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-535c9aa67efc",
+      "url": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2Npa5praQ%3D%3D-sg-jjjjjjjjjjjjj",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Digital Nation Pakistan Act, 2025",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "digital-nation-pakistan-act-2025",
+          "field_path": "[4].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2Npa5praQ%3D%3D-sg-jjjjjjjjjjjjj",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-7bbc24e0dd39",
+      "url": "https://na.gov.pk/uploads/documents/679b243193585_457.pdf",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Prevention of Electronic Crimes (Amendment) Act, 2025",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "peca-amendment-2025",
+          "field_path": "[5].primary_source_url"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "peca-2016",
+          "field_path": "[40].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://na.gov.pk/uploads/documents/679b243193585_457.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-b0666ee6094b",
+      "url": "https://pakistancode.gov.pk/pdffiles/administrator6a061efe0ed5bd153fa8b79b8eb4cba7.pdf",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Prevention of Electronic Crimes (Amendment) Act, 2025",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "peca-amendment-2025",
+          "field_path": "[5].secondary_sources[0]"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "criminal-laws-amendment-2023",
+          "field_path": "[10].secondary_sources[1]"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "peca-2016",
+          "field_path": "[40].primary_source_url"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "electronic-transactions-ordinance-2002",
+          "field_path": "[48].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://pakistancode.gov.pk/pdffiles/administrator6a061efe0ed5bd153fa8b79b8eb4cba7.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-ffbffef331d5",
+      "url": "https://na.gov.pk/en/print_act.php",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Prevention of Electronic Crimes (Amendment) Act, 2025",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "peca-amendment-2025",
+          "field_path": "[5].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://na.gov.pk/en/print_act.php",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-8cb7b1ec8fcc",
+      "url": "https://www.moitt.gov.pk/SiteImage/Policies/Semiconuctor%20Policy.pdf",
+      "publisher": "Ministry of Information Technology and Telecommunication",
+      "document_title": "Draft Semiconductor Policy and Action Plan",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "national-semiconductor-policy-2024-draft",
+          "field_path": "[6].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.moitt.gov.pk/SiteImage/Policies/Semiconuctor%20Policy.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-b9ceab32912f",
+      "url": "https://www.moitt.gov.pk/SiteImage/Policies/SBD_Cloud%20Procurement_PPRA_MOITT.pdf",
+      "publisher": "Public Procurement Regulatory Authority and Ministry of Information Technology and Telecommunication",
+      "document_title": "Standard Bidding Document/Procurement Framework for Cloud Services",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "cloud-services-procurement-framework-2024",
+          "field_path": "[7].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.moitt.gov.pk/SiteImage/Policies/SBD_Cloud%20Procurement_PPRA_MOITT.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-4798e7ba4291",
+      "url": "https://www.ppra.org.pk/sbd.asp",
+      "publisher": "Public Procurement Regulatory Authority and Ministry of Information Technology and Telecommunication",
+      "document_title": "Standard Bidding Document/Procurement Framework for Cloud Services",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "cloud-services-procurement-framework-2024",
+          "field_path": "[7].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://ppra.gov.pk/",
+      "status": 200,
+      "redirects": 1,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-1c382a6b7b6f",
+      "url": "https://www.moitt.gov.pk/SiteImage/Policies/AccreditationCriteriaCSP.pdf",
+      "publisher": "Interim Cloud Office, Ministry of Information Technology and Telecommunication",
+      "document_title": "Accreditation Criteria for Cloud Service Providers",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "cloud-service-provider-accreditation-criteria-2024",
+          "field_path": "[8].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.moitt.gov.pk/SiteImage/Policies/AccreditationCriteriaCSP.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-7bba36db36b0",
+      "url": "https://pkcert.gov.pk/uploads/2023/10/GAZETTE-CERT-Rules-2023.pdf",
+      "publisher": "Federal Government of Pakistan",
+      "document_title": "Computer Emergency Response Team Rules, 2023",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "computer-emergency-response-team-rules-2023",
+          "field_path": "[9].primary_source_url"
+        }
+      ],
+      "final_url": "https://pkcert.gov.pk/uploads/2023/10/GAZETTE-CERT-Rules-2023.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-2dd4712d8029",
+      "url": "https://na.gov.pk/uploads/documents/64f840c325916_768.pdf",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Criminal Laws (Amendment) Act, 2023",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "criminal-laws-amendment-2023",
+          "field_path": "[10].primary_source_url"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "peca-2016",
+          "field_path": "[40].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://na.gov.pk/uploads/documents/64f840c325916_768.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-353f726286f4",
+      "url": "https://senate.gov.pk/en/pbna.php?catid=186&cattitle=Bills&leftcatid=278&subcatid=276",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Criminal Laws (Amendment) Act, 2023",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "criminal-laws-amendment-2023",
+          "field_path": "[10].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://senate.gov.pk/en/pbna.php?catid=186&cattitle=Bills&leftcatid=278&subcatid=276",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-c8da13ccc185",
+      "url": "https://pkcert.gov.pk/uploads/2024/07/public_pss_crypto_guidebook_01-03-2024.pdf",
+      "publisher": "Pakistan Standards and Quality Control Authority",
+      "document_title": "Pakistan Security Standard for Cryptographic & IT Security Devices — Cryptographic Security Guide Book",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "pakistan-security-standard-cryptographic-guidebook-2023",
+          "field_path": "[11].primary_source_url"
+        }
+      ],
+      "final_url": "https://pkcert.gov.pk/uploads/2024/07/public_pss_crypto_guidebook_01-03-2024.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-a9fae9a5682d",
+      "url": "https://pkcert.gov.pk/uploads/2024/07/public_pss_itsec_guidebook_01-03-2024.pdf",
+      "publisher": "Pakistan Standards and Quality Control Authority",
+      "document_title": "Pakistan Security Standard for Cryptographic & IT Security Devices — IT Security Guide Book",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "pakistan-security-standard-itsec-guidebook-2023",
+          "field_path": "[12].primary_source_url"
+        }
+      ],
+      "final_url": "https://pkcert.gov.pk/uploads/2024/07/public_pss_itsec_guidebook_01-03-2024.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-a5519169fbd8",
+      "url": "https://moitt.gov.pk/SiteImage/Misc/files/Final%20Draft%20Personal%20Data%20Protection%20Bill%20May%202023.pdf",
+      "publisher": "Ministry of Information Technology and Telecommunication",
+      "document_title": "Personal Data Protection Bill, 2023",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "personal-data-protection-bill-2023",
+          "field_path": "[13].primary_source_url"
+        }
+      ],
+      "final_url": "https://moitt.gov.pk/SiteImage/Misc/files/Final%20Draft%20Personal%20Data%20Protection%20Bill%20May%202023.pdf",
+      "status": 404,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "hard-broken",
+      "ok": false,
+      "reason": "Received 404; allowlist does not override hard-broken statuses.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-8db53e000c0c",
+      "url": "https://moitt.gov.pk/Detail/YjVmNzU0MWMtYzBkMC00Yjg5LTk1ODktOTJiODYzZTY5ZWRk",
+      "publisher": "Ministry of Information Technology and Telecommunication",
+      "document_title": "Personal Data Protection Bill, 2023",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "personal-data-protection-bill-2023",
+          "field_path": "[13].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://moitt.gov.pk/Detail/YjVmNzU0MWMtYzBkMC00Yjg5LTk1ODktOTJiODYzZTY5ZWRk",
+      "status": 500,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "http-error",
+      "ok": false,
+      "reason": "Received unexpected HTTP status 500.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-921067db4239",
+      "url": "https://www.usf.org.pk/storage/rules-policies/1744350850-usf-rules-ammendments-2023pdf.pdf",
+      "publisher": "Federal Government of Pakistan",
+      "document_title": "USF Rules Amendments 2023",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "universal-service-fund-amendment-rules-2023",
+          "field_path": "[14].primary_source_url"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "universal-service-fund-rules-2006",
+          "field_path": "[47].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://www.usf.org.pk/storage/rules-policies/1744350850-usf-rules-ammendments-2023pdf.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-14cdb29cd5f7",
+      "url": "https://www.usf.org.pk/rules-policies-guidelines",
+      "publisher": "Federal Government of Pakistan",
+      "document_title": "USF Rules Amendments 2023",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "universal-service-fund-amendment-rules-2023",
+          "field_path": "[14].secondary_sources[0]"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "universal-service-fund-rules-2006",
+          "field_path": "[47].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://www.usf.org.pk/rules-policies-guidelines",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-d26103ad561f",
+      "url": "https://www.usf.org.pk/storage/publications/1731922213-universal-service-fund-usf-annual-report-2023-2024-1o1-compressedpdf.pdf",
+      "publisher": "Federal Government of Pakistan",
+      "document_title": "USF Rules Amendments 2023",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "universal-service-fund-amendment-rules-2023",
+          "field_path": "[14].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://www.usf.org.pk/storage/publications/1731922213-universal-service-fund-usf-annual-report-2023-2024-1o1-compressedpdf.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-89bde4b55461",
+      "url": "https://www.sbp.org.pk/circulars/bprd-circular-no-01-of-2023",
+      "publisher": "State Bank of Pakistan",
+      "document_title": "Framework on Outsourcing to Cloud Service Providers",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "sbp-cloud-outsourcing-framework-2023",
+          "field_path": "[15].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.sbp.org.pk/circulars/bprd-circular-no-01-of-2023",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-528b6ecaf535",
+      "url": "https://www.sbp.org.pk/assets/documents/circulars/C1-Annix-A.pdf",
+      "publisher": "State Bank of Pakistan",
+      "document_title": "Framework on Outsourcing to Cloud Service Providers",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "sbp-cloud-outsourcing-framework-2023",
+          "field_path": "[15].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://www.sbp.org.pk/assets/documents/circulars/C1-Annix-A.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-5f515f037fd5",
+      "url": "https://tdap.gov.pk/wp-content/uploads/2022/08/Software-Development-Export-Strategy-Pakistan-3_web.pdf",
+      "publisher": "Ministry of Commerce",
+      "document_title": "Pakistan Export Strategy 2023–2027: Software Development",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "software-development-export-strategy-2023-2027",
+          "field_path": "[16].primary_source_url"
+        }
+      ],
+      "final_url": "https://tdap.gov.pk/wp-content/uploads/2022/08/Software-Development-Export-Strategy-Pakistan-3_web.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-846186220fea",
+      "url": "https://www.commerce.gov.pk/remit/",
+      "publisher": "Ministry of Commerce",
+      "document_title": "Pakistan Export Strategy 2023–2027: Software Development",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "software-development-export-strategy-2023-2027",
+          "field_path": "[16].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://www.commerce.gov.pk/remit/",
+      "status": 403,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "http-error",
+      "ok": false,
+      "reason": "Received unexpected HTTP status 403.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-7febc4bd01f7",
+      "url": "https://www.commerce.gov.pk/wp-content/uploads/2024/05/Software-Development-Export-Strategy-Pakistan-3_web-1.pdf",
+      "publisher": "Ministry of Commerce",
+      "document_title": "Pakistan Export Strategy 2023–2027: Software Development",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "software-development-export-strategy-2023-2027",
+          "field_path": "[16].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://www.commerce.gov.pk/wp-content/uploads/2024/05/Software-Development-Export-Strategy-Pakistan-3_web-1.pdf",
+      "status": 403,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "http-error",
+      "ok": false,
+      "reason": "Received unexpected HTTP status 403.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-c1ed29fc2106",
+      "url": "https://ntcert.pta.gov.pk/sops/national_cs_framework_for_telecom_07-07-2022.pdf",
+      "publisher": "Pakistan Telecommunication Authority",
+      "document_title": "National Cyber Security Framework for Telecom — Assessment Criteria & Guidelines",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "national-cyber-security-framework-for-telecom-2022",
+          "field_path": "[17].primary_source_url"
+        }
+      ],
+      "final_url": "https://ntcert.pta.gov.pk/sops/national_cs_framework_for_telecom_07-07-2022.pdf",
+      "status": null,
+      "redirects": 0,
+      "error_code": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+      "error_message": "unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
+      "category": "transient-network",
+      "ok": false,
+      "reason": "Network failure: UNABLE_TO_VERIFY_LEAF_SIGNATURE.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-f3647ea2c590",
+      "url": "https://www.moitt.gov.pk/SiteImage/Policies/Pakistan%20Cloud%20First%20Policy-Final-25-02-2022%20%281%29.pdf",
+      "publisher": "Ministry of Information Technology and Telecommunication",
+      "document_title": "Pakistan Cloud First Policy",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "pakistan-cloud-first-policy-2022",
+          "field_path": "[18].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.moitt.gov.pk/SiteImage/Policies/Pakistan%20Cloud%20First%20Policy-Final-25-02-2022%20%281%29.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-45ec55700f50",
+      "url": "https://www.sbp.org.pk/circulars/bprd-circular-no-01-of-2022",
+      "publisher": "State Bank of Pakistan",
+      "document_title": "Licensing and Regulatory Framework for Digital Banks",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "digital-banks-framework-2022",
+          "field_path": "[19].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.sbp.org.pk/circulars/bprd-circular-no-01-of-2022",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-e7e754c14dd3",
+      "url": "https://www.sbp.org.pk/bprd/2022/C1-Annex.pdf",
+      "publisher": "State Bank of Pakistan",
+      "document_title": "Licensing and Regulatory Framework for Digital Banks",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "digital-banks-framework-2022",
+          "field_path": "[19].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://www.sbp.org.pk/circulars/bprd-circular-no-01-of-2022",
+      "status": 200,
+      "redirects": 1,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-d9f097da8eee",
+      "url": "https://www.sbp.org.pk/our-operations/banking-regulation-and-supervision",
+      "publisher": "State Bank of Pakistan",
+      "document_title": "Licensing and Regulatory Framework for Digital Banks",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "digital-banks-framework-2022",
+          "field_path": "[19].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://www.sbp.org.pk/our-operations/banking-regulation-and-supervision",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-87912d4e963a",
+      "url": "https://www.moitt.gov.pk/SiteImage/Policies/5G%20Policy%20Guidelines%20_Final_15%20Dec%2021.pdf",
+      "publisher": "Ministry of Information Technology and Telecommunication",
+      "document_title": "5G Strategic Plan and Policy Guidelines — Consultation Draft",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "5g-strategic-plan-policy-guidelines-2021-draft",
+          "field_path": "[20].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.moitt.gov.pk/SiteImage/Policies/5G%20Policy%20Guidelines%20_Final_15%20Dec%2021.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-e81a42a1cd49",
+      "url": "https://www.moitt.gov.pk/SiteImage/Policies/National%20Broadband%20Policy%202021%20Consultation%20Draft%20V3.pdf",
+      "publisher": "Ministry of Information Technology and Telecommunication",
+      "document_title": "National Broadband Policy 2021 — Consultation Draft v3.0",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "national-broadband-policy-2021-draft",
+          "field_path": "[21].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.moitt.gov.pk/SiteImage/Policies/National%20Broadband%20Policy%202021%20Consultation%20Draft%20V3.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-886faea4b716",
+      "url": "https://www.moitt.gov.pk/SiteImage/Misc/files/Final%20Draft%20Rules%20-%20RULES%20FOR%20REMOVAL%20AND%20BLOCKING%20OF%20UNLAWFUL%20ONLINE%20CONTENT%20%28PROCEDURE%2C%20OVERSIGHT%2C%20AND%20SAFEGUARDS%29%20RULES%2C%202020.pdf",
+      "publisher": "Federal Government of Pakistan",
+      "document_title": "Removal and Blocking of Unlawful Online Content (Procedure, Oversight and Safeguards) Rules, 2021",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "removal-blocking-online-content-rules-2021",
+          "field_path": "[22].primary_source_url"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "removal-blocking-online-content-rules-2020",
+          "field_path": "[30].secondary_sources[0]"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "citizens-protection-online-harm-rules-2020",
+          "field_path": "[34].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://www.moitt.gov.pk/SiteImage/Misc/files/Final%20Draft%20Rules%20-%20RULES%20FOR%20REMOVAL%20AND%20BLOCKING%20OF%20UNLAWFUL%20ONLINE%20CONTENT%20%28PROCEDURE%2C%20OVERSIGHT%2C%20AND%20SAFEGUARDS%29%20RULES%2C%202020.pdf",
+      "status": 404,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "hard-broken",
+      "ok": false,
+      "reason": "Received 404; allowlist does not override hard-broken statuses.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-1c9b367a6691",
+      "url": "https://moitt.gov.pk/Detail/MTBmMGQ3NDItOWM2Mi00N2M0LWE1ZGUtMjRlNWJlOGYwZGU0",
+      "publisher": "Federal Government of Pakistan",
+      "document_title": "Removal and Blocking of Unlawful Online Content (Procedure, Oversight and Safeguards) Rules, 2021",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "removal-blocking-online-content-rules-2021",
+          "field_path": "[22].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://moitt.gov.pk/Detail/MTBmMGQ3NDItOWM2Mi00N2M0LWE1ZGUtMjRlNWJlOGYwZGU0",
+      "status": 500,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "http-error",
+      "ok": false,
+      "reason": "Received unexpected HTTP status 500.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-561efbcdd8d1",
+      "url": "https://moitt.gov.pk/SiteImage/Downloads/MoITT-YB-21-22.pdf",
+      "publisher": "Federal Government of Pakistan",
+      "document_title": "Removal and Blocking of Unlawful Online Content (Procedure, Oversight and Safeguards) Rules, 2021",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "removal-blocking-online-content-rules-2021",
+          "field_path": "[22].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://moitt.gov.pk/SiteImage/Downloads/MoITT-YB-21-22.pdf",
+      "status": 404,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "hard-broken",
+      "ok": false,
+      "reason": "Received 404; allowlist does not override hard-broken statuses.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-510b32fafbf7",
+      "url": "https://www.stza.gov.pk/wp-content/uploads/2025/12/STZA-Act-2021.pdf",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Special Technology Zones Authority Act, 2021",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "special-technology-zones-authority-act-2021",
+          "field_path": "[23].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.stza.gov.pk/wp-content/uploads/2025/12/STZA-Act-2021.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-18b8218c33b5",
+      "url": "https://www.stza.gov.pk/resources/",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Special Technology Zones Authority Act, 2021",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "special-technology-zones-authority-act-2021",
+          "field_path": "[23].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://www.stza.gov.pk/resources/",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-b578557ecc71",
+      "url": "https://www.moitt.gov.pk/SiteImage/Policies/World%20Bank-%20TA%20Advisory-%205G%20Readiness%20Plan%20for%20Pakistan.pdf",
+      "publisher": "Ministry of Information Technology and Telecommunication",
+      "document_title": "5G Readiness Plan for Pakistan",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "5g-readiness-plan-2021-draft",
+          "field_path": "[24].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.moitt.gov.pk/SiteImage/Policies/World%20Bank-%20TA%20Advisory-%205G%20Readiness%20Plan%20for%20Pakistan.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-f347c49a344e",
+      "url": "https://www.secp.gov.pk/document/draft-cloud-adoption-guidelines-for-incorporated-companies/",
+      "publisher": "Securities and Exchange Commission of Pakistan",
+      "document_title": "Draft Cloud Adoption Guidelines for Incorporated Companies",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "secp-cloud-adoption-guidelines-2021-draft",
+          "field_path": "[25].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.secp.gov.pk/document/draft-cloud-adoption-guidelines-for-incorporated-companies/",
+      "status": 403,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "allowlisted-waf",
+      "ok": true,
+      "reason": "Received expected bot-protection status 403 for www.secp.gov.pk.",
+      "rationale": "SECP pages can reject bot-like requests despite being reachable in a browser."
+    },
+    {
+      "source_id": "LIVING-8eb170590100",
+      "url": "https://www.secp.gov.pk/media-center/press-releases/secp-issues-draft-cloud-adoption-guidelines-for-companies/",
+      "publisher": "Securities and Exchange Commission of Pakistan",
+      "document_title": "Draft Cloud Adoption Guidelines for Incorporated Companies",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "secp-cloud-adoption-guidelines-2021-draft",
+          "field_path": "[25].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://www.secp.gov.pk/media-center/press-releases/secp-issues-draft-cloud-adoption-guidelines-for-companies/",
+      "status": 403,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "allowlisted-waf",
+      "ok": true,
+      "reason": "Received expected bot-protection status 403 for www.secp.gov.pk.",
+      "rationale": "SECP pages can reject bot-like requests despite being reachable in a browser."
+    },
+    {
+      "source_id": "LIVING-59b711d73b1b",
+      "url": "https://www.secp.gov.pk/laws/guidelines/",
+      "publisher": "Securities and Exchange Commission of Pakistan",
+      "document_title": "Draft Cloud Adoption Guidelines for Incorporated Companies",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "secp-cloud-adoption-guidelines-2021-draft",
+          "field_path": "[25].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://www.secp.gov.pk/laws/guidelines/",
+      "status": 403,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "allowlisted-waf",
+      "ok": true,
+      "reason": "Received expected bot-protection status 403 for www.secp.gov.pk.",
+      "rationale": "SECP pages can reject bot-like requests despite being reachable in a browser."
+    },
+    {
+      "source_id": "LIVING-57f9862fef7b",
+      "url": "https://pkcert.gov.pk/uploads/2023/06/2021-National-Cyber-Security-Policy-Final.pdf",
+      "publisher": "Ministry of Information Technology and Telecommunication",
+      "document_title": "National Cyber Security Policy 2021",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "national-cyber-security-policy-2021",
+          "field_path": "[26].primary_source_url"
+        }
+      ],
+      "final_url": "https://pkcert.gov.pk/uploads/2023/06/2021-National-Cyber-Security-Policy-Final.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-179ce85812c4",
+      "url": "https://dpr.gob.pk/document-library/",
+      "publisher": "Provincial Assembly of Balochistan",
+      "document_title": "Balochistan Right to Information Act, 2021",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "balochistan-rti-act-2021",
+          "field_path": "[27].primary_source_url"
+        }
+      ],
+      "final_url": "https://dpr.gob.pk/document-library/",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-f7c0497ee6c4",
+      "url": "https://dpr.gob.pk/wp-content/uploads/2023/11/BALOCHISTAN-right-to-information-act-2021.pdf",
+      "publisher": "Provincial Assembly of Balochistan",
+      "document_title": "Balochistan Right to Information Act, 2021",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "balochistan-rti-act-2021",
+          "field_path": "[27].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://dpr.gob.pk/wp-content/uploads/2023/11/BALOCHISTAN-right-to-information-act-2021.pdf",
+      "status": 404,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "hard-broken",
+      "ok": false,
+      "reason": "Received 404; allowlist does not override hard-broken statuses.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-ee9eec547dbf",
+      "url": "https://pabalochistan.gov.pk/public/acts",
+      "publisher": "Provincial Assembly of Balochistan",
+      "document_title": "Balochistan Right to Information Act, 2021",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "balochistan-rti-act-2021",
+          "field_path": "[27].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://pabalochistan.gov.pk/public/acts",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-31fb6324f943",
+      "url": "https://balochistancode.gob.pk/lawdir/03e08992-0c6a-40ac-9a9d-913d1bca9f6a.pdf",
+      "publisher": "Provincial Assembly of Balochistan",
+      "document_title": "Balochistan Right to Information Act, 2021",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "balochistan-rti-act-2021",
+          "field_path": "[27].secondary_sources[2]"
+        }
+      ],
+      "final_url": "https://balochistancode.gob.pk/lawdir/03e08992-0c6a-40ac-9a9d-913d1bca9f6a.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-2e4c4d4865f6",
+      "url": "https://download1.fbr.gov.pk/SROs/202510311510162884CustomsRules2001.pdf",
+      "publisher": "Federal Board of Revenue",
+      "document_title": "Import and Export of E-Commerce Rules",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "import-export-ecommerce-rules-2021",
+          "field_path": "[28].primary_source_url"
+        }
+      ],
+      "final_url": "https://download1.fbr.gov.pk/SROs/202510311510162884CustomsRules2001.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-c72f2f35ab74",
+      "url": "https://www.commerce.gov.pk/wp-content/uploads/2021/03/SRO14-2021_opt.pdf",
+      "publisher": "Federal Board of Revenue",
+      "document_title": "Import and Export of E-Commerce Rules",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "import-export-ecommerce-rules-2021",
+          "field_path": "[28].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://www.commerce.gov.pk/wp-content/uploads/2021/03/SRO14-2021_opt.pdf",
+      "status": 403,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "http-error",
+      "ok": false,
+      "reason": "Received unexpected HTTP status 403.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-cb207d1e8386",
+      "url": "https://www.commerce.gov.pk/sros/",
+      "publisher": "Federal Board of Revenue",
+      "document_title": "Import and Export of E-Commerce Rules",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "import-export-ecommerce-rules-2021",
+          "field_path": "[28].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://www.commerce.gov.pk/sros/",
+      "status": 403,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "http-error",
+      "ok": false,
+      "reason": "Received unexpected HTTP status 403.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-67f4c4ebd69b",
+      "url": "https://www.pcp.gov.pk/SiteImage/Downloads/29%2821%29Ex%20Gaz-II.pdf",
+      "publisher": "Federal Board of Revenue",
+      "document_title": "Import and Export of E-Commerce Rules",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "import-export-ecommerce-rules-2021",
+          "field_path": "[28].secondary_sources[2]"
+        }
+      ],
+      "final_url": "https://www.pcp.gov.pk/SiteImage/Downloads/29%2821%29Ex%20Gaz-II.pdf",
+      "status": null,
+      "redirects": 0,
+      "error_code": "ETIMEDOUT",
+      "error_message": "Aborted",
+      "category": "transient-network",
+      "ok": false,
+      "reason": "Network failure: ETIMEDOUT.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-9bae61a1efbb",
+      "url": "https://moitt.gov.pk/SiteImage/Misc/files/ROW%20Policy%20Directive%20.pdf",
+      "publisher": "Ministry of Information Technology and Telecommunication",
+      "document_title": "Public & Private Right of Way Policy Directive",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "public-private-right-of-way-policy-directive-2020",
+          "field_path": "[29].primary_source_url"
+        }
+      ],
+      "final_url": "https://moitt.gov.pk/SiteImage/Misc/files/ROW%20Policy%20Directive%20.pdf",
+      "status": 404,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "hard-broken",
+      "ok": false,
+      "reason": "Received 404; allowlist does not override hard-broken statuses.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-bcd42d3499ca",
+      "url": "https://moitt.gov.pk/Detail/ZTA5MTI4ZWUtMzdhMS00ZDRhLWE0YmUtZjJjNThhYTdjNzdl",
+      "publisher": "Ministry of Information Technology and Telecommunication",
+      "document_title": "Public & Private Right of Way Policy Directive",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "public-private-right-of-way-policy-directive-2020",
+          "field_path": "[29].secondary_sources[0]"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "telecommunications-policy-2015",
+          "field_path": "[41].secondary_sources[2]"
+        }
+      ],
+      "final_url": "https://moitt.gov.pk/Detail/ZTA5MTI4ZWUtMzdhMS00ZDRhLWE0YmUtZjJjNThhYTdjNzdl",
+      "status": 500,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "http-error",
+      "ok": false,
+      "reason": "Received unexpected HTTP status 500.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-c6574f8f6471",
+      "url": "https://moitt.gov.pk/NewsDetail/YWU1NWUwNjUtOWEzNS00MzQzLTgzZGQtYTZmZDc4NjdiNmUy",
+      "publisher": "Ministry of Information Technology and Telecommunication",
+      "document_title": "Public & Private Right of Way Policy Directive",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "public-private-right-of-way-policy-directive-2020",
+          "field_path": "[29].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://moitt.gov.pk/NewsDetail/YWU1NWUwNjUtOWEzNS00MzQzLTgzZGQtYTZmZDc4NjdiNmUy",
+      "status": 500,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "http-error",
+      "ok": false,
+      "reason": "Received unexpected HTTP status 500.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-d7c5e727b0b4",
+      "url": "https://moitt.gov.pk/SiteImage/Misc/files/Corrected%20Version%20of%20Rules.pdf",
+      "publisher": "Federal Government of Pakistan",
+      "document_title": "Removal and Blocking of Unlawful Online Content (Procedure, Oversight and Safeguards) Rules, 2020",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "removal-blocking-online-content-rules-2020",
+          "field_path": "[30].primary_source_url"
+        }
+      ],
+      "final_url": "https://moitt.gov.pk/SiteImage/Misc/files/Corrected%20Version%20of%20Rules.pdf",
+      "status": 404,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "hard-broken",
+      "ok": false,
+      "reason": "Received 404; allowlist does not override hard-broken statuses.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-7f05d1b163f9",
+      "url": "https://pkcert.gov.pk/uploads/2023/06/critical_telecom_data_reg_20112020.pdf",
+      "publisher": "Pakistan Telecommunication Authority",
+      "document_title": "Critical Telecom Data and Infrastructure Security Regulations, 2020",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "critical-telecom-data-infrastructure-security-regulations-2020",
+          "field_path": "[31].primary_source_url"
+        }
+      ],
+      "final_url": "https://pkcert.gov.pk/uploads/2023/06/critical_telecom_data_reg_20112020.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-c9710ebce265",
+      "url": "https://moib.gov.pk/Downloads/RTI/The-Right-of-Access-to-Information-Rules-2019.pdf",
+      "publisher": "Federal Government of Pakistan",
+      "document_title": "Right of Access to Information Rules, 2019",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "right-access-information-rules-2019",
+          "field_path": "[32].primary_source_url"
+        }
+      ],
+      "final_url": "https://moib.gov.pk/Downloads/RTI/The-Right-of-Access-to-Information-Rules-2019.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-e203b3ce13fd",
+      "url": "https://www.moib.gov.pk/Pages/15/Media-laws-Rules",
+      "publisher": "Federal Government of Pakistan",
+      "document_title": "Right of Access to Information Rules, 2019",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "right-access-information-rules-2019",
+          "field_path": "[32].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://www.moib.gov.pk/Pages/15/Media-laws-Rules",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-613872b85a08",
+      "url": "https://pkcert.gov.pk/uploads/2023/06/evaluation-policy-20-3-2020.pdf",
+      "publisher": "National Telecommunication and Information Technology Security Board",
+      "document_title": "Policy for Evaluation of Algorithms and Security Devices",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "policy-evaluation-algorithms-security-devices-2020",
+          "field_path": "[33].primary_source_url"
+        }
+      ],
+      "final_url": "https://pkcert.gov.pk/uploads/2023/06/evaluation-policy-20-3-2020.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-3b50c2ac323a",
+      "url": "https://moitt.gov.pk/SiteImage/Misc/files/CP%20%28Against%20Online%20Harm%29%20Rules%2C%202020.pdf",
+      "publisher": "Federal Government of Pakistan",
+      "document_title": "Citizens Protection (Against Online Harm) Rules, 2020",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "citizens-protection-online-harm-rules-2020",
+          "field_path": "[34].primary_source_url"
+        }
+      ],
+      "final_url": "https://moitt.gov.pk/SiteImage/Misc/files/CP%20%28Against%20Online%20Harm%29%20Rules%2C%202020.pdf",
+      "status": 404,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "hard-broken",
+      "ok": false,
+      "reason": "Received 404; allowlist does not override hard-broken statuses.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-66bad6ce97dd",
+      "url": "https://www.commerce.gov.pk/wp-content/uploads/2019/11/e-Commerce_Policy_of_Pakistan_Print.pdf",
+      "publisher": "Commerce Division, Government of Pakistan",
+      "document_title": "e-Commerce Policy of Pakistan",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "ecommerce-policy-pakistan-2019",
+          "field_path": "[35].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.commerce.gov.pk/wp-content/uploads/2019/11/e-Commerce_Policy_of_Pakistan_Print.pdf",
+      "status": 403,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "http-error",
+      "ok": false,
+      "reason": "Received unexpected HTTP status 403.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-3cb9020a5fcc",
+      "url": "https://www.commerce.gov.pk/ecommerce-policy-2019/",
+      "publisher": "Commerce Division, Government of Pakistan",
+      "document_title": "e-Commerce Policy of Pakistan",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "ecommerce-policy-pakistan-2019",
+          "field_path": "[35].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://www.commerce.gov.pk/ecommerce-policy-2019/",
+      "status": 403,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "http-error",
+      "ok": false,
+      "reason": "Received unexpected HTTP status 403.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-6b65bff8ea1a",
+      "url": "https://cabinet.gov.pk/SiteImage/Misc/files/SEP-FURTHER%20TO%20AMEND%20%28Memos%29.pdf",
+      "publisher": "Commerce Division, Government of Pakistan",
+      "document_title": "e-Commerce Policy of Pakistan",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "ecommerce-policy-pakistan-2019",
+          "field_path": "[35].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://cabinet.gov.pk/SiteImage/Misc/files/SEP-FURTHER%20TO%20AMEND%20%28Memos%29.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-cd75266a9af7",
+      "url": "https://pid.gov.pk/site/press_detail/14752",
+      "publisher": "Commerce Division, Government of Pakistan",
+      "document_title": "e-Commerce Policy of Pakistan",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "ecommerce-policy-pakistan-2019",
+          "field_path": "[35].secondary_sources[2]"
+        }
+      ],
+      "final_url": "https://pid.gov.pk/site/press_detail/14752",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-eb1494aeaa8e",
+      "url": "https://www.sbp.org.pk/assets/documents/circulars/psd/2023/C3-Enclosure-Regulations-EMIs.pdf",
+      "publisher": "State Bank of Pakistan",
+      "document_title": "Regulations for Electronic Money Institutions",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "electronic-money-institutions-regulations-2019",
+          "field_path": "[36].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.sbp.org.pk/assets/documents/circulars/psd/2023/C3-Enclosure-Regulations-EMIs.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-36ac1bff8426",
+      "url": "https://www.sbp.org.pk/circulars/pspod-circular-no-03-of-2023",
+      "publisher": "State Bank of Pakistan",
+      "document_title": "Regulations for Electronic Money Institutions",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "electronic-money-institutions-regulations-2019",
+          "field_path": "[36].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://www.sbp.org.pk/circulars/pspod-circular-no-03-of-2023",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-6d6f9bc65f41",
+      "url": "https://www.sbp.org.pk/our-operations/payments-ecosystem-and-infrastructure/emis-and-pso-psps",
+      "publisher": "State Bank of Pakistan",
+      "document_title": "Regulations for Electronic Money Institutions",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "electronic-money-institutions-regulations-2019",
+          "field_path": "[36].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://www.sbp.org.pk/our-operations/payments-ecosystem-and-infrastructure/emis-and-pso-psps",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-45843fea3f27",
+      "url": "https://www.moitt.gov.pk/SiteImage/Policies/DIGITAL%20PAKISTAN%20POLICY.pdf",
+      "publisher": "Ministry of Information Technology and Telecommunication",
+      "document_title": "Digital Pakistan Policy",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "digital-pakistan-policy-2018",
+          "field_path": "[37].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.moitt.gov.pk/SiteImage/Policies/DIGITAL%20PAKISTAN%20POLICY.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-2c85d077b082",
+      "url": "https://www.moib.gov.pk/Downloads/RTI/The-Right-of-Access-to-Information-Act-2017-Gazette.pdf",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Right of Access to Information Act, 2017",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "right-access-information-act-2017",
+          "field_path": "[38].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.moib.gov.pk/Downloads/RTI/The-Right-of-Access-to-Information-Act-2017-Gazette.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-d2c76b301e7f",
+      "url": "https://www.moib.gov.pk/Pages/180/PIC",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Right of Access to Information Act, 2017",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "right-access-information-act-2017",
+          "field_path": "[38].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://www.moib.gov.pk/Pages/180/PIC",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-e9d46c9b4833",
+      "url": "https://na.gov.pk/en/acts-tenure.php?tenure_id=11.",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Right of Access to Information Act, 2017",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "right-access-information-act-2017",
+          "field_path": "[38].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://na.gov.pk/en/acts-tenure.php?tenure_id=11.",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-d6ad3f692510",
+      "url": "https://www.sindhlaws.gov.pk/setup/publications_SindhCode/PUB-NEW-20-000002.pdf",
+      "publisher": "Provincial Assembly of Sindh",
+      "document_title": "Sindh Transparency and Right to Information Act, 2016",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "sindh-transparency-rti-act-2016",
+          "field_path": "[39].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.sindhlaws.gov.pk/setup/publications_SindhCode/PUB-NEW-20-000002.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-1abadf8a459b",
+      "url": "https://www.sindhlaws.gov.pk/SindhGazetteDetailDepartment.aspx?DepID=DSC-000002&X=ACT",
+      "publisher": "Provincial Assembly of Sindh",
+      "document_title": "Sindh Transparency and Right to Information Act, 2016",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "sindh-transparency-rti-act-2016",
+          "field_path": "[39].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://www.sindhlaws.gov.pk/SindhGazetteDetailDepartment.aspx?DepID=DSC-000002&X=ACT",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-5bfb1dad126c",
+      "url": "https://www.sindhlaws.gov.pk/Library.aspx",
+      "publisher": "Provincial Assembly of Sindh",
+      "document_title": "Sindh Transparency and Right to Information Act, 2016",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "sindh-transparency-rti-act-2016",
+          "field_path": "[39].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://www.sindhlaws.gov.pk/Library.aspx",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-08fc34b4d4c1",
+      "url": "https://www.usf.org.pk/storage/rules-policies/1635420671-telecommunications-policy-2015-approvedpdf.pdf",
+      "publisher": "Ministry of Information Technology",
+      "document_title": "Telecommunications Policy 2015",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "telecommunications-policy-2015",
+          "field_path": "[41].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.usf.org.pk/storage/rules-policies/1635420671-telecommunications-policy-2015-approvedpdf.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-628ae135616d",
+      "url": "https://pkcert.gov.pk/uploads/2023/06/2015-Telecommunications-Policy-APPROVED.pdf",
+      "publisher": "Ministry of Information Technology",
+      "document_title": "Telecommunications Policy 2015",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "telecommunications-policy-2015",
+          "field_path": "[41].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://pkcert.gov.pk/uploads/2023/06/2015-Telecommunications-Policy-APPROVED.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-846720ff7d04",
+      "url": "https://moitt.gov.pk/SiteImage/Misc/files/ECC%20Approval%20of%20Telecom%20Policy%202015%20.pdf",
+      "publisher": "Ministry of Information Technology",
+      "document_title": "Telecommunications Policy 2015",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "telecommunications-policy-2015",
+          "field_path": "[41].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://moitt.gov.pk/SiteImage/Misc/files/ECC%20Approval%20of%20Telecom%20Policy%202015%20.pdf",
+      "status": 404,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "hard-broken",
+      "ok": false,
+      "reason": "Received 404; allowlist does not override hard-broken statuses.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-7462168af7db",
+      "url": "https://moitt.gov.pk/SiteImage/Misc/files/2_%20Broadband%20Quality%20of%20Service%20Regulations%2C%202014.pdf",
+      "publisher": "Pakistan Telecommunication Authority",
+      "document_title": "Broadband Quality of Service Regulations, 2014",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "broadband-quality-of-service-regulations-2014",
+          "field_path": "[42].primary_source_url"
+        }
+      ],
+      "final_url": "https://moitt.gov.pk/SiteImage/Misc/files/2_%20Broadband%20Quality%20of%20Service%20Regulations%2C%202014.pdf",
+      "status": 404,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "hard-broken",
+      "ok": false,
+      "reason": "Received 404; allowlist does not override hard-broken statuses.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-35c1cc8862d8",
+      "url": "https://lah.punjab.gov.pk/system/files/RIGHT%20TO%20INFORMATION%20ACT%202013.pdf",
+      "publisher": "Provincial Assembly of the Punjab",
+      "document_title": "Punjab Transparency and Right to Information Act, 2013",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "punjab-transparency-rti-act-2013",
+          "field_path": "[43].primary_source_url"
+        }
+      ],
+      "final_url": "https://lah.punjab.gov.pk/system/files/RIGHT%20TO%20INFORMATION%20ACT%202013.pdf",
+      "status": null,
+      "redirects": 0,
+      "error_code": "ETIMEDOUT",
+      "error_message": "Aborted",
+      "category": "transient-network",
+      "ok": false,
+      "reason": "Network failure: ETIMEDOUT.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-23565a15f7bb",
+      "url": "https://ppra.punjab.gov.pk/AR",
+      "publisher": "Provincial Assembly of the Punjab",
+      "document_title": "Punjab Transparency and Right to Information Act, 2013",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "punjab-transparency-rti-act-2013",
+          "field_path": "[43].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://ppra.punjab.gov.pk/AR",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-600f2e397ee4",
+      "url": "https://kpcode.kp.gov.pk/uploads/THE_KHYBER_PAKHTUNKHWA_RIGHT_TO_INFORMATION_ACT_2013.pdf",
+      "publisher": "Provincial Assembly of Khyber Pakhtunkhwa",
+      "document_title": "Khyber Pakhtunkhwa Right to Information Act, 2013",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "kp-rti-act-2013",
+          "field_path": "[44].primary_source_url"
+        }
+      ],
+      "final_url": "https://kpcode.kp.gov.pk/uploads/THE_KHYBER_PAKHTUNKHWA_RIGHT_TO_INFORMATION_ACT_2013.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-277058a535c0",
+      "url": "https://kpcode.kp.gov.pk/homepage/lawDetails/590",
+      "publisher": "Provincial Assembly of Khyber Pakhtunkhwa",
+      "document_title": "Khyber Pakhtunkhwa Right to Information Act, 2013",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "kp-rti-act-2013",
+          "field_path": "[44].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://kpcode.kp.gov.pk/homepage/lawDetails/590",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-c3f12a18b488",
+      "url": "https://dgipr.kp.gov.pk/acts-laws-policies/",
+      "publisher": "Provincial Assembly of Khyber Pakhtunkhwa",
+      "document_title": "Khyber Pakhtunkhwa Right to Information Act, 2013",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "kp-rti-act-2013",
+          "field_path": "[44].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://dgipr.kp.gov.pk/acts-laws-policies/",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-978299391607",
+      "url": "https://pakistancode.gov.pk/pdffiles/administrator289aee517e7b8512e341194f9e846738.pdf",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Investigation for Fair Trial Act, 2013",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "investigation-fair-trial-act-2013",
+          "field_path": "[45].primary_source_url"
+        }
+      ],
+      "final_url": "https://pakistancode.gov.pk/pdffiles/administrator289aee517e7b8512e341194f9e846738.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-3b77e232697e",
+      "url": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2FqbZw%3D-sg-jjjjjjjjjjjjj",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Investigation for Fair Trial Act, 2013",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "investigation-fair-trial-act-2013",
+          "field_path": "[45].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2FqbZw%3D-sg-jjjjjjjjjjjjj",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-3c41641c5965",
+      "url": "https://www.pakistancode.gov.pk/pdffiles/administrator9e50d2bf17dfbb768e37f4561c16e859.pdf",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Payment Systems and Electronic Fund Transfers Act, 2007",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "payment-systems-electronic-fund-transfers-act-2007",
+          "field_path": "[46].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.pakistancode.gov.pk/pdffiles/administrator9e50d2bf17dfbb768e37f4561c16e859.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-dcb55d2a2e2a",
+      "url": "https://www.sbp.org.pk/our-operations/payment-systems",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Payment Systems and Electronic Fund Transfers Act, 2007",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "payment-systems-electronic-fund-transfers-act-2007",
+          "field_path": "[46].secondary_sources[0]"
+        },
+        {
+          "dataset": "register/policies.json",
+          "record_id": "electronic-transactions-ordinance-2002",
+          "field_path": "[48].secondary_sources[1]"
+        }
+      ],
+      "final_url": "https://www.sbp.org.pk/our-operations/payment-systems",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-e4f3d745dd1c",
+      "url": "https://www.usf.org.pk/storage/rules-policies/1644386968-usf-rules-updated-2021pdf.pdf",
+      "publisher": "Federal Government of Pakistan",
+      "document_title": "Universal Service Fund Rules, 2006",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "universal-service-fund-rules-2006",
+          "field_path": "[47].primary_source_url"
+        }
+      ],
+      "final_url": "https://www.usf.org.pk/storage/rules-policies/1644386968-usf-rules-updated-2021pdf.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-79f702d206ad",
+      "url": "https://pakistancode.gov.pk/pdffiles/administratordbc98dd49f2df3b1d07bb986dcceb9a3.pdf",
+      "publisher": "President of Pakistan",
+      "document_title": "Electronic Transactions Ordinance, 2002",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "electronic-transactions-ordinance-2002",
+          "field_path": "[48].primary_source_url"
+        }
+      ],
+      "final_url": "https://pakistancode.gov.pk/pdffiles/administratordbc98dd49f2df3b1d07bb986dcceb9a3.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-0ed3f4e009e3",
+      "url": "https://moitt.gov.pk/SiteImage/Misc/files/Pakistan%20telecom%20rules.pdf",
+      "publisher": "Federal Government of Pakistan",
+      "document_title": "Pakistan Telecommunication Rules, 2000",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "pakistan-telecommunication-rules-2000",
+          "field_path": "[49].primary_source_url"
+        }
+      ],
+      "final_url": "https://moitt.gov.pk/SiteImage/Misc/files/Pakistan%20telecom%20rules.pdf",
+      "status": 404,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "hard-broken",
+      "ok": false,
+      "reason": "Received 404; allowlist does not override hard-broken statuses.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-c0398b6973d7",
+      "url": "https://pakistancode.gov.pk/pdffiles/administratorcf6de2451af9e9d016e5fef2ac7e1562.pdf",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Pakistan Telecommunication (Re-organization) Act, 1996",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "pakistan-telecommunication-reorganization-act-1996",
+          "field_path": "[50].primary_source_url"
+        }
+      ],
+      "final_url": "https://pakistancode.gov.pk/pdffiles/administratorcf6de2451af9e9d016e5fef2ac7e1562.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-2c10b27327bc",
+      "url": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apqWaw%3D%3D-sg-jjjjjjjjjjjjj",
+      "publisher": "Parliament of Pakistan",
+      "document_title": "Pakistan Telecommunication (Re-organization) Act, 1996",
+      "references": [
+        {
+          "dataset": "register/policies.json",
+          "record_id": "pakistan-telecommunication-reorganization-act-1996",
+          "field_path": "[50].secondary_sources[0]"
+        }
+      ],
+      "final_url": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apqWaw%3D%3D-sg-jjjjjjjjjjjjj",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-bb9a1b0b74f5",
+      "url": "https://dps.psx.com.pk/download/document/282238.pdf",
+      "publisher": "Mari Energies Limited via Pakistan Stock Exchange",
+      "document_title": "Integrated Annual Report 2026 (annual financial statements for year ended 30 June 2026)",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-001",
+          "field_path": "events[0].sources[0].url"
+        },
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "W006",
+          "field_path": "watchlist_followups[5].sources[0].url"
+        }
+      ],
+      "final_url": "https://dps.psx.com.pk/download/document/282238.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-02a2a47afd16",
+      "url": "https://dps.psx.com.pk/company/MARI",
+      "publisher": "Pakistan Stock Exchange",
+      "document_title": "MARI company page — announcements list",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-001",
+          "field_path": "events[0].sources[1].url"
+        }
+      ],
+      "final_url": "https://dps.psx.com.pk/company/MARI",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-4796ae3ac092",
+      "url": "https://www.radio.gov.pk/05-09-2026/cm-punjab-inaugurates-provincial-intelligence-fusion-and-threat-assessment-center-in-lahore",
+      "publisher": "Radio Pakistan",
+      "document_title": "CM Punjab inaugurates Provincial Intelligence Fusion and Threat Assessment Center in Lahore",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-002",
+          "field_path": "events[1].sources[0].url"
+        }
+      ],
+      "final_url": "https://www.radio.gov.pk/05-09-2026/cm-punjab-inaugurates-provincial-intelligence-fusion-and-threat-assessment-center-in-lahore",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-f075754a9846",
+      "url": "https://www.app.com.pk/domestic/ai-enabled-intelligence-system-to-strengthen-punjabs-security-responsecm/",
+      "publisher": "Associated Press of Pakistan (APP)",
+      "document_title": "AI-enabled intelligence system to strengthen Punjab's security response: CM",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-002",
+          "field_path": "events[1].sources[1].url"
+        }
+      ],
+      "final_url": "https://www.app.com.pk/domestic/ai-enabled-intelligence-system-to-strengthen-punjabs-security-responsecm/",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-2a79e0e52caf",
+      "url": "https://download1.fbr.gov.pk/Docs/202694119536714cybersecurityhandbook.pdf",
+      "publisher": "PKCERT (hosted by Federal Board of Revenue)",
+      "document_title": "National Cybersecurity Handbook (2026–27)",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-003",
+          "field_path": "events[2].sources[0].url"
+        }
+      ],
+      "final_url": "https://download1.fbr.gov.pk/Docs/202694119536714cybersecurityhandbook.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-3adaa8f4ae21",
+      "url": "https://www.dawn.com/news/2031013/guidelines-issued-for-officials-to-prevent-cyberattack",
+      "publisher": "Dawn",
+      "document_title": "Guidelines issued for officials to prevent cyberattack",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-003",
+          "field_path": "events[2].sources[1].url"
+        }
+      ],
+      "final_url": "https://www.dawn.com/news/2031013/guidelines-issued-for-officials-to-prevent-cyberattack",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-9cfe95601cc7",
+      "url": "https://tribune.com.pk/story/2630134/public-servants-told-not-to-feed-sensitive-data-into-ai",
+      "publisher": "The Express Tribune",
+      "document_title": "Public servants told not to feed sensitive data into AI",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-003",
+          "field_path": "events[2].sources[2].url"
+        }
+      ],
+      "final_url": "https://tribune.com.pk/story/2630134/public-servants-told-not-to-feed-sensitive-data-into-ai",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-5888f8835402",
+      "url": "https://profit.pakistantoday.com.pk/2026/09/08/pta-notifies-mandatory-standards-for-telecom-equipment",
+      "publisher": "Profit by Pakistan Today",
+      "document_title": "PTA notifies mandatory standards for telecom equipment",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-004",
+          "field_path": "events[3].sources[0].url"
+        }
+      ],
+      "final_url": "https://profit.pakistantoday.com.pk/2026/09/08/pta-notifies-mandatory-standards-for-telecom-equipment",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-532e34553447",
+      "url": "https://dailytimes.com.pk/1550073/pta-notifies-telecom-equipment-standards-regulations/",
+      "publisher": "Daily Times",
+      "document_title": "PTA notifies telecom equipment standards regulations",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-004",
+          "field_path": "events[3].sources[1].url"
+        }
+      ],
+      "final_url": "https://dailytimes.com.pk/1550073/pta-notifies-telecom-equipment-standards-regulations/",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-4ddd69e312ad",
+      "url": "https://dailytimes.com.pk/1552780/pakistan-accelerates-cybersecurity-measures-amid-rising-threats/",
+      "publisher": "Daily Times",
+      "document_title": "Pakistan accelerates cybersecurity measures amid rising threats",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-005",
+          "field_path": "events[4].sources[0].url"
+        }
+      ],
+      "final_url": "https://dailytimes.com.pk/1552780/pakistan-accelerates-cybersecurity-measures-amid-rising-threats/",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-b53a6f83bbca",
+      "url": "https://www.thenews.pk/print/1437661-govt-finalises-90-day-national-cybersecurity-action-plan",
+      "publisher": "The News",
+      "document_title": "Govt finalises 90-day national cybersecurity action plan",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-005",
+          "field_path": "events[4].sources[1].url"
+        }
+      ],
+      "final_url": "https://www.thenews.pk/print/1437661-govt-finalises-90-day-national-cybersecurity-action-plan",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-754f21dbc163",
+      "url": "https://arynews.tv/kp-sets-up-countrys-first-ai-and-digital-institute-to-modernize-education-sector",
+      "publisher": "ARY News",
+      "document_title": "KP sets up country's first AI and digital institute to modernize education sector",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-006",
+          "field_path": "events[5].sources[0].url"
+        }
+      ],
+      "final_url": "https://arynews.tv/kp-sets-up-countrys-first-ai-and-digital-institute-to-modernize-education-sector",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-c094dd7d305b",
+      "url": "https://www.phoneworld.com.pk/kp-education-department-ai-digital-governance-unit/",
+      "publisher": "PhoneWorld",
+      "document_title": "KP Education Department Sets Up AI and Digital Governance Unit to Modernize Schools",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-006",
+          "field_path": "events[5].sources[1].url"
+        }
+      ],
+      "final_url": "https://www.phoneworld.com.pk/kp-education-department-ai-digital-governance-unit/",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-b73e78949a6d",
+      "url": "https://en.dailypakistan.com.pk/23-Sep-2026/mobile-services-to-be-suspended-in-islamabad-rawalpindi-attock-on-sept-26-27",
+      "publisher": "Daily Pakistan",
+      "document_title": "Mobile Services to be suspended in Islamabad, Rawalpindi, Attock on Sept 26-27",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-007",
+          "field_path": "events[6].sources[0].url"
+        }
+      ],
+      "final_url": "https://en.dailypakistan.com.pk/23-Sep-2026/mobile-services-to-be-suspended-in-islamabad-rawalpindi-attock-on-sept-26-27",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-be9dd115e706",
+      "url": "https://digitalpakistan.pk/pta-says-no-formal-order-yet-to-suspend-internet/",
+      "publisher": "Digital Pakistan",
+      "document_title": "PTA Says No Formal Order Yet to Suspend Internet",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-007",
+          "field_path": "events[6].sources[1].url"
+        }
+      ],
+      "final_url": "https://digitalpakistan.pk/pta-says-no-formal-order-yet-to-suspend-internet/",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-3cbb6b3df931",
+      "url": "https://www.nation.com.pk/28-Sep-2026/internet-disrupted-parts-rawalpindi-islamabad",
+      "publisher": "The Nation",
+      "document_title": "Internet disrupted in parts of Rawalpindi, Islamabad",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-008",
+          "field_path": "events[7].sources[0].url"
+        }
+      ],
+      "final_url": "https://www.nation.com.pk/28-Sep-2026/internet-disrupted-parts-rawalpindi-islamabad",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-8b821ae7a0dc",
+      "url": "https://dunyanews.tv/en/Technology/974937-internet-services-fully-restored-in-rawalpindi-islamabad",
+      "publisher": "Dunya News",
+      "document_title": "Internet services fully restored in Rawalpindi, Islamabad",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-008",
+          "field_path": "events[7].sources[1].url"
+        }
+      ],
+      "final_url": "https://dunyanews.tv/en/Technology/974937-internet-services-fully-restored-in-rawalpindi-islamabad",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-e2485e80775a",
+      "url": "https://www.moitt.gov.pk/NewsDetail/ZDRmYjc5MGUtZDYwYy00MmFmLWEzN2YtNmJjYzU2ZDEwY2M4",
+      "publisher": "Ministry of IT and Telecommunication (MoITT)",
+      "document_title": "Minister IT Inagurates Huawei's First National-Level Spare Parts Repair Center in Pakistan",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-009",
+          "field_path": "events[8].sources[0].url"
+        }
+      ],
+      "final_url": "https://www.moitt.gov.pk/NewsDetail/ZDRmYjc5MGUtZDYwYy00MmFmLWEzN2YtNmJjYzU2ZDEwY2M4",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-a1b4fe20b9a1",
+      "url": "https://arynews.tv/nadra-introduces-new-features-in-updated-pak-id-app",
+      "publisher": "ARY News",
+      "document_title": "NADRA introduces new features in updated Pak ID app",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-010",
+          "field_path": "events[9].sources[0].url"
+        }
+      ],
+      "final_url": "https://arynews.tv/nadra-introduces-new-features-in-updated-pak-id-app",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-732ab172a71d",
+      "url": "https://www.biometricupdate.com/202609/nadra-adds-family-digital-ids-qr-verification-to-pakid-as-iris-use-expands",
+      "publisher": "Biometric Update",
+      "document_title": "NADRA adds family digital IDs, QR verification to PakID as iris use expands",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-010",
+          "field_path": "events[9].sources[1].url"
+        }
+      ],
+      "final_url": "https://www.biometricupdate.com/202609/nadra-adds-family-digital-ids-qr-verification-to-pakid-as-iris-use-expands",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-b08beea96c0b",
+      "url": "https://www.radio.gov.pk/28-09-2026/govt-advancing-national-digital-master-plan-ahad-cheema",
+      "publisher": "Radio Pakistan",
+      "document_title": "Govt advancing national digital master plan: Ahad Cheema",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-011",
+          "field_path": "events[10].sources[0].url"
+        }
+      ],
+      "final_url": "https://www.radio.gov.pk/28-09-2026/govt-advancing-national-digital-master-plan-ahad-cheema",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-9ac3b81505a8",
+      "url": "https://www.nation.com.pk/29-Sep-2026/govt-advancing-national-digital-masterplan-drive-growth-improve-public-services-cheema",
+      "publisher": "The Nation",
+      "document_title": "Govt advancing National Digital Masterplan to drive growth, improve public services: Cheema",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-011",
+          "field_path": "events[10].sources[1].url"
+        }
+      ],
+      "final_url": "https://www.nation.com.pk/29-Sep-2026/govt-advancing-national-digital-masterplan-drive-growth-improve-public-services-cheema",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-6a06cc601a00",
+      "url": "https://www.phoneworld.com.pk/pakistan-orders-provincial-and-sectoral-certs-to-activate-security-operations-centers-by-november-2026/",
+      "publisher": "PhoneWorld",
+      "document_title": "Pakistan Orders Provincial and Sectoral CERTs to Activate Security Operations Centers by November 2026",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-012",
+          "field_path": "events[11].sources[0].url"
+        }
+      ],
+      "final_url": "https://www.phoneworld.com.pk/pakistan-orders-provincial-and-sectoral-certs-to-activate-security-operations-centers-by-november-2026/",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-3858d91c9543",
+      "url": "https://pkcert.gov.pk/advisory/26/18.pdf",
+      "publisher": "National CERT Pakistan (PKCERT)",
+      "document_title": "NCA-18: Safe and Secure Use of Generative Artificial Intelligence (GenAI) Tools and Platforms",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-013",
+          "field_path": "events[12].sources[0].url"
+        }
+      ],
+      "final_url": "https://pkcert.gov.pk/advisory/26/18.pdf",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-9bd1ec66990b",
+      "url": "https://pkcert.gov.pk/advisories.asp",
+      "publisher": "National CERT Pakistan (PKCERT)",
+      "document_title": "Advisories register (2026)",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-013",
+          "field_path": "events[12].sources[1].url"
+        }
+      ],
+      "final_url": "https://pkcert.gov.pk/advisories.asp",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-1630549ee38a",
+      "url": "https://www.dawn.com/news/2034012/pta-says-it-lacks-authority-to-impose-mandatory-age-verification-or-restrict-social-media-access-for-minors",
+      "publisher": "Dawn",
+      "document_title": "PTA says it lacks authority to impose mandatory age verification or restrict social media access for minors",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-014",
+          "field_path": "events[13].sources[0].url"
+        },
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "W011",
+          "field_path": "watchlist_followups[7].sources[0].url"
+        }
+      ],
+      "final_url": "https://www.dawn.com/news/2034012/pta-says-it-lacks-authority-to-impose-mandatory-age-verification-or-restrict-social-media-access-for-minors",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-d5fb74b1c5df",
+      "url": "https://www.dawn.com/news/2035052",
+      "publisher": "Dawn",
+      "document_title": "Phishing domains impersonate govt agencies",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-015",
+          "field_path": "events[14].sources[0].url"
+        }
+      ],
+      "final_url": "https://www.dawn.com/news/2035052",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-91f9a08ee146",
+      "url": "https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000010170E",
+      "publisher": "Public Procurement Regulatory Authority (EPMS)",
+      "document_title": "Sovereign National AI Infrastructure RFP — TS0000010170E",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "BF-016",
+          "field_path": "events[15].sources[0].url"
+        },
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "W004",
+          "field_path": "watchlist_followups[3].sources[0].url"
+        }
+      ],
+      "final_url": "https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000010170E",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-af1c41dc9364",
+      "url": "https://pvara.gov.pk/licensing",
+      "publisher": "Pakistan Virtual Assets Regulatory Authority (PVARA)",
+      "document_title": "VASP licensing",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "W001",
+          "field_path": "watchlist_followups[0].sources[0].url"
+        }
+      ],
+      "final_url": "https://pvara.gov.pk/licensing",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-79ff36b3051c",
+      "url": "https://www.techjuice.pk/pvara-confirms-70-applications-binance-global-exchanges-eye-pakistans-crypto-market/",
+      "publisher": "TechJuice",
+      "document_title": "PVARA Confirms 70 Applications: Binance, Global Exchanges Eye Pakistan's Crypto Market",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "W001",
+          "field_path": "watchlist_followups[0].sources[1].url"
+        }
+      ],
+      "final_url": "https://www.techjuice.pk/70-companies-want-in-pakistans-crypto-market-gets-its-first-real-number/",
+      "status": 200,
+      "redirects": 1,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-3c36e11c20f2",
+      "url": "https://www.ungm.org/Public/Notice/310156",
+      "publisher": "UN Global Marketplace / WHO",
+      "document_title": "RFP EM/PAK — GIS-Enabled Digital EPI Microplanning and NEIR Integration in Baluchistan",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "W002",
+          "field_path": "watchlist_followups[1].sources[0].url"
+        }
+      ],
+      "final_url": "https://www.ungm.org/Public/Notice/310156",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-3c9a17219fa8",
+      "url": "https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000011042E",
+      "publisher": "Public Procurement Regulatory Authority (EPMS)",
+      "document_title": "Replacement of NTC Peshawar transmission-hall battery banks — TS0000011042E",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "W003",
+          "field_path": "watchlist_followups[2].sources[0].url"
+        }
+      ],
+      "final_url": "https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000011042E",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-0e8fe8935845",
+      "url": "https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000012358E",
+      "publisher": "Public Procurement Regulatory Authority (EPMS)",
+      "document_title": "State Life Karachi data-centre core switches — TS0000012358E",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "W005",
+          "field_path": "watchlist_followups[4].sources[0].url"
+        }
+      ],
+      "final_url": "https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000012358E",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-88b3db6864ab",
+      "url": "https://support.google.com/google-ads/answer/2375370?hl=en-GB",
+      "publisher": "Google Ads Help",
+      "document_title": "Taxes in your country",
+      "references": [
+        {
+          "dataset": "intermediate/backfill_2026-09-03_to_2026-10-09.json",
+          "record_id": "W007",
+          "field_path": "watchlist_followups[6].sources[0].url"
+        }
+      ],
+      "final_url": "https://support.google.com/google-ads/answer/2375370?hl=en-GB",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-552fdca45168",
+      "url": "https://www.geo.tv/latest/649900-ali-dar-appointed-cm-maryams-aide-on-punjab-ai-and-special-initiatives",
+      "publisher": "Geo News",
+      "document_title": "Ali Dar appointed CM Maryam's aide on Punjab AI and special initiatives",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "actor",
+          "field_path": "actor.head.sources[0].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-001",
+          "field_path": "events[0].sources[0].url"
+        }
+      ],
+      "final_url": "https://www.geo.tv/latest/649900-ali-dar-appointed-cm-maryams-aide-on-punjab-ai-and-special-initiatives",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-ba1180ef25ee",
+      "url": "https://www.khaleejtimes.com/world/asia/pakistan-punjab-cm-maryam-appoints-ali-dar-as-adviser-on-ai-and-special-initiatives",
+      "publisher": "Khaleej Times",
+      "document_title": "Pakistan: Punjab CM Maryam appoints Ali Dar as adviser on AI and Special Initiatives",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "actor",
+          "field_path": "actor.head.sources[1].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-001",
+          "field_path": "events[0].sources[1].url"
+        }
+      ],
+      "final_url": "https://www.khaleejtimes.com/world/asia/pakistan-punjab-cm-maryam-appoints-ali-dar-as-adviser-on-ai-and-special-initiatives",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-70cbfbd6d5e9",
+      "url": "https://www.nation.com.pk/28-Jul-2026/punjab-s-ai-future-begins-people",
+      "publisher": "The Nation",
+      "document_title": "Punjab's AI Future Begins with People (column by Ali Mustafa Dar)",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "actor",
+          "field_path": "actor.head.sources[2].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-001",
+          "field_path": "events[0].sources[2].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-005",
+          "field_path": "events[4].sources[1].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-003",
+          "field_path": "promises[2].evidence_sources[0].url"
+        }
+      ],
+      "final_url": "https://www.nation.com.pk/28-Jul-2026/punjab-s-ai-future-begins-people",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-4fa71c34a369",
+      "url": "https://www.radio.gov.pk/12-03-2026/cm-punjab-approves-ai-roadmap-for-province",
+      "publisher": "Radio Pakistan",
+      "document_title": "CM Punjab approves AI Roadmap for province",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-002",
+          "field_path": "events[1].sources[0].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-001",
+          "field_path": "promises[0].promise_sources[0].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-003",
+          "field_path": "promises[2].promise_sources[0].url"
+        }
+      ],
+      "final_url": "https://www.radio.gov.pk/12-03-2026/cm-punjab-approves-ai-roadmap-for-province",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-ff560ac50ad7",
+      "url": "https://www.thenews.pk/print/1404291",
+      "publisher": "The News",
+      "document_title": "Maryam okays Punjab's first AI roadmap",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-002",
+          "field_path": "events[1].sources[1].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-003",
+          "field_path": "promises[2].promise_sources[1].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-004",
+          "field_path": "promises[3].promise_sources[0].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-005",
+          "field_path": "promises[4].promise_sources[0].url"
+        }
+      ],
+      "final_url": "https://www.thenews.pk/print/1404291",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-1da302f1ae7a",
+      "url": "https://www.nation.com.pk/13-Mar-2026/cm-maryam-approves-punjab-s-first-ai-roadmap",
+      "publisher": "The Nation",
+      "document_title": "CM Maryam approves Punjab's first AI roadmap",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-002",
+          "field_path": "events[1].sources[2].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-001",
+          "field_path": "promises[0].promise_sources[1].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-002",
+          "field_path": "promises[1].promise_sources[0].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-003",
+          "field_path": "promises[2].promise_sources[2].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-004",
+          "field_path": "promises[3].promise_sources[1].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-005",
+          "field_path": "promises[4].promise_sources[1].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-006",
+          "field_path": "promises[5].promise_sources[0].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-007",
+          "field_path": "promises[6].promise_sources[0].url"
+        }
+      ],
+      "final_url": "https://www.nation.com.pk/13-Mar-2026/cm-maryam-approves-punjab-s-first-ai-roadmap",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-6e367f5e4ee9",
+      "url": "https://sabahnews.net/english/news/punjabs-first-artificial-intelligence-roadmap-prepared-maryam-nawaz-approves-it/",
+      "publisher": "Sabah News",
+      "document_title": "Punjab's first Artificial Intelligence roadmap prepared; Maryam Nawaz approves it",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-002",
+          "field_path": "events[1].sources[3].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-001",
+          "field_path": "promises[0].promise_sources[2].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-002",
+          "field_path": "promises[1].promise_sources[1].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-003",
+          "field_path": "promises[2].promise_sources[3].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-004",
+          "field_path": "promises[3].promise_sources[2].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-005",
+          "field_path": "promises[4].promise_sources[2].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-006",
+          "field_path": "promises[5].promise_sources[1].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-007",
+          "field_path": "promises[6].promise_sources[1].url"
+        }
+      ],
+      "final_url": "https://sabahnews.net/english/news/punjabs-first-artificial-intelligence-roadmap-prepared-maryam-nawaz-approves-it/",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-2c39d9a2eea9",
+      "url": "https://dunyanews.tv/en/Technology/941600-punjab-to-launch-regions-first-aidriven-governance-system-under-mary",
+      "publisher": "Dunya News",
+      "document_title": "Punjab to launch region's first AI-driven governance system under Maryam Nawaz",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-003",
+          "field_path": "events[2].sources[0].url"
+        }
+      ],
+      "final_url": "https://dunyanews.tv/en/Technology/941600-punjab-to-launch-regions-first-aidriven-governance-system-under-mary",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-1d1f9347a6fe",
+      "url": "https://www.24newshd.tv/20-Mar-2026/punjab-launch-ai-based-governance-system",
+      "publisher": "24 News HD",
+      "document_title": "Punjab to launch AI-based governance system",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-003",
+          "field_path": "events[2].sources[1].url"
+        }
+      ],
+      "final_url": "https://www.24newshd.tv/20-Mar-2026/punjab-launch-ai-based-governance-system",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-9c443e3b8b8c",
+      "url": "https://profit.pakistantoday.com.pk/2026/04/10/punjab-ai-office-bank-of-punjab-ink-mou-to-build-digital-finance-and-data-infrastructure/",
+      "publisher": "Profit by Pakistan Today",
+      "document_title": "Punjab AI office, Bank of Punjab ink MoU to build digital finance and data infrastructure",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-004",
+          "field_path": "events[3].sources[0].url"
+        }
+      ],
+      "final_url": "https://profit.pakistantoday.com.pk/2026/04/10/punjab-ai-office-bank-of-punjab-ink-mou-to-build-digital-finance-and-data-infrastructure",
+      "status": 200,
+      "redirects": 1,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-53fed9b8899e",
+      "url": "https://dunyanews.tv/en/Business/945011-punjab-signs-mou-to-boost-ai-and-digital-growth",
+      "publisher": "Dunya News",
+      "document_title": "Punjab signs MoU to boost AI and digital growth",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-004",
+          "field_path": "events[3].sources[1].url"
+        }
+      ],
+      "final_url": "https://dunyanews.tv/en/Business/945011-punjab-signs-mou-to-boost-ai-and-digital-growth",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-97f263187cc0",
+      "url": "https://digitalpakistan.pk/bank-of-punjab-office-of-ai-sign-mou-for-ai-infrastructure/",
+      "publisher": "Digital Pakistan",
+      "document_title": "Bank of Punjab, Office of AI Sign MoU for AI Infrastructure",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-004",
+          "field_path": "events[3].sources[2].url"
+        }
+      ],
+      "final_url": "https://digitalpakistan.pk/bank-of-punjab-office-of-ai-sign-mou-for-ai-infrastructure/",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-01959c237452",
+      "url": "https://www.nation.com.pk/11-Aug-2026/ai-improve-delivery-monitoring-govt-projects-says-ali-dar",
+      "publisher": "The Nation",
+      "document_title": "AI to improve delivery, monitoring of govt projects, says Ali Dar",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-005",
+          "field_path": "events[4].sources[0].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-003",
+          "field_path": "promises[2].evidence_sources[1].url"
+        }
+      ],
+      "final_url": "https://www.nation.com.pk/11-Aug-2026/ai-improve-delivery-monitoring-govt-projects-says-ali-dar",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-4bead5f95862",
+      "url": "https://www.radio.gov.pk/15-08-2026/punjab-cm-sets-2029-target-for-ai-enabled-province",
+      "publisher": "Radio Pakistan",
+      "document_title": "Punjab CM sets 2029 target for AI-enabled province",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-006",
+          "field_path": "events[5].sources[0].url"
+        }
+      ],
+      "final_url": "https://www.radio.gov.pk/15-08-2026/punjab-cm-sets-2029-target-for-ai-enabled-province",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-3743fdf4e4ef",
+      "url": "https://www.pakistantoday.com.pk/2026/08/15/punjab-sets-2029-target-to-become-south-asias-ai-powerhouse",
+      "publisher": "Pakistan Today",
+      "document_title": "Punjab launches AI Vision 2029 to become AI powerhouse",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-006",
+          "field_path": "events[5].sources[1].url"
+        },
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-003",
+          "field_path": "promises[2].evidence_sources[2].url"
+        }
+      ],
+      "final_url": "https://www.pakistantoday.com.pk/2026/08/15/punjab-sets-2029-target-to-become-south-asias-ai-powerhouse",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-81b822d5f760",
+      "url": "https://www.nation.com.pk/16-Aug-2026/punjab-cm-sets-2029-target-ai-enabled-province",
+      "publisher": "The Nation",
+      "document_title": "Punjab CM sets 2029 target for AI-enabled province",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-006",
+          "field_path": "events[5].sources[2].url"
+        }
+      ],
+      "final_url": "https://www.nation.com.pk/16-Aug-2026/punjab-cm-sets-2029-target-ai-enabled-province",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-99c84f7170a3",
+      "url": "https://tribune.com.pk/story/2624141/cm-foresees-punjab-as-regional-ai-leader",
+      "publisher": "The Express Tribune",
+      "document_title": "CM foresees Punjab as regional AI leader",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-006",
+          "field_path": "events[5].sources[3].url"
+        }
+      ],
+      "final_url": "https://tribune.com.pk/story/2624141/cm-foresees-punjab-as-regional-ai-leader",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-7c4d6d3376fc",
+      "url": "https://www.app.com.pk/punjab/punjab-cm-huawei-agree-to-expand-ai-digital-cooperation/",
+      "publisher": "Associated Press of Pakistan (APP)",
+      "document_title": "Punjab CM, Huawei agree to expand AI, digital cooperation",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-007",
+          "field_path": "events[6].sources[0].url"
+        }
+      ],
+      "final_url": "https://www.app.com.pk/punjab/punjab-cm-huawei-agree-to-expand-ai-digital-cooperation/",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-3da55e6586da",
+      "url": "https://www.nation.com.pk/27-Sep-2026/ai-curriculum-prepare-punjab-students-future-technologies-says-ali-dar",
+      "publisher": "The Nation",
+      "document_title": "AI curriculum to prepare Punjab students for future technologies, says Ali Dar",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-008",
+          "field_path": "events[7].sources[0].url"
+        }
+      ],
+      "final_url": "https://www.nation.com.pk/27-Sep-2026/ai-curriculum-prepare-punjab-students-future-technologies-says-ali-dar",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-643211c01b3d",
+      "url": "https://www.techjuice.pk/punjab-to-train-160000-teachers-under-ai-curriculum/",
+      "publisher": "TechJuice",
+      "document_title": "Punjab to Train 160,000 Teachers Under AI Curriculum",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PB-008",
+          "field_path": "events[7].sources[1].url"
+        }
+      ],
+      "final_url": "https://www.techjuice.pk/punjab-to-train-160000-teachers-under-ai-curriculum/",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    },
+    {
+      "source_id": "LIVING-9e1d09becf58",
+      "url": "https://www.nation.com.pk/02-May-2026/ali-mustafa-dar-announces-ai-delivery-unit-economic-zones-rawalpindi-rcci-visit",
+      "publisher": "The Nation",
+      "document_title": "Ali Mustafa Dar announces AI Delivery Unit, economic zones for Rawalpindi during RCCI visit",
+      "references": [
+        {
+          "dataset": "intermediate/punjab_ai_office.json",
+          "record_id": "PP-003",
+          "field_path": "promises[2].evidence_sources[3].url"
+        }
+      ],
+      "final_url": "https://www.nation.com.pk/02-May-2026/ali-mustafa-dar-announces-ai-delivery-unit-economic-zones-rawalpindi-rcci-visit",
+      "status": 200,
+      "redirects": 0,
+      "error_code": null,
+      "error_message": null,
+      "category": "healthy",
+      "ok": true,
+      "reason": "Received 200.",
+      "rationale": null
+    }
+  ],
+  "scope": "living-only"
+}

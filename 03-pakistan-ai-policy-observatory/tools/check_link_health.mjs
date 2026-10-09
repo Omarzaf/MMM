@@ -4,9 +4,12 @@ import {
   DEFAULT_POLICY_PATH,
   ROOT,
   loadPolicy,
+  loadDataset,
+  collectSources,
   runLinkHealthCheck,
   writeReport,
 } from "./link_health.mjs";
+import { loadLivingSources } from "./living_link_sources.mjs";
 
 function parseArgs(argv) {
   const args = {
@@ -35,6 +38,9 @@ function parseArgs(argv) {
     } else if (token === "--max-redirects" && next) {
       args.maxRedirects = Number(next);
       index += 1;
+    } else if (token === "--include-living" || token === "--living-only") {
+      if (args.scope) throw new Error("Choose only one living scope flag.");
+      args.scope = token;
     } else if (token === "--help") {
       args.help = true;
     } else {
@@ -46,7 +52,8 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log("Usage: node tools/check_link_health.mjs [--policy path] [--output path] [--timeout-ms N] [--concurrency N] [--max-redirects N]");
+  console.log("Usage: node tools/check_link_health.mjs [--policy path] [--output path] [--timeout-ms N] [--concurrency N] [--max-redirects N] [--include-living | --living-only]");
+  console.log("Default: frozen 111-source register. Living scopes include all URLs in the policy register, backfill/follow-ups and Punjab actor/events/promises, retaining citation paths.");
 }
 
 const args = parseArgs(process.argv.slice(2));
@@ -56,13 +63,23 @@ if (args.help) {
 }
 
 const policy = await loadPolicy(args.policyPath);
+let sources;
+if (args.scope) {
+  const living = loadLivingSources(ROOT);
+  sources = args.scope === "--living-only" ? living : [
+    ...collectSources(await loadDataset(path.resolve(ROOT, policy.dataset_path))),
+    ...living,
+  ];
+}
 const report = await runLinkHealthCheck({
+  sources,
   policy,
   timeoutMs: args.timeoutMs,
   concurrency: args.concurrency,
   maxRedirects: args.maxRedirects,
 });
 
+if (args.scope) report.scope = args.scope.slice(2);
 const outputPath = args.outputPath ?? policy.output_path;
 const written = await writeReport(report, outputPath);
 
