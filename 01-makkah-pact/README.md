@@ -1,5 +1,11 @@
 # I — The Makkah Pact: Can a Treaty Deter War Without Starting One?
 
+## TL;DR
+
+- Start with the four findings and use the essay’s section navigator for the models.
+- The article is the edited argument; the two research reports retain its longer background.
+- The reader changes in this branch are local and have not been published.
+
 Essay. A game-theory reading of the Saudi–Pakistani–Turkish defence agreement signed on 7 August 2026, and why the maths of deterrence demands imperfection.
 
 Read it live: https://meaning-man-and-model.vercel.app/makkah-pact.html

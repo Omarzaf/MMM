@@ -1,5 +1,11 @@
 # Analysis and Robustness Plan
 
+## TL;DR
+
+- Defines how to compare musical reach, livelihoods, institutions and inclusion.
+- The proposed track sample, interviews and income observations still need collection.
+- Keep platform metrics, missingness and the 2026 epilogue separate in analysis.
+
 **Version:** 1.0  
 **Date:** 23 August 2026
 

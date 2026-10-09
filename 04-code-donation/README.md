@@ -1,5 +1,11 @@
 # IV — Code Donation: the situation of Pakistan’s open-source community
 
+## TL;DR
+
+- The article compares developer-base growth with public contribution in the study’s dated snapshot.
+- The 140-economy panel tests an eligibility association; it does not establish a causal effect.
+- The prepared article has a shorter summary and section navigator; historical prose and figure inputs remain preserved.
+
 Essay, Meaning, Man and Model. Read it live: https://umarzafar.vercel.app/code-donation.html
 
 > **About this folder.** `article/` holds the essay as published on umarzafar.vercel.app: `code-donation.html` with its stylesheet, script and the site’s `theme-boot.js`. It includes a later editing pass that `code-donation-meaning-man.html` and `code-donation.md` below do not, so where they differ, `article/` is the published text. Everything else is the working folder the essay was built from, described below.
@@ -16,7 +22,7 @@ carries three entries ahead of this one; the repo-root index had drifted behind 
 
 | File | What it is |
 |---|---|
-| `code-donation-meaning-man.html` | **The entry.** Standalone MMM page, figures inlined. This is the published artefact, linked from `index.html`. |
+| `code-donation-meaning-man.html` | Earlier standalone MMM working page, figures inlined. Use `article/code-donation.html` for the later edited text and this branch’s prepared reader update. |
 | `code-donation.md` | The prose source. Edit here, then re-apply changes to the HTML. |
 | `verbalized-sampling/` | The VS run. `vs-prompts.txt` is emitted by the installed library; `vs-run.json` is the k=5 tail-tuned run over five load-bearing passages, with every candidate, its verbalized probability, the selection and why. |
 | `figures/*.svg` | Five figures, authored against MMM colour tokens as CSS custom properties with hex fallbacks, so they inherit the page theme in both light and dark mode. Inlined into the entry by `scripts/06-inline-figures.py`. |
@@ -73,7 +79,9 @@ The library needs Python 3.10+ and its full dependency set pulls torch and trans
 the prompt machinery is loaded directly with only pydantic present — real prompts, no LLM
 client stack. It ships no model, so the sampled model is the assistant.
 
-## Status
+## Historical working-draft status
+
+The note below belongs to the earlier working draft, not the published article copy described at the top. The reader edits on this branch remain local.
 
 Draft, not published. Before release: re-point the PSEB Annual Report citation at PSEB's
 own publication rather than the third-party mirror, verify (or drop) the five

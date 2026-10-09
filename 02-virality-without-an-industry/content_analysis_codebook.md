@@ -1,5 +1,11 @@
 # Content Analysis Codebook
 
+## TL;DR
+
+- Codes representations in recorded works and their official visual material.
+- Pilot with two coders and retain uncertainty; reliability thresholds govern later comparisons.
+- A song does not establish an artist’s beliefs or a listener’s behaviour.
+
 **Corpus:** 120 tracks and associated official music videos, selected from the 360-track research sample  
 **Version:** 1.0  
 **Date:** 23 August 2026

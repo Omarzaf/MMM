@@ -95,6 +95,16 @@ function renderOpening(chapter, imageIndex, sourceIndex, rootDir) {
         <p class="deck">${escapeHtml(chapter.deck)}</p>
         <p class="framing-line">A research design, not a victory lap.</p>
       </header>
+      <section class="reader-tldr" aria-label="TL;DR">
+          <p class="eyebrow">TL;DR</p>
+          <ul>
+            <li>The record traces expanding musical reach; it does not establish secure livelihoods.</li>
+            <li>Platform statistics, artist accounts and official data answer different questions.</li>
+            <li>Income, contracts and ownership need direct evidence; the proposed fieldwork remains to be collected.</li>
+            <li>The quantitative design covers 2014–2025. The 2026 material is a descriptive epilogue.</li>
+          </ul>
+          <nav class="reader-routes" aria-label="Choose a reading depth"><a href="#chapter-01">Read the story</a><a href="#chapter-03">Explore evidence</a><a href="#chapter-08">Sources and files</a></nav>
+      </section>
       <div class="opening-analysis opening-analysis--lead">
         <h2 id="chapter-${number}-title"><span>${number}</span> ${escapeHtml(chapter.title)}</h2>
         ${renderParagraph(lead, sourceIndex)}

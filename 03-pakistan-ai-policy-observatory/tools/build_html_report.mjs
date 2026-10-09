@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadLiving } from './html/living_data.mjs';
 import { LIVING_CSS, LIVING_JS, backfillSection, livingStats, partMark, punjabSection, readingGuide, registerSection } from './html/living_sections.mjs';
+import { enhanceReaderHtml } from './html/reader_experience.mjs';
 import { formatDate, roman } from './html/format.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -365,7 +366,7 @@ const note = (tag, body) => `<aside class="margin-note"><p class="margin-thought
 /* ---------------------------------------------------------------------------
    Page
 --------------------------------------------------------------------------- */
-const html = `<!doctype html>
+let html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Muhammad Umar Zafar"><meta name="description" content="Living edition, last updated ${esc(asOfLong)}: Pakistan's AI and technology policy on paper (${living.register.length}-instrument register) beside what runs (the verified evidence ledger for ${esc(periodLabel)}), with a retrospective backfill to ${esc(asOfLong)} and a Punjab Office of AI lane."><title>Pakistan AI Policy Observatory — living edition, updated ${esc(asOfLong)}</title>
 <script>(function(){var t=null;try{t=localStorage.getItem('mmm-theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
@@ -876,6 +877,8 @@ revealHash();
 ${LIVING_JS}
 </script>
 </body></html>`;
+
+html = enhanceReaderHtml(html, {living, records, rungRows, linkAudit:JSON.parse(fs.readFileSync(path.join(root,'intermediate/living_link_health_2026-10-09.json'),'utf8'))}, {css:fs.readFileSync(path.join(root,'tools/html/reader_experience.css'),'utf8'),js:fs.readFileSync(path.join(root,'tools/html/reader_workspace.js'),'utf8')});
 
 // Empty optional fields leave indented blank lines; keep the artifact diff-clean.
 fs.writeFileSync(pagePath, html.replace(/^[ \t]+$/gm, ''));

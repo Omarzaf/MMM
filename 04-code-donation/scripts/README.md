@@ -1,5 +1,11 @@
 # Reproduction scripts
 
+## TL;DR
+
+- Reproduce the economy panel, statistical comparisons and figures from the listed GitHub and World Bank inputs.
+- Adjust each script’s local paths before running; the retrieval snapshot is 19 September 2026 and the GitHub release is Q1 2026.
+- Run the numbered scripts in order. Reproduction does not establish causality or make the source series current.
+
 Run in order. They expect four primary files fetched into a working directory:
 
 ```bash

@@ -30,7 +30,8 @@ function chapterMarkup(number, value = html) {
 
 test('renders one accessible document outline with all nine numbered chapters', () => {
   assert.equal(count(/<header\b/g), 1);
-  assert.equal(count(/<nav\b/g), 1);
+  assert.equal(count(/<nav\b/g), 2);
+  assert.match(html, /<nav[^>]+aria-label="Choose a reading depth"/);
   assert.equal(count(/<main\b/g), 1);
   assert.equal(count(/<footer\b/g), 1);
   assert.equal(count(/<section\b[^>]*data-chapter="(?:0[0-8])"/g), 9);

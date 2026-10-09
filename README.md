@@ -1,5 +1,11 @@
 # Meaning, Man and Model
 
+## TL;DR
+
+- Browse entries I–IV and their supporting sources; Basmati is maintained in a separate project.
+- This branch contains prepared local reader updates, not proof of a new public release.
+- Start with each entry’s summary, then follow figures into data and methods.
+
 A series by Umar Zafar. I build projects with AI, and write about what happens along the way: where the model is useful, where it isn't, and what that says about the people using it.
 
 This repository holds every published entry and the research behind it, one folder per entry, so anyone can check the work. Each folder has the article as published, the data and sources it rests on, and the code that produced its figures, where there is any.
@@ -17,6 +23,10 @@ This repository holds every published entry and the research behind it, one fold
 - **II — Virality without an industry.** Pakistan can now measure musical reach far better than it can measure musicians' livelihoods. The folder holds the research design: codebooks, a proposition matrix, a source map, an annotated bibliography, and the interview, fieldwork and ethics protocols. It also holds the code that builds the page.
 - **III — Pakistan AI & tech policy: on paper, and what runs.** The local living edition, updated 9 October 2026, combines a 51-instrument policy register with the original 52-record / 111-source evidence package, 16 retrospective events and 8 watchlist follow-ups, plus 8 Punjab Office of AI events and 7 promises. It includes the datasets, generator and 57 offline output checks. The Word report and Excel workbook remain the frozen 18 Aug–3 Sep edition. The [dated source-access audit](03-pakistan-ai-policy-observatory/intermediate/living_link_health_2026-10-09.md) records unresolved URL failures. This update is staged locally; the live link is not the living edition until publication is separately approved.
 - **IV — Code Donation.** Pakistan built every input to an open-source economy except the one that pays for it. The folder holds the essay, a 140-economy panel, the figure scripts and the original research memo.
+
+## Entry V — Basmati
+
+Basmati has a seven-scene story and a separate research view. Its source is maintained in the separate Basmati project; the recorded public route is [Basmati](https://umarzafar.vercel.app/basmati.html). This repository does not contain that source package.
 
 ## How to review an entry
 

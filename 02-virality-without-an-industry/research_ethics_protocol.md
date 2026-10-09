@@ -1,5 +1,11 @@
 # Research Ethics and Data-Protection Protocol
 
+## TL;DR
+
+- Defines consent, anonymity, withdrawal and protection of sensitive research material.
+- Permission to participate does not imply permission to identify, quote or publish documents.
+- Review indirect identification risks before using an account from a small professional network.
+
 **Study:** Virality Without an Industry?  
 **Version:** 1.0  
 **Date:** 23 August 2026

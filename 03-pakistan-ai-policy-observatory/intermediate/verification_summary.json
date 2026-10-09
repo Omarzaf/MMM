@@ -117,7 +117,7 @@
     {
       "name": "HTML student guide structure",
       "passed": true,
-      "detail": "student guide sits between the TL;DR and Section I inside the frame, and is linked from the contents rail"
+      "detail": "compact TL;DR and story precede the research frame; student guide remains linked from the story and contents rail in methods"
     },
     {
       "name": "HTML student resource links",

@@ -8,16 +8,16 @@
   <style>
 /* fonts.css — GENERATED, do not hand-edit.
    Latin-subset Newsreader + IBM Plex Mono (SIL Open Font License 1.1),
-   shipped as package-local woff2 under assets/hiphop-pakistan/fonts/ and
+   shipped as package-local woff2 under ../assets/hiphop-pakistan/fonts/ and
    referenced by relative path — no external requests, no data: URIs, so the
    package stays within its self-contained security contract (verify-site).
    Prepended into the single inlined <style> at build time. */
-@font-face{font-family:"Newsreader";font-style:normal;font-weight:400;font-display:swap;src:url("assets/hiphop-pakistan/fonts/newsreader-400.woff2") format("woff2");}
-@font-face{font-family:"Newsreader";font-style:normal;font-weight:500;font-display:swap;src:url("assets/hiphop-pakistan/fonts/newsreader-500.woff2") format("woff2");}
-@font-face{font-family:"Newsreader";font-style:italic;font-weight:400;font-display:swap;src:url("assets/hiphop-pakistan/fonts/newsreader-400-italic.woff2") format("woff2");}
-@font-face{font-family:"Newsreader";font-style:italic;font-weight:500;font-display:swap;src:url("assets/hiphop-pakistan/fonts/newsreader-500-italic.woff2") format("woff2");}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("assets/hiphop-pakistan/fonts/ibm-plex-mono-400.woff2") format("woff2");}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("assets/hiphop-pakistan/fonts/ibm-plex-mono-500.woff2") format("woff2");}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/hiphop-pakistan/fonts/newsreader-400.woff2") format("woff2");}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:500;font-display:swap;src:url("../assets/hiphop-pakistan/fonts/newsreader-500.woff2") format("woff2");}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:400;font-display:swap;src:url("../assets/hiphop-pakistan/fonts/newsreader-400-italic.woff2") format("woff2");}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:500;font-display:swap;src:url("../assets/hiphop-pakistan/fonts/newsreader-500-italic.woff2") format("woff2");}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/hiphop-pakistan/fonts/ibm-plex-mono-400.woff2") format("woff2");}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("../assets/hiphop-pakistan/fonts/ibm-plex-mono-500.woff2") format("woff2");}
 
 :root {
   --paper: #f4f1ea; --paper-deep: #eae4d8; --ink: #2e2b27;
@@ -1568,7 +1568,7 @@ footer p {
   }
 
   .opening-analysis--lead {
-    grid-row: 2;
+    grid-row: 3;
     margin-top: clamp(2.5rem, 4vw, 4rem);
   }
 
@@ -1577,9 +1577,11 @@ footer p {
   }
 
   .opening-analysis--body {
-    grid-row: 3;
+    grid-row: 4;
     margin-top: clamp(3rem, 5vw, 5rem);
   }
+
+  .reader-tldr { grid-column: 3 / span 8; grid-row: 2; }
 
   .chapter-layout {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1606,6 +1608,7 @@ footer p {
   }
 
   .hero-copy,
+  .reader-tldr,
   .contact-sheet,
   .hero-grid > .field-note,
   .opening-analysis,
@@ -2017,6 +2020,12 @@ footer p {
     margin-top: 3mm;
   }
 }
+/* The shared short entrance stays readable before the detailed chapter flow. */
+.reader-tldr { max-width: 65ch; margin: 1.5rem 0; }
+.reader-tldr ul { padding-left: 1.2em; }
+.reader-tldr li { margin: .4em 0; font-size: 1rem; line-height: 1.55; }
+.reader-routes { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.reader-routes a { display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 </head>
@@ -2047,6 +2056,16 @@ footer p {
         <p class="deck">The Political Economy of Pakistan&#39;s Music Revival, 2014–2026</p>
         <p class="framing-line">A research design, not a victory lap.</p>
       </header>
+      <section class="reader-tldr" aria-label="TL;DR">
+          <p class="eyebrow">TL;DR</p>
+          <ul>
+            <li>The record traces expanding musical reach; it does not establish secure livelihoods.</li>
+            <li>Platform statistics, artist accounts and official data answer different questions.</li>
+            <li>Income, contracts and ownership need direct evidence; the proposed fieldwork remains to be collected.</li>
+            <li>The quantitative design covers 2014–2025. The 2026 material is a descriptive epilogue.</li>
+          </ul>
+          <nav class="reader-routes" aria-label="Choose a reading depth"><a href="#chapter-01">Read the story</a><a href="#chapter-03">Explore evidence</a><a href="#chapter-08">Sources and files</a></nav>
+      </section>
       <div class="opening-analysis opening-analysis--lead">
         <h2 id="chapter-00-title"><span>00</span> Opening contradiction</h2>
         <div class="prose-block">
@@ -2057,8 +2076,8 @@ footer p {
       <div class="contact-sheet" aria-label="Opening photographic contact sheet"><figure class="contact-frame" data-image="mizraab-coke-studio" data-reveal>
   <span class="frame-number" aria-hidden="true">01</span>
   <picture>
-  <source srcset="assets/hiphop-pakistan/mizraab-coke-studio-960.jpg 589w, assets/hiphop-pakistan/mizraab-coke-studio-1800.jpg 589w" sizes="(min-width: 1180px) 20vw, (min-width: 700px) 31vw, 100vw">
-  <img src="assets/hiphop-pakistan/mizraab-coke-studio-960.jpg" width="589" height="405" alt="Musicians performing on the Coke Studio set in 2011." decoding="async">
+  <source srcset="../assets/hiphop-pakistan/mizraab-coke-studio-960.jpg 589w, ../assets/hiphop-pakistan/mizraab-coke-studio-1800.jpg 589w" sizes="(min-width: 1180px) 20vw, (min-width: 700px) 31vw, 100vw">
+  <img src="../assets/hiphop-pakistan/mizraab-coke-studio-960.jpg" width="589" height="405" alt="Musicians performing on the Coke Studio set in 2011." decoding="async">
 </picture>
   <figcaption>
     <strong>Musicians performing on the Coke Studio set in 2011.</strong>
@@ -2070,8 +2089,8 @@ footer p {
 <figure class="contact-frame" data-image="radio-pakistan-building" data-reveal>
   <span class="frame-number" aria-hidden="true">02</span>
   <picture>
-  <source srcset="assets/hiphop-pakistan/radio-pakistan-building-960.jpg 960w, assets/hiphop-pakistan/radio-pakistan-building-1800.jpg 1920w" sizes="(min-width: 1180px) 20vw, (min-width: 700px) 31vw, 100vw">
-  <img src="assets/hiphop-pakistan/radio-pakistan-building-960.jpg" width="1920" height="1920" alt="The Radio Pakistan Building in Islamabad." loading="lazy" decoding="async">
+  <source srcset="../assets/hiphop-pakistan/radio-pakistan-building-960.jpg 960w, ../assets/hiphop-pakistan/radio-pakistan-building-1800.jpg 1920w" sizes="(min-width: 1180px) 20vw, (min-width: 700px) 31vw, 100vw">
+  <img src="../assets/hiphop-pakistan/radio-pakistan-building-960.jpg" width="1920" height="1920" alt="The Radio Pakistan Building in Islamabad." loading="lazy" decoding="async">
 </picture>
   <figcaption>
     <strong>The Radio Pakistan Building in Islamabad.</strong>
@@ -2083,8 +2102,8 @@ footer p {
 <figure class="contact-frame" data-image="cell-towers-punjab" data-reveal>
   <span class="frame-number" aria-hidden="true">03</span>
   <picture>
-  <source srcset="assets/hiphop-pakistan/cell-towers-punjab-960.jpg 960w, assets/hiphop-pakistan/cell-towers-punjab-1800.jpg 1920w" sizes="(min-width: 1180px) 20vw, (min-width: 700px) 31vw, 100vw">
-  <img src="assets/hiphop-pakistan/cell-towers-punjab-960.jpg" width="1920" height="1440" alt="Cell towers in Punjab." loading="lazy" decoding="async">
+  <source srcset="../assets/hiphop-pakistan/cell-towers-punjab-960.jpg 960w, ../assets/hiphop-pakistan/cell-towers-punjab-1800.jpg 1920w" sizes="(min-width: 1180px) 20vw, (min-width: 700px) 31vw, 100vw">
+  <img src="../assets/hiphop-pakistan/cell-towers-punjab-960.jpg" width="1920" height="1440" alt="Cell towers in Punjab." loading="lazy" decoding="async">
 </picture>
   <figcaption>
     <strong>Cell towers in Punjab.</strong>
@@ -2564,17 +2583,17 @@ footer p {
   <strong>artist variables</strong>
   <small>Research design quantity</small>
 </li></ul>
-    <p class="figure-sources"><strong>Sources.</strong> <a class="local-reference" href="/source_map.csv">source_map.csv</a> <a class="local-reference" href="/track_dataset_codebook.csv">track_dataset_codebook.csv</a> <a class="local-reference" href="/artist_dataset_codebook.csv">artist_dataset_codebook.csv</a> <a class="local-reference" href="/analysis_plan.md">analysis_plan.md</a></p>
+    <p class="figure-sources"><strong>Sources.</strong> <a class="local-reference" href="../source_map.csv">source_map.csv</a> <a class="local-reference" href="../track_dataset_codebook.csv">track_dataset_codebook.csv</a> <a class="local-reference" href="../artist_dataset_codebook.csv">artist_dataset_codebook.csv</a> <a class="local-reference" href="../analysis_plan.md">analysis_plan.md</a></p>
     <p class="figure-limitation"><strong>Limitation.</strong> The 360-track sample, artist dataset, interviews, contracts, and income observations have not been completed in this package.</p>
   </div>
 </figure>
 <div class="prose-block">
   <p>That is why the research plan keeps the current list of sources separate from future fieldwork. The package begins with 42 starter sources. The planned study targets a 360-track sample, with 93 track variables and 51 artist variables. Those numbers are not findings about Pakistan’s music industry. They are the size of the job: what has to be collected before the project can test claims about how songs are released, which get platform attention, who holds rights, how musicians work, and how mature the industry’s institutions are. Treating them as results would mistake preparation for proof.</p>
-  <p class="source-note"><span>Package references</span> <a class="local-reference" href="/source_map.csv">source_map.csv</a> <a class="local-reference" href="/track_dataset_codebook.csv">track_dataset_codebook.csv</a> <a class="local-reference" href="/artist_dataset_codebook.csv">artist_dataset_codebook.csv</a> <a class="local-reference" href="/analysis_plan.md">analysis_plan.md</a></p>
+  <p class="source-note"><span>Package references</span> <a class="local-reference" href="../source_map.csv">source_map.csv</a> <a class="local-reference" href="../track_dataset_codebook.csv">track_dataset_codebook.csv</a> <a class="local-reference" href="../artist_dataset_codebook.csv">artist_dataset_codebook.csv</a> <a class="local-reference" href="../analysis_plan.md">analysis_plan.md</a></p>
 </div>
 <div class="prose-block">
   <p>The charts of the source list follow the same rule. The 42-source starter archive contains 13 scholarship sources, 12 platform or industry sources, 8 journalism sources, 8 official or primary sources, and 1 civil-society or monitoring source. Its quality chart records 10 Tier 1 sources, 30 Tier 2 sources, and 2 Tier 3 sources. These are the researcher’s own labels for what each source can prove, plus a count of what the archive holds. They do not rate the health of Pakistani music, rank artists, or measure cultural value. They simply tell the reader what kind of public record the argument stands on.</p>
-  <p class="source-note"><span>Package references</span> <a class="local-reference" href="/source_map.csv">source_map.csv</a></p>
+  <p class="source-note"><span>Package references</span> <a class="local-reference" href="../source_map.csv">source_map.csv</a></p>
 </div>
 <figure class="evidence-figure evidence-figure--quantitative" data-figure="source-family">
   <figcaption>
@@ -2625,7 +2644,7 @@ footer p {
 <tr><th scope="row">Civil society / monitoring</th><td>1</td></tr></tbody>
   </table>
 </div>
-    <p class="figure-sources"><strong>Sources.</strong> <a class="local-reference" href="/source_map.csv">source_map.csv</a></p>
+    <p class="figure-sources"><strong>Sources.</strong> <a class="local-reference" href="../source_map.csv">source_map.csv</a></p>
     <p class="figure-limitation"><strong>Limitation.</strong> These counts describe archive composition, not a measure of the music economy.</p>
   </div>
 </figure>
@@ -2666,7 +2685,7 @@ footer p {
 <tr><th scope="row">Tier 3</th><td>2</td></tr></tbody>
   </table>
 </div>
-    <p class="figure-sources"><strong>Sources.</strong> <a class="local-reference" href="/source_map.csv">source_map.csv</a></p>
+    <p class="figure-sources"><strong>Sources.</strong> <a class="local-reference" href="../source_map.csv">source_map.csv</a></p>
     <p class="figure-limitation"><strong>Limitation.</strong> These are researcher-coded evidentiary roles, not independent source scores.</p>
   </div>
 </figure>
@@ -2770,7 +2789,7 @@ footer p {
 <tr><th scope="row">Internationalization</th><td>1</td><td>3</td><td>3</td><td>3</td><td>2</td></tr></tbody>
   </table>
 </div>
-    <p class="figure-sources"><strong>Sources.</strong> <a class="citation" href="#source-S028" aria-label="Source S028">S028</a> <a class="citation" href="#source-S030" aria-label="Source S030">S030</a> <a class="citation" href="#source-S031" aria-label="Source S031">S031</a> <a class="citation" href="#source-S038" aria-label="Source S038">S038</a> <a class="citation" href="#source-S039" aria-label="Source S039">S039</a> <a class="local-reference" href="/analysis_plan.md">analysis_plan.md</a></p>
+    <p class="figure-sources"><strong>Sources.</strong> <a class="citation" href="#source-S028" aria-label="Source S028">S028</a> <a class="citation" href="#source-S030" aria-label="Source S030">S030</a> <a class="citation" href="#source-S031" aria-label="Source S031">S031</a> <a class="citation" href="#source-S038" aria-label="Source S038">S038</a> <a class="citation" href="#source-S039" aria-label="Source S039">S039</a> <a class="local-reference" href="../analysis_plan.md">analysis_plan.md</a></p>
     <p class="figure-limitation"><strong>Limitation.</strong> Scores describe public source availability, not industry performance.</p>
   </div>
 </figure>
@@ -2883,7 +2902,7 @@ footer p {
 </div>
 <div class="prose-block">
   <p>The seven propositions are not verdicts. P01 through P07 are working claims about access, corporate sponsorship, platform entry, songs crossing regions and languages, the reach of Pakistanis abroad, the prestige of international recognition, and the uneven way visibility turns into a living. The ledger below comes straight from the project’s proposition table rather than being rewritten as persuasive prose. That matters because every row carries its own mechanism, main measures, evidence still needed, rule for revision, and status before fieldwork. This text can explain the ledger. It should not sneak in a stronger conclusion than the table allows.</p>
-  <p class="source-note"><span>Package references</span> <a class="local-reference" href="/proposition_matrix.csv">proposition_matrix.csv</a> <a class="local-reference" href="/analysis_plan.md">analysis_plan.md</a></p>
+  <p class="source-note"><span>Package references</span> <a class="local-reference" href="../proposition_matrix.csv">proposition_matrix.csv</a> <a class="local-reference" href="../analysis_plan.md">analysis_plan.md</a></p>
 </div>
 <figure class="evidence-figure evidence-figure--semantic" data-figure="proposition-ledger">
   <figcaption>
@@ -2963,13 +2982,13 @@ footer p {
     <p><strong>Status before fieldwork.</strong> Strong qualitative rationale; measurement required</p>
   </div>
 </details></div>
-    <p class="figure-sources"><strong>Sources.</strong> <a class="local-reference" href="/proposition_matrix.csv">proposition_matrix.csv</a> <a class="local-reference" href="/analysis_plan.md">analysis_plan.md</a></p>
+    <p class="figure-sources"><strong>Sources.</strong> <a class="local-reference" href="../proposition_matrix.csv">proposition_matrix.csv</a> <a class="local-reference" href="../analysis_plan.md">analysis_plan.md</a></p>
     <p class="figure-limitation"><strong>Limitation.</strong> These are working propositions, not findings. Their pre-fieldwork statuses remain provisional.</p>
   </div>
 </figure>
 <div class="prose-block">
   <p>The revision rules are what most directly stop the project from seeing only what it hopes to see. If similar songs with no institutional backing reach audiences at similar rates, the platform-entry claim weakens. If labels without brand money, public funds, venues, and independent income keep careers going just as well, the sponsorship claim must change. If under-represented artists get similar ownership, pay, continuity, and say over decisions once career stage is taken into account, the social-diversity claim cannot stay as it is. These are not decorative caveats. They are the conditions under which the argument would lose.</p>
-  <p class="source-note"><span>Package references</span> <a class="local-reference" href="/proposition_matrix.csv">proposition_matrix.csv</a> <a class="local-reference" href="/analysis_plan.md">analysis_plan.md</a></p>
+  <p class="source-note"><span>Package references</span> <a class="local-reference" href="../proposition_matrix.csv">proposition_matrix.csv</a> <a class="local-reference" href="../analysis_plan.md">analysis_plan.md</a></p>
 </div>
 <div class="prose-block">
   <p>Read this way, Side B is not asking whether Pakistani music rose. It asks which part of the system moved, who could turn that movement into rights or income, and where the public record stops. The ledger turns optimism into duties that could prove the project wrong. Collect the measures, look for cases that break the pattern, keep platform attention apart from institutional strength, and leave unmeasured value blank until the evidence exists. It also makes later corrections a normal part of the work rather than an embarrassment.</p>
@@ -3202,11 +3221,11 @@ footer p {
         <div class="chapter-body">
 <div class="prose-block">
   <p>The methods keep six questions apart: what music gets made, who listens, whether musicians can make a living, how mature the industry’s institutions are, who is included, and how far the music reaches abroad. The planned 360-track sample, 93 track variables, and 51 artist variables are research targets, not findings. They set out what must be observed before the propositions can be tested with more confidence. Tracks are chosen on purpose rather than at random, because the study needs variety across years, languages, genres, regions, gender, routes into the industry, and cases that break the pattern. That design lets the study compare how things work. It does not turn 30 tracks a year into a statistical portrait of every Pakistani release or every scene.</p>
-  <p class="source-note"><span>Package references</span> <a class="local-reference" href="/analysis_plan.md">analysis_plan.md</a> <a class="local-reference" href="/data_collection_protocol.md">data_collection_protocol.md</a> <a class="local-reference" href="/track_dataset_codebook.csv">track_dataset_codebook.csv</a> <a class="local-reference" href="/artist_dataset_codebook.csv">artist_dataset_codebook.csv</a></p>
+  <p class="source-note"><span>Package references</span> <a class="local-reference" href="../analysis_plan.md">analysis_plan.md</a> <a class="local-reference" href="../data_collection_protocol.md">data_collection_protocol.md</a> <a class="local-reference" href="../track_dataset_codebook.csv">track_dataset_codebook.csv</a> <a class="local-reference" href="../artist_dataset_codebook.csv">artist_dataset_codebook.csv</a></p>
 </div>
 <div class="prose-block">
   <p>The interviews aim for 38 people: artists, producers, middlemen, brands or platforms, people in live music, rights and policy specialists, journalists, and fans. The interview guide asks about the cost of getting started, income ranges, late payments, contracts, platform data, how brands choose artists, live work, class, gender, language, region, the diaspora, censorship, and what people mean by an industry. A separate study of content targets 120 items, both tracks and official visual materials, with trial coding, two coders for each item, translation notes, and set thresholds for agreement between coders. Finally, network maps and step-by-step tracing connect artists, producers, labels, brands, platforms, places, and turning points, without pretending that whatever came first must have caused what came next.</p>
-  <p class="source-note"><span>Package references</span> <a class="local-reference" href="/interview_guide.md">interview_guide.md</a> <a class="local-reference" href="/content_analysis_codebook.md">content_analysis_codebook.md</a> <a class="local-reference" href="/analysis_plan.md">analysis_plan.md</a></p>
+  <p class="source-note"><span>Package references</span> <a class="local-reference" href="../interview_guide.md">interview_guide.md</a> <a class="local-reference" href="../content_analysis_codebook.md">content_analysis_codebook.md</a> <a class="local-reference" href="../analysis_plan.md">analysis_plan.md</a></p>
 </div>
 <section class="methods-architecture" data-module="methods-architecture" aria-labelledby="methods-architecture-title">
   <p class="eyebrow">Research target</p>
@@ -3307,11 +3326,11 @@ footer p {
   <strong>Publication and handoff</strong>
   <p>Publish only after source, privacy, accessibility, and reproducibility checks pass.</p>
 </li></ol>
-  <p class="figure-sources"><strong>Sources.</strong> <a class="local-reference" href="/analysis_plan.md">analysis_plan.md</a> <a class="local-reference" href="/data_collection_protocol.md">data_collection_protocol.md</a> <a class="local-reference" href="/interview_guide.md">interview_guide.md</a> <a class="local-reference" href="/content_analysis_codebook.md">content_analysis_codebook.md</a> <a class="local-reference" href="/research_ethics_protocol.md">research_ethics_protocol.md</a> <a class="local-reference" href="/fieldwork_schedule.csv">fieldwork_schedule.csv</a></p>
+  <p class="figure-sources"><strong>Sources.</strong> <a class="local-reference" href="../analysis_plan.md">analysis_plan.md</a> <a class="local-reference" href="../data_collection_protocol.md">data_collection_protocol.md</a> <a class="local-reference" href="../interview_guide.md">interview_guide.md</a> <a class="local-reference" href="../content_analysis_codebook.md">content_analysis_codebook.md</a> <a class="local-reference" href="../research_ethics_protocol.md">research_ethics_protocol.md</a> <a class="local-reference" href="../fieldwork_schedule.csv">fieldwork_schedule.csv</a></p>
 </section>
 <div class="prose-block">
   <p>The twelve-week fieldwork schedule is written as a series of checkpoints rather than hopeful dates. Recruitment waits until consent forms and data storage have been reviewed. Lists of candidate tracks wait for release dates, sources, and duplicate checks. Statistical modelling waits until problems with sources and totals are fixed. Final writing waits for cases that break the pattern, checked quotes, tests of how much the results depend on choices made along the way, and challenge from outside experts. Ethics rules count as much as statistical ones: exact incomes, contracts, allegations, and small groups whose members could be identified cannot be published without permission and a review of possible harm. Where someone could be identified, those numbers stay hidden or merged, even when that weakens a chart. Events from January through August 2026 remain an epilogue. They can update the context, but they are not mixed into full-year trends.</p>
-  <p class="source-note"><span>Package references</span> <a class="local-reference" href="/fieldwork_schedule.csv">fieldwork_schedule.csv</a> <a class="local-reference" href="/research_ethics_protocol.md">research_ethics_protocol.md</a> <a class="local-reference" href="/analysis_plan.md">analysis_plan.md</a> <a class="local-reference" href="/data_collection_protocol.md">data_collection_protocol.md</a></p>
+  <p class="source-note"><span>Package references</span> <a class="local-reference" href="../fieldwork_schedule.csv">fieldwork_schedule.csv</a> <a class="local-reference" href="../research_ethics_protocol.md">research_ethics_protocol.md</a> <a class="local-reference" href="../analysis_plan.md">analysis_plan.md</a> <a class="local-reference" href="../data_collection_protocol.md">data_collection_protocol.md</a></p>
 </div>
           <div class="chapter-conclusion" data-reveal>
   <div><h3>What this establishes</h3><p>The research design sets target samples, variables, checkpoints, robustness tests, and ethics safeguards before any proposition is treated as a finding.</p></div>
@@ -3439,7 +3458,7 @@ footer p {
         <div class="chapter-body">
 <div class="prose-block">
   <p>The liner notes are part of the argument, not a backstage appendix. The source list keeps the 42-source starter archive apart from a clearly labelled set of sources added in later research, and the source registry below counts them directly from the public source data. The bibliography keeps scholarship, official records, platform statements, journalism, and policy documents visible as different kinds of support. That separation lets a reader see why one paragraph can support a timeline, another an artist’s route, and another only an unanswered question.</p>
-  <p class="source-note"><span>Package references</span> <a class="local-reference" href="/source_map.csv">source_map.csv</a> <a class="local-reference" href="/annotated_bibliography.csv">annotated_bibliography.csv</a></p>
+  <p class="source-note"><span>Package references</span> <a class="local-reference" href="../source_map.csv">source_map.csv</a> <a class="local-reference" href="../annotated_bibliography.csv">annotated_bibliography.csv</a></p>
 </div>
 <form class="registry-controls" data-registry-controls data-enhancement-control hidden>
   <div>
@@ -4454,84 +4473,84 @@ footer p {
 </div>
 <div class="prose-block">
   <p>The download shelf holds exactly eleven files from the research package: the source map, annotated bibliography, proposition matrix, analysis plan, data collection protocol, interview guide, content analysis codebook, research ethics protocol, fieldwork schedule, track dataset codebook, and artist dataset codebook. Every link points to a file in the package. Photo credits and licences belong here too. Images still waiting for permission are listed apart from those cleared for use, so that a newspaper thumbnail, a platform post, or a label image is never mistaken for permission to reuse it.</p>
-  <p class="source-note"><span>Package references</span> <a class="local-reference" href="/source_map.csv">source_map.csv</a> <a class="local-reference" href="/annotated_bibliography.csv">annotated_bibliography.csv</a> <a class="local-reference" href="/proposition_matrix.csv">proposition_matrix.csv</a> <a class="local-reference" href="/analysis_plan.md">analysis_plan.md</a> <a class="local-reference" href="/data_collection_protocol.md">data_collection_protocol.md</a> <a class="local-reference" href="/interview_guide.md">interview_guide.md</a> <a class="local-reference" href="/content_analysis_codebook.md">content_analysis_codebook.md</a> <a class="local-reference" href="/research_ethics_protocol.md">research_ethics_protocol.md</a> <a class="local-reference" href="/fieldwork_schedule.csv">fieldwork_schedule.csv</a> <a class="local-reference" href="/track_dataset_codebook.csv">track_dataset_codebook.csv</a> <a class="local-reference" href="/artist_dataset_codebook.csv">artist_dataset_codebook.csv</a></p>
+  <p class="source-note"><span>Package references</span> <a class="local-reference" href="../source_map.csv">source_map.csv</a> <a class="local-reference" href="../annotated_bibliography.csv">annotated_bibliography.csv</a> <a class="local-reference" href="../proposition_matrix.csv">proposition_matrix.csv</a> <a class="local-reference" href="../analysis_plan.md">analysis_plan.md</a> <a class="local-reference" href="../data_collection_protocol.md">data_collection_protocol.md</a> <a class="local-reference" href="../interview_guide.md">interview_guide.md</a> <a class="local-reference" href="../content_analysis_codebook.md">content_analysis_codebook.md</a> <a class="local-reference" href="../research_ethics_protocol.md">research_ethics_protocol.md</a> <a class="local-reference" href="../fieldwork_schedule.csv">fieldwork_schedule.csv</a> <a class="local-reference" href="../track_dataset_codebook.csv">track_dataset_codebook.csv</a> <a class="local-reference" href="../artist_dataset_codebook.csv">artist_dataset_codebook.csv</a></p>
 </div>
 <div class="download-shelf" data-module="downloads">
   <p class="eyebrow">Research instruments</p>
   <h3>Download the working file</h3>
   <p>Eleven package-root documents expose the source map, coding decisions, propositions, fieldwork design, and ethical safeguards behind this publication.</p>
   <ol><li>
-  <a data-download="source_map.csv" href="/source_map.csv">
+  <a data-download="source_map.csv" href="../source_map.csv">
     <span class="download-number">01</span>
     <span>Source map</span>
     <span class="download-type">CSV</span>
   </a>
 </li>
 <li>
-  <a data-download="annotated_bibliography.csv" href="/annotated_bibliography.csv">
+  <a data-download="annotated_bibliography.csv" href="../annotated_bibliography.csv">
     <span class="download-number">02</span>
     <span>Annotated bibliography</span>
     <span class="download-type">CSV</span>
   </a>
 </li>
 <li>
-  <a data-download="proposition_matrix.csv" href="/proposition_matrix.csv">
+  <a data-download="proposition_matrix.csv" href="../proposition_matrix.csv">
     <span class="download-number">03</span>
     <span>Proposition matrix</span>
     <span class="download-type">CSV</span>
   </a>
 </li>
 <li>
-  <a data-download="analysis_plan.md" href="/analysis_plan.md">
+  <a data-download="analysis_plan.md" href="../analysis_plan.md">
     <span class="download-number">04</span>
     <span>Analysis plan</span>
     <span class="download-type">MD</span>
   </a>
 </li>
 <li>
-  <a data-download="data_collection_protocol.md" href="/data_collection_protocol.md">
+  <a data-download="data_collection_protocol.md" href="../data_collection_protocol.md">
     <span class="download-number">05</span>
     <span>Data collection protocol</span>
     <span class="download-type">MD</span>
   </a>
 </li>
 <li>
-  <a data-download="interview_guide.md" href="/interview_guide.md">
+  <a data-download="interview_guide.md" href="../interview_guide.md">
     <span class="download-number">06</span>
     <span>Interview guide</span>
     <span class="download-type">MD</span>
   </a>
 </li>
 <li>
-  <a data-download="content_analysis_codebook.md" href="/content_analysis_codebook.md">
+  <a data-download="content_analysis_codebook.md" href="../content_analysis_codebook.md">
     <span class="download-number">07</span>
     <span>Content analysis codebook</span>
     <span class="download-type">MD</span>
   </a>
 </li>
 <li>
-  <a data-download="research_ethics_protocol.md" href="/research_ethics_protocol.md">
+  <a data-download="research_ethics_protocol.md" href="../research_ethics_protocol.md">
     <span class="download-number">08</span>
     <span>Research ethics protocol</span>
     <span class="download-type">MD</span>
   </a>
 </li>
 <li>
-  <a data-download="fieldwork_schedule.csv" href="/fieldwork_schedule.csv">
+  <a data-download="fieldwork_schedule.csv" href="../fieldwork_schedule.csv">
     <span class="download-number">09</span>
     <span>Fieldwork schedule</span>
     <span class="download-type">CSV</span>
   </a>
 </li>
 <li>
-  <a data-download="track_dataset_codebook.csv" href="/track_dataset_codebook.csv">
+  <a data-download="track_dataset_codebook.csv" href="../track_dataset_codebook.csv">
     <span class="download-number">10</span>
     <span>Track dataset codebook</span>
     <span class="download-type">CSV</span>
   </a>
 </li>
 <li>
-  <a data-download="artist_dataset_codebook.csv" href="/artist_dataset_codebook.csv">
+  <a data-download="artist_dataset_codebook.csv" href="../artist_dataset_codebook.csv">
     <span class="download-number">11</span>
     <span>Artist dataset codebook</span>
     <span class="download-type">CSV</span>

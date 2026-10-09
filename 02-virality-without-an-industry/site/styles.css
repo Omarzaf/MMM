@@ -1547,7 +1547,7 @@ footer p {
   }
 
   .opening-analysis--lead {
-    grid-row: 2;
+    grid-row: 3;
     margin-top: clamp(2.5rem, 4vw, 4rem);
   }
 
@@ -1556,9 +1556,11 @@ footer p {
   }
 
   .opening-analysis--body {
-    grid-row: 3;
+    grid-row: 4;
     margin-top: clamp(3rem, 5vw, 5rem);
   }
+
+  .reader-tldr { grid-column: 3 / span 8; grid-row: 2; }
 
   .chapter-layout {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1585,6 +1587,7 @@ footer p {
   }
 
   .hero-copy,
+  .reader-tldr,
   .contact-sheet,
   .hero-grid > .field-note,
   .opening-analysis,
@@ -1996,3 +1999,9 @@ footer p {
     margin-top: 3mm;
   }
 }
+/* The shared short entrance stays readable before the detailed chapter flow. */
+.reader-tldr { max-width: 65ch; margin: 1.5rem 0; }
+.reader-tldr ul { padding-left: 1.2em; }
+.reader-tldr li { margin: .4em 0; font-size: 1rem; line-height: 1.55; }
+.reader-routes { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.reader-routes a { display: inline-flex; align-items: center; min-height: 44px; }

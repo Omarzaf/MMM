@@ -229,19 +229,23 @@ check(
 const studentGuideIndex = html.indexOf('id="student-guide"');
 const tldrIndex = html.indexOf('<div class="tldr">');
 const frameIndex = html.indexOf('<div class="frame">');
-const firstNumberedSectionIndex = html.indexOf('<section id="sec-1">');
+const storyIndex = html.indexOf('id="story-panel"');
+const methodsIndex = html.indexOf('id="sec-7"');
 const studentGuideStructure =
   tldrIndex > -1 &&
   frameIndex > -1 &&
   studentGuideIndex > tldrIndex &&
-  firstNumberedSectionIndex > studentGuideIndex &&
-  tldrIndex > frameIndex &&
+  storyIndex > tldrIndex &&
+  frameIndex > storyIndex &&
+  studentGuideIndex > frameIndex &&
+  methodsIndex > studentGuideIndex &&
+  html.includes('href="#student-guide">Sources, limits and files →') &&
   countMatches(html, /<article class="student-guide-card">/g) === 4 &&
   html.includes('<a class="start-link" href="#student-guide"><span class="mono sm">Start</span><span class="t">For students</span></a>');
 check(
   "HTML student guide structure",
   studentGuideStructure,
-  studentGuideStructure ? "student guide sits between the TL;DR and Section I inside the frame, and is linked from the contents rail" : "student guide placement, cards, or navigation entry drifted",
+  studentGuideStructure ? "compact TL;DR and story precede the research frame; student guide remains linked from the story and contents rail in methods" : "student guide placement, cards, or navigation entry drifted",
 );
 
 const studentResourcePaths = [

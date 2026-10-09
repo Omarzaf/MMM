@@ -1,12 +1,18 @@
 # III — Pakistan AI & tech policy: on paper, and what runs
 
-Project, Meaning, Man and Model. Open [`index.html`](index.html) locally; its data links resolve to the files beside it. The [live entry](https://meaning-man-and-model.vercel.app/pakistan-ai-policy-observatory.html) is a separate publication state.
+## TL;DR
 
-> **Local living-edition update — publication pending.** This folder stages the 9 October 2026 combined edition from PDP-2026 commit `396630a`. It includes the 51-instrument register, 16 retrospective events, 8 watchlist follow-ups, 8 Punjab events and 7 promises, alongside the unchanged original 52-record / 111-source evidence package. The living update has not been pushed or deployed in this task. Source-repository CI and internal planning files are excluded.
+- Start with four findings and a five-scene visual story; Research and sources opens the full evidence.
+- This is the locally prepared 9 October edition from source commit `4e6c624`; publication is pending.
+- HTML is living. The Word report, Excel workbook and original-window data remain frozen.
+
+Open [`index.html`](index.html) locally; its data links resolve to files beside it. The [live entry](https://meaning-man-and-model.vercel.app/pakistan-ai-policy-observatory.html) is a separate publication state.
+
+> **Local living-edition update — publication pending.** Includes the 51-instrument register, 16 retrospective events, 8 watchlist follow-ups, 8 Punjab events and 7 promises, alongside the unchanged original 52-record / 111-source evidence package. Source CI and internal planning files are excluded. The imported register and its schema remain byte-identical to upstream.
 >
-> Rebuild locally with `node tools/build_html_report.mjs`, run `node tools/verify_outputs.mjs`, then rebuild once more so the page reflects the current check count. Run all tests with `node --test tools/*.test.mjs`. The source edition passed 57 offline output checks and 71 tests. The live URL audit did **not** pass: see the [dated access report](intermediate/living_link_health_2026-10-09.md).
+> Rebuild with `node tools/build_html_report.mjs`, run `node tools/verify_outputs.mjs`, then rebuild once more to incorporate the verification count. Run tests with `node --test tools/*.test.mjs`. The source passed 83 tests and 57 output checks. The dated live URL audit did **not** pass: see [the access report](intermediate/living_link_health_2026-10-09.md).
 >
-> Only HTML is living. DOCX/XLSX and original-window data remain frozen at 18 Aug–3 Sep 2026. The generator and required living inputs are included; rebuilding this snapshot must reproduce its committed HTML.
+> This copy has not been pushed or deployed. Rebuilding must reproduce its committed HTML.
 
 ---
 
@@ -59,6 +65,8 @@ node tools/build_html_report.mjs
 node --test tools/*.test.mjs
 ```
 
+The reader keeps one short scene visible at a time, opens plotted marks at their exact evidence dossiers, and paginates research results in groups of 12. Mobile navigation, browser Back and a no-JavaScript full-text fallback preserve access to the underlying record. The source-access view uses the dated 9 October audit; it makes no live requests.
+
 The verifier runs register, backfill and Punjab contracts, validates cross-references, and checks every rendered record anchor, counts, retrospective labels, coverage caveats, month-only dates, unverified disclosures, promise statuses and attribution, and embedded scripts. Negative fixtures exercise these gates. CI runs the entire Node test suite.
 
 For an explicitly requested live audit of the new material:
@@ -77,7 +85,7 @@ Use this repository as an evidence observatory rather than a news feed. Start wi
 
 ### A five-minute route
 
-1. Open [`index.html`](index.html) and read the short version and lifecycle ladder.
+1. Open [`index.html`](index.html) for the four findings and five-scene visual story. Choose **Research and sources** for the register, implementation, updates, Punjab or methods.
 2. Search or filter the evidence ledger, expand one evidence dossier, and follow its source IDs to the source register.
 3. Compare the verified facts with the source claim, confidence basis, and unresolved issues. High confidence applies to the narrow claim being assessed; it is not proof of impact or future delivery.
 4. Check the coverage tables before drawing conclusions from an apparent absence. Missing briefing intervals are unknown, not evidence that nothing happened.
@@ -195,3 +203,7 @@ The consolidated living edition was prepared locally on 2026-10-09. Publication,
 ## Link audit — 9 October 2026
 
 The [complete living-edition audit](intermediate/living_link_health_2026-10-09.md) checked 152 distinct URLs: 123 healthy, 3 allowlisted access-protection responses, 11 HTTP 404s, 12 other HTTP errors and 3 network failures. All failures are in the imported register. The audit returned exit code 1; it is not a clean publication-readiness result. The register remains unchanged pending upstream source review. HTTP access does not establish current legal status or claim accuracy.
+
+## Local implementation handoff
+
+Tasks 5 and 6 and the final local review are recorded in the [9 October completion report](docs/reviews/2026-10-09-living-entry-completion.md), including verification evidence, worktree revisions and remaining publication gates.

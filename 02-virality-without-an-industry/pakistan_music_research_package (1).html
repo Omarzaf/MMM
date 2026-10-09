@@ -1568,7 +1568,7 @@ footer p {
   }
 
   .opening-analysis--lead {
-    grid-row: 2;
+    grid-row: 3;
     margin-top: clamp(2.5rem, 4vw, 4rem);
   }
 
@@ -1577,9 +1577,11 @@ footer p {
   }
 
   .opening-analysis--body {
-    grid-row: 3;
+    grid-row: 4;
     margin-top: clamp(3rem, 5vw, 5rem);
   }
+
+  .reader-tldr { grid-column: 3 / span 8; grid-row: 2; }
 
   .chapter-layout {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1606,6 +1608,7 @@ footer p {
   }
 
   .hero-copy,
+  .reader-tldr,
   .contact-sheet,
   .hero-grid > .field-note,
   .opening-analysis,
@@ -2017,6 +2020,12 @@ footer p {
     margin-top: 3mm;
   }
 }
+/* The shared short entrance stays readable before the detailed chapter flow. */
+.reader-tldr { max-width: 65ch; margin: 1.5rem 0; }
+.reader-tldr ul { padding-left: 1.2em; }
+.reader-tldr li { margin: .4em 0; font-size: 1rem; line-height: 1.55; }
+.reader-routes { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.reader-routes a { display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 </head>
@@ -2047,6 +2056,16 @@ footer p {
         <p class="deck">The Political Economy of Pakistan&#39;s Music Revival, 2014–2026</p>
         <p class="framing-line">A research design, not a victory lap.</p>
       </header>
+      <section class="reader-tldr" aria-label="TL;DR">
+          <p class="eyebrow">TL;DR</p>
+          <ul>
+            <li>The record traces expanding musical reach; it does not establish secure livelihoods.</li>
+            <li>Platform statistics, artist accounts and official data answer different questions.</li>
+            <li>Income, contracts and ownership need direct evidence; the proposed fieldwork remains to be collected.</li>
+            <li>The quantitative design covers 2014–2025. The 2026 material is a descriptive epilogue.</li>
+          </ul>
+          <nav class="reader-routes" aria-label="Choose a reading depth"><a href="#chapter-01">Read the story</a><a href="#chapter-03">Explore evidence</a><a href="#chapter-08">Sources and files</a></nav>
+      </section>
       <div class="opening-analysis opening-analysis--lead">
         <h2 id="chapter-00-title"><span>00</span> Opening contradiction</h2>
         <div class="prose-block">

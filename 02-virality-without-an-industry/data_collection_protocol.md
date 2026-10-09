@@ -1,5 +1,11 @@
 # Data Collection and Sampling Protocol
 
+## TL;DR
+
+- Defines works, tracks, artists and dated attention observations before sampling.
+- Uses a purposive sample across 2014–2025; it does not claim population representativeness.
+- Collect provenance and missingness alongside each observation; keep 2026 separate.
+
 **Version:** 1.0  
 **Date:** 23 August 2026
 

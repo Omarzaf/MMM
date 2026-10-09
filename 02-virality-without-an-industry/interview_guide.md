@@ -1,5 +1,11 @@
 # Semi-Structured Interview Guide
 
+## TL;DR
+
+- A semi-structured guide for proposed interviews about work, rights and distribution.
+- Ask separately about participation, recording, identification and quotation.
+- Interview accounts explain experiences and mechanisms; they are not audited income or a representative survey.
+
 **Study:** Virality Without an Industry? The Political Economy of Pakistan's Music Revival, 2014-2026  
 **Version:** 1.0  
 **Date:** 23 August 2026  
