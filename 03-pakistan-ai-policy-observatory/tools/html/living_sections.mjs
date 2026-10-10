@@ -238,6 +238,7 @@ function instrumentCard(record, byId, linkIssues = new Map(), statusDate = recor
     ${fieldHtml("Related instruments", related.length ? `<span class="source-links">${idLinks(related, (id) => `#reg-${esc(id)}`)}</span>` : "")}
     ${fieldHtml("Secondary sources", record.secondary_sources.length ? `<span class="source-links">${record.secondary_sources.map((url, i) => `<a href="${sourceHref(url)}" ${BLANK}>Source ${i + 1}</a>`).join("")}</span>${record.secondary_sources.map((url, i) => linkIssues.has(url) ? linkWarning(`Source ${i + 1}`, "secondary", linkIssues.get(url)) : "").join("")}` : "")}
     ${field("Verification", `${record.verification} — ${recordCheckLabel(record, statusDate)}`)}
+    ${field("Verification note", record.verification_note)}
   </dl><p class="mono sm machine-id">${esc(record.id)} · ${esc(record.type)} · register</p></details>
 </div>
 </article>`;

@@ -7,7 +7,8 @@ import {esc} from './html/format.mjs';
 import {LINK_AUDIT_PATH, loadLinkAudit, loadLiving} from './html/living_data.mjs';
 import {DESTINATIONS, registerCells, evidenceCells, eventTimeline, originalTimeline, promiseBoard, sourceAccess, readerEntrance, readerFacts, storyCopy, evidenceMatrix, workspaceHeader} from './html/reader_experience.mjs';
 import {registerSection, livingStats} from './html/living_sections.mjs';
-import {utcStamp, shortDate, registerChecks} from './html/format.mjs';
+import {utcStamp, shortDate, registerChecks, capitalise, words as numberWords} from './html/format.mjs';
+const Words=n=>capitalise(numberWords(n));
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const data=JSON.parse(read('intermediate/research_dataset.json'));
@@ -35,7 +36,9 @@ test('short reading budgets are enforced, with one exact evidence destination pe
 });
 
 test('short-story numeric claims still agree with the unchanged populations',()=>{
-  assert.equal(living.register.length,51);assert.equal(living.register.filter(r=>r.verification==='Unverified').length,9);
+  // Register counts are pinned to the import record, so a re-import updates them through PROVENANCE.md, not here.
+  const [,total,verified,unverified]=read('register/PROVENANCE.md').match(/^- Records: (\d+) total, (\d+) Verified, (\d+) Unverified/m).map(Number);
+  assert.equal(living.register.length,total);assert.equal(living.register.filter(r=>r.verification==='Verified').length,verified);assert.equal(living.register.filter(r=>r.verification==='Unverified').length,unverified);
   assert.equal(data.events.length,36);assert.equal(data.baselines.length,16);
   assert.equal(living.backfill.events.length,16);assert.equal(living.backfill.events.filter(r=>r.confidence==='Low').length,9);
   assert.equal(living.punjab.promises.length,7);assert.equal(living.punjab.promises.filter(p=>p.status==='Partly evidenced').length,1);
@@ -163,16 +166,22 @@ test('source-access rows use the same categories as their filters and only HTTP(
 });
 
 test('living numbers are computed: a perturbed population leaves no stale literal behind',()=>{
+  const S=data.sources.length;
   const dropFirst=(list,pred)=>{const i=list.findIndex(pred);return list.filter((_,j)=>j!==i);};
   const register=dropFirst(living.register,r=>r.verification==='Unverified');
   const backfill={...living.backfill,events:dropFirst(living.backfill.events,e=>e.confidence==='Low'),watchlist_followups:dropFirst(living.backfill.watchlist_followups,f=>f.status.startsWith('No outcome'))};
   const punjab={...living.punjab,promises:dropFirst(living.punjab.promises,p=>p.status.startsWith('Not evidenced'))};
   const recs=dropFirst(dropFirst(dropFirst(records,r=>r.recordType==='Baseline'),r=>r.recordType==='Baseline'),r=>r.recordType==='Baseline');
   const auditLess={...audit,results:audit.results.slice(1)};
-  const ctx=ctxFor({living:{...living,register,backfill,punjab},records:recs,rungRows:[{key:'operating',name:'Reported running',members:recs.slice(0,5),total:5,byConfidence:{High:0,Medium:5,Low:0}}],briefingCount:13,sourceCount:110,linkAudit:auditLess});
-  const out=readerEntrance(ctx)+workspaceHeader(readerFacts(ctx))+evidenceMatrix(recs,readerFacts(ctx))+originalTimeline(recs,{start:'2026-08-18',end:'2026-09-03',briefings:13})+sourceAccess(auditLess,{sourceCount:110});
-  for(const stale of ['All 51','9 unverified','All 52','6 running claims','All 16','9 low confidence','51 INSTRUMENTS','9 UNVERIFIED','Fifty-one instruments','Fifty-two','Sixteen events','Six original-window','Seven milestones','Seven reported promises','Eight watchlist','Eight original watch','Five watch','36 events and 16 baselines','52 RECORDS','14 briefing units','All 152','checked 152','111-source','51 instruments','nine remain','adds 16','six are not'])assert.ok(!out.includes(stale),'stale literal: '+stale);
-  for(const fresh of ['All 50','8 unverified','All 49','5 running claims','All 15','8 low confidence','50 INSTRUMENTS','42 VERIFIED','8 UNVERIFIED','Fifty instruments','Forty-nine original-window','Fifteen events','Five original-window','Six milestones','Seven watchlist','Four watch items','36 events and 13 baselines','49 RECORDS','13 briefing units','All 151','110-source'])assert.ok(out.includes(fresh),'missing computed value: '+fresh);
+  const ctx=ctxFor({living:{...living,register,backfill,punjab},records:recs,rungRows:[{key:'operating',name:'Reported running',members:recs.slice(0,5),total:5,byConfidence:{High:0,Medium:5,Low:0}}],briefingCount:13,sourceCount:S-1,linkAudit:auditLess});
+  const out=readerEntrance(ctx)+workspaceHeader(readerFacts(ctx))+evidenceMatrix(recs,readerFacts(ctx))+originalTimeline(recs,{start:'2026-08-18',end:'2026-09-03',briefings:13})+sourceAccess(auditLess,{sourceCount:S-1});
+  // Every expected literal is derived from the unperturbed data, so a re-import moves the tripwire with it.
+  const R=living.register.length,U=living.register.filter(r=>r.verification==='Unverified').length,N=records.length;
+  const E=data.events.length,BS=data.baselines.length,B=living.backfill.events.length,BL=living.backfill.events.filter(e=>e.confidence==='Low').length;
+  const P=living.punjab.promises.length,PN=living.punjab.promises.filter(p=>p.status.startsWith('Not evidenced')).length;
+  const F=living.backfill.watchlist_followups.length,FN=living.backfill.watchlist_followups.filter(f=>f.status.startsWith('No outcome')).length,A=audit.results.length;
+  for(const stale of [`All ${R}`,`${U} unverified`,`All ${N}`,'6 running claims',`All ${B}`,`${BL} low confidence`,`${R} INSTRUMENTS`,`${U} UNVERIFIED`,`${Words(R)} instruments`,Words(N),`${Words(B)} events`,'Six original-window',`${Words(P)} milestones`,`${Words(P)} reported promises`,`${Words(F)} watchlist`,`${Words(F)} original watch`,`${Words(FN)} watch`,`${E} events and ${BS} baselines`,`${N} RECORDS`,'14 briefing units',`All ${A}`,`checked ${A}`,`${S}-source`,`${R} instruments`,`${numberWords(U)} remain`,`adds ${B}`,`${numberWords(PN)} are not`])assert.ok(!out.includes(stale),'stale literal: '+stale);
+  for(const fresh of [`All ${R-1}`,`${U-1} unverified`,`All ${N-3}`,'5 running claims',`All ${B-1}`,`${BL-1} low confidence`,`${R-1} INSTRUMENTS`,`${R-U} VERIFIED`,`${U-1} UNVERIFIED`,`${Words(R-1)} instruments`,`${Words(N-3)} original-window`,`${Words(B-1)} events`,'Five original-window',`${Words(P-1)} milestones`,`${Words(F-1)} watchlist`,`${Words(FN-1)} watch items`,`${E} events and ${BS-3} baselines`,`${N-3} RECORDS`,'13 briefing units',`All ${A-1}`,`${S-1}-source`])assert.ok(out.includes(fresh),'missing computed value: '+fresh);
   const stats=livingStats({register,backfill,punjab,asOf:living.asOf});
   const reg=registerSection(register,stats,{num:1,figNo:1,provenance:'x',linkAudit:{...audit1009,results:audit1009.results.filter(r=>r.status!==404||r.url!==audit1009.results.find(x=>x.status===404).url)}});
   assert.match(reg,/twenty-five register source URLs could not be reached, including ten that returned HTTP 404; three more returned access-protection responses/);
@@ -232,4 +241,10 @@ test('allowlist policy: SBP and SECP 403 are browser-confirmed; commerce.gov.pk 
     assert.match(byHost.get(host).rationale,/2026-10-10/);
   }
   assert.ok(![...byHost.keys()].some(h=>/commerce\.gov\.pk$/.test(h)),'commerce.gov.pk was never confirmed in a browser');
+});
+
+test('an upstream verification note is shown on its register card',()=>{
+  const noted=living.register.filter(r=>r.verification_note);
+  assert.ok(noted.length>0,'the reconciled register carries at least one verification_note');
+  for(const r of noted){const card=html.match(new RegExp('<article\\b[^>]*id="reg-'+r.id+'"[\\s\\S]*?</article>'));assert.ok(card,r.id);assert.ok(card[0].includes(esc(r.verification_note)),r.id+' note missing');}
 });

@@ -4,14 +4,26 @@
 imports from the PakTechPolicy repository.
 
 - Source repo: `PakTechPolicy` (upstream source repository)
-- Branch: `fix/dead-source-links`
-- Commit: `710ab9b`
+- Branch: `reconcile/dead-links-onto-main`
+- Commit: `613e727`
 - Source paths: `data/policies.json`, `docs/content-schema.md`
-- Import date: 2026-10-10 (previous import: `feat/pak-tech-policy-v1` @ `0e8c6ea`, 2026-10-09)
-- sha256 of `policies.json`: `87014d2bda1b8c3b55fea332814c94548a13d2a0c06b47b0849f5c205938c68f`
-- `content-schema.md`: unchanged upstream between `0e8c6ea` and `710ab9b`; byte-identical
-- Records: 51 total, 42 Verified, 9 Unverified (12 domains)
+- Import date: 2026-10-10 (previous imports: `fix/dead-source-links` @ `710ab9b`, 2026-10-10; `feat/pak-tech-policy-v1` @ `0e8c6ea`, 2026-10-09)
+- sha256 of `policies.json`: `cd7a6f4eb1dc297087545aa23936b4fcc4a3f5277f8dd38bc316c4a1b663d588`
+- sha256 of `content-schema.md`: `5e9102dcbe4ddfc4ee8981d26c3e381991eb94d31b36f96d950944913ca9172b`
+- Records: 51 total, 41 Verified, 10 Unverified (12 domains)
 - `last_verified`: 36 records 2026-07-25, 15 records 2026-10-10
+
+## 2026-10-10 reconciliation with GitHub main
+
+`613e727` merges the dead-link repairs (`710ab9b`) onto PakTechPolicy's GitHub
+`main`. The only register change against the `710ab9b` import is GitHub main's
+downgrade of `sindh-transparency-rti-act-2016`: `status` and `verification`
+are now `Unverified`, with a `verification_note` explaining that both official
+Sindh document endpoints failed direct retrieval in the 26 July 2026 release
+audit. That moves the register from 42 Verified / 9 Unverified to
+41 Verified / 10 Unverified. `content-schema.md` is re-imported from the same
+commit; it now documents `verification_note` (plus upstream-only indicator and
+official-source contracts that this repository does not use).
 
 ## 2026-10-10 source repair
 

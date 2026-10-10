@@ -5,6 +5,7 @@ import { loadLinkAudit, loadLiving } from './html/living_data.mjs';
 import { LIVING_CSS, LIVING_JS, backfillSection, livingStats, partMark, punjabSection, readingGuide, registerSection } from './html/living_sections.mjs';
 import { enhanceReaderHtml } from './html/reader_experience.mjs';
 import { formatDate, roman, utcStamp } from './html/format.mjs';
+import { FIGURES_CSS, FIGURES_JS, explanatoryFigures } from './html/explanatory_figures.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'intermediate/research_dataset.json'), 'utf8'));
@@ -111,10 +112,10 @@ const confidenceMark = confidence => {
   if (confidence === 'Medium') return '<svg class="cmark" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="none" stroke="var(--ink-5)" stroke-width="1.1"/></svg>';
   return '<svg class="cmark" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="none" stroke="var(--ink-5)" stroke-width="1.1" stroke-dasharray="1.6 1.6"/></svg>';
 };
-const dotFor = (confidence, cx, cy) => {
-  if (confidence === 'High') return `<circle cx="${cx}" cy="${cy}" r="3.4" fill="var(--ink-3)"/>`;
-  if (confidence === 'Medium') return `<circle cx="${cx}" cy="${cy}" r="3.4" fill="none" stroke="var(--ink-5)" stroke-width="1"/>`;
-  return `<circle cx="${cx}" cy="${cy}" r="3.4" fill="none" stroke="var(--ink-5)" stroke-width="1" stroke-dasharray="1.6 1.6"/>`;
+const dotFor = (confidence, cx, cy, r = 3.4) => {
+  if (confidence === 'High') return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--ink-3)"/>`;
+  if (confidence === 'Medium') return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ink-5)" stroke-width="1"/>`;
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ink-5)" stroke-width="1" stroke-dasharray="1.6 1.6"/>`;
 };
 
 /* Fig. 01 — the maturity ladder, each record one point, grouped by confidence. */
@@ -339,8 +340,14 @@ const PARTS = [
 const contents = PARTS.flatMap(part => part.sections).map(([id, title], index) => [id, roman(index + 1), title]);
 const numeral = Object.fromEntries(contents.map(([id, n]) => [id, n]));
 const part = index => partMark(PARTS[index].label, PARTS[index].title, PARTS[index].sub);
-const FIGURES = ['register', 'ladder', 'window', 'backfill', 'punjab', 'pipeline', 'release'];
+const FIGURES = ['register', 'ladder', 'ground', 'corridor', 'window', 'field', 'orrery', 'calendar', 'backfill', 'punjab', 'hierarchy', 'pipeline', 'release'];
 const fig = key => { const i = FIGURES.indexOf(key); if (i < 0) throw new Error(`unknown figure ${key}`); return String(i + 1).padStart(2, '0'); };
+/* The explanatory figures first drawn for the original window (PR #3), placed
+   where each serves the reader: grounding and corridor beside the ladder, the
+   field of view beside the observed window, the orrery over the ledger, the
+   calendar over the watchlist, and the source hierarchy in method. */
+const figs = explanatoryFigures({ data, records, RUNGS, rungRows, rungOf, CONFIDENCE, sourceMap, briefings, days, start, end, windowStart,
+  coverageShare, categoryCounts, dotFor, esc, slug, month, dayMonth, fig });
 const contentsNav = PARTS.map(group => `<span class="mono sm faint nav-part">${esc(group.nav)}</span>${group.sections.map(([id, title]) => `<a href="#${id}"><span class="mono sm">${numeral[id]}</span><span class="t">${title}</span></a>`).join('')}`).join('');
 
 const signals = [
@@ -568,7 +575,7 @@ table.data td a:hover,table.data td a:focus-visible{color:var(--copper)}
 /* theme toggle */
 .theme-toggle{position:fixed;bottom:var(--space-4);right:var(--space-4);display:inline-flex;align-items:center;gap:var(--space-1);background:var(--surface-page);border:1px solid var(--rule-hairline);cursor:pointer;padding:var(--space-2) var(--space-3);color:var(--text-label);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:var(--type-label-track-sm);font-size:var(--type-label-size-sm);z-index:10}
 .theme-toggle:hover{color:var(--text-display)}
-${LIVING_CSS}@media(max-width:980px){
+${LIVING_CSS}${FIGURES_CSS}@media(max-width:980px){
 .frame{grid-template-columns:minmax(0,1fr)}
 .leftnav{display:none}
 .closing{margin-left:0}
@@ -718,6 +725,14 @@ ${part(1)}
   </div>
 
   <p>This is not an accusation of overstatement. It is a measurement problem. Rules publish themselves; operation does not. Until utilisation, accepted load, staffing or independent assurance is disclosed, the top rung stays medium no matter how many ribbons are cut.</p>
+
+  ${figs.groundLead}
+
+  ${figs.ground}
+
+  ${figs.corridorLead}
+
+  ${figs.corridor}
 </section>
 
 <section id="sec-3">
@@ -730,6 +745,10 @@ ${part(1)}
   </figure>
 
   ${note('On absence', `The corpus covers ${coverageShare.toFixed(2)}% of the observed span, in ${briefings.length} bounded windows. ${gapStatement} A quiet day in the briefings is not a quiet day in the country.`)}
+
+  ${figs.fieldLead}
+
+  ${figs.field}
 </section>
 
 <section id="sec-4">
@@ -744,6 +763,7 @@ ${part(1)}
   <span class="mono num">${numeral['sec-5']}.</span>
   <h2>The evidence ledger</h2>
   <p>All ${records.length} records, unflattened. Each carries its stated status, its rung, its confidence and the sources behind it.</p>
+  ${figs.orrery}
   ${note('A note on reading this', 'Every record carries the rung its own stated status places it on, next to that status verbatim. Disagree with a placement and the evidence to argue with is in the same row.')}
   <noscript><p class="mono sm">Filtering is unavailable without JavaScript; all ${records.length} records remain readable below.</p></noscript>
   <div class="controls">
@@ -759,7 +779,8 @@ ${part(1)}
 <section id="sec-6">
   <span class="mono num">${numeral['sec-6']}.</span>
   <h2>What would change the story</h2>
-  <p>${data.watchlist.length} named triggers that turn uncertainty into a research agenda rather than a hedge.</p>
+  <p>${data.watchlist.length} named triggers that turn uncertainty into a research agenda rather than a hedge. ${figs.calendarLead}</p>
+  ${figs.calendar}
   <div class="watch-grid">${watches}</div>
 </section>
 
@@ -776,6 +797,7 @@ ${part(3)}
   <h2>Method and limits</h2>
   <p>The briefing corpus was a discovery index, never independent corroboration. Confidence attaches to the stated claim, not to eventual delivery.</p>
   ${rubricRows}
+  ${figs.hierarchy}
   ${methodRows}
 </section>
 
@@ -876,6 +898,7 @@ document.addEventListener('click',function(e){var link=e.target.closest&&e.targe
 revealHash();
 })();
 ${LIVING_JS}
+${FIGURES_JS}
 </script>
 </body></html>`;
 
