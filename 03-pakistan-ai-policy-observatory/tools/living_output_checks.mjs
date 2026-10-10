@@ -1,9 +1,19 @@
 // SPDX-License-Identifier: MIT
-import { esc, formatDate } from "./html/format.mjs";
+import { esc, formatDate, utcStamp } from "./html/format.mjs";
 import { PROVENANCE_LABEL } from "./living_contract.mjs";
 
+/** Run the living loader and report its validators as a real pass or fail. */
+export function checkLivingContracts(load) {
+  try {
+    const living = load();
+    return { living, check: { name: "living dataset contracts", passed: true, detail: `${living.register.length} instruments, ${living.backfill.events.length} backfill events, ${living.punjab.events.length} Punjab events and ${living.punjab.promises.length} promises passed validators and cross-reference checks` } };
+  } catch (error) {
+    return { living: null, check: { name: "living dataset contracts", passed: false, detail: String(error?.message ?? error) } };
+  }
+}
+
 /** Check rendered records, labels and dates against validated living inputs. */
-export function checkLivingOutput(html, { register, backfill, punjab, asOf }) {
+export function checkLivingOutput(html, { register, backfill, punjab, asOf }, { searchCutoffUtc } = {}) {
   const checks = [];
   const check = (name, passed, detail) => checks.push({ name, passed: Boolean(passed), detail });
   const articles = new Map([...html.matchAll(/<article\b[^>]*\sid="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)].map((m) => [m[1], m[0]]));
@@ -40,6 +50,12 @@ export function checkLivingOutput(html, { register, backfill, punjab, asOf }) {
     return !card.includes(`>${esc(p.status)}</span>`) || !card.includes(esc(p.made_by));
   });
   check("HTML promise status and attribution", mismatchedPromises.length === 0, mismatchedPromises.length ? mismatchedPromises.map((p) => p.id).join(", ") : `${punjab.promises.length} promises retain status and attributed speaker`);
+  const hero = html.match(/<header class="hero reader-hero">[\s\S]*?<\/header>/)?.[0] ?? "";
+  const tldr = hero.match(/<div class="tldr">[\s\S]*?<\/div>/)?.[0] ?? "";
+  check("HTML reader TL;DR retrospective label", tldr.includes(PROVENANCE_LABEL), tldr ? `TL;DR ${tldr.includes(PROVENANCE_LABEL) ? "names" : "does not name"} the ${PROVENANCE_LABEL}` : "reader TL;DR missing");
+  const disclosures = [searchCutoffUtc ? `Search cutoff — ${utcStamp(searchCutoffUtc)}` : "Search cutoff — ", "Status — source-bounded, not a census"];
+  const missingDisclosures = disclosures.filter((text) => !hero.includes(text));
+  check("HTML reader hero disclosures", hero && missingDisclosures.length === 0, missingDisclosures.length ? `missing: ${missingDisclosures.join("; ")}` : disclosures.join("; "));
   const externalScripts = [...html.matchAll(/<script\b[^>]*\bsrc\s*=/gi)];
   check("HTML living scripts embedded", externalScripts.length === 0, `${externalScripts.length} script src attributes`);
   return checks;

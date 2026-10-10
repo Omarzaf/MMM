@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { loadLiving } from './html/living_data.mjs';
 import { LIVING_CSS, LIVING_JS, backfillSection, livingStats, partMark, punjabSection, readingGuide, registerSection } from './html/living_sections.mjs';
 import { enhanceReaderHtml } from './html/reader_experience.mjs';
-import { formatDate, roman } from './html/format.mjs';
+import { formatDate, roman, utcStamp } from './html/format.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'intermediate/research_dataset.json'), 'utf8'));
@@ -24,7 +24,7 @@ const start = utcDate(data.report.observed_period_start_utc);
 const end = utcDate(data.report.observed_period_end_utc);
 const cutoff = utcDate(data.report.search_cutoff_utc);
 const periodLabel = `${dayMonth(start)}–${dayMonth(end)} ${end.getUTCFullYear()}`;
-const cutoffLabel = `${String(cutoff.getUTCDate()).padStart(2,'0')} ${month(cutoff)} ${cutoff.getUTCFullYear()} · ${String(cutoff.getUTCHours()).padStart(2,'0')}:${String(cutoff.getUTCMinutes()).padStart(2,'0')} UTC`;
+const cutoffLabel = utcStamp(data.report.search_cutoff_utc);
 const cutoffLong = `${dayMonth(cutoff)} ${cutoff.getUTCFullYear()}`;
 const number = value => Number(value).toLocaleString('en-US');
 
@@ -33,6 +33,7 @@ if (JSON.stringify(data.audit) !== JSON.stringify(audit)) throw new Error('resea
 /* The living edition: register, retrospective backfill and Punjab lane. The
    build stops here if any of them breaks its contract. */
 const living = loadLiving(root, data);
+const linkAudit = JSON.parse(fs.readFileSync(path.join(root, 'intermediate/living_link_health_2026-10-09.json'), 'utf8'));
 const livingFacts = livingStats(living);
 const asOfLong = formatDate(living.asOf, 'day');
 
@@ -689,7 +690,7 @@ ${readingGuide(livingFacts, { ledgerRecords: records.length, windowLabel: `${day
 
 ${part(0)}
 
-${registerSection(living.register, livingFacts, { num: numeral['sec-paper'], figNo: fig('register'), provenance: `branch ${living.registerSource.branch}, commit ${living.registerSource.commit}` })}
+${registerSection(living.register, livingFacts, { num: numeral['sec-paper'], figNo: fig('register'), provenance: `branch ${living.registerSource.branch}, commit ${living.registerSource.commit}`, linkAudit })}
 
 ${part(1)}
 
@@ -878,7 +879,7 @@ ${LIVING_JS}
 </script>
 </body></html>`;
 
-html = enhanceReaderHtml(html, {living, records, rungRows, linkAudit:JSON.parse(fs.readFileSync(path.join(root,'intermediate/living_link_health_2026-10-09.json'),'utf8'))}, {css:fs.readFileSync(path.join(root,'tools/html/reader_experience.css'),'utf8'),js:fs.readFileSync(path.join(root,'tools/html/reader_workspace.js'),'utf8')});
+html = enhanceReaderHtml(html, {living, records, rungRows, report: data.report, briefingCount: briefings.length, sourceCount: data.sources.length, linkAudit}, {css:fs.readFileSync(path.join(root,'tools/html/reader_experience.css'),'utf8'),js:fs.readFileSync(path.join(root,'tools/html/reader_workspace.js'),'utf8')});
 
 // Empty optional fields leave indented blank lines; keep the artifact diff-clean.
 fs.writeFileSync(pagePath, html.replace(/^[ \t]+$/gm, ''));

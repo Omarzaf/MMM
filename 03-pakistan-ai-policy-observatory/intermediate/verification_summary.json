@@ -285,6 +285,16 @@
       "detail": "7 promises retain status and attributed speaker"
     },
     {
+      "name": "HTML reader TL;DR retrospective label",
+      "passed": true,
+      "detail": "TL;DR names the retrospective backfill"
+    },
+    {
+      "name": "HTML reader hero disclosures",
+      "passed": true,
+      "detail": "Search cutoff — 03 Sep 2026 · 04:15 UTC; Status — source-bounded, not a census"
+    },
+    {
       "name": "HTML living scripts embedded",
       "passed": true,
       "detail": "0 script src attributes"

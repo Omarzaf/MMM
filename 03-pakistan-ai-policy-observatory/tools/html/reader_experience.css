@@ -1,7 +1,8 @@
 /* Reading depth is progressive enhancement: without JS the complete document remains. */
 [hidden]{display:none!important}
 .reader-js-only{display:none!important}
-.reader-ready .reader-js-only{display:flex!important}
+.reader-ready .reader-js-only:where(:not([hidden])){display:flex!important}
+.reader-ready :where(button,p).reader-js-only:where(:not([hidden])){display:revert!important}
 .reader-ready .leftnav,.reader-ready .part-mark{display:none!important}
 .reader-ready .frame{display:block;max-width:none}
 .reader-ready .content{max-width:none}
@@ -15,6 +16,9 @@
 .reader-hero .tldr ul{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;row-gap:7px;list-style:none;padding:0;margin:0}
 .reader-hero .tldr li{font-size:16px;line-height:1.38;margin:0;padding:0;max-width:46ch}
 .reader-scope{font-family:var(--font-mono);font-size:10px;line-height:1.65;color:var(--text-support);margin:10px 0 0}
+.reader-scope span{display:inline-block;margin-right:1.4em}
+.link-warnings{margin:4px 0 0}
+.link-warning{display:block;font-size:11px;line-height:1.45;color:var(--text-support)}
 .reader-tabs{max-width:1080px;margin:0 auto;border-bottom:1px solid var(--ink-5);gap:0}
 .reader-tabs button{border:0;background:none;padding:14px 28px 14px 0;margin-right:30px;display:flex;align-items:baseline;gap:12px;font-family:var(--font-display);font-size:22px;color:var(--text-support);cursor:pointer}
 .reader-tabs button span{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
@@ -154,7 +158,7 @@
 .reader-timeline{overflow-x:auto;padding-bottom:5px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.reader-point{transition:none!important}}
-@media print{.reader-tabs,.reader-story-footer,.story-route,.reader-pager,.workspace-nav,.workspace-mobile,.reader-return{display:none!important}.reader-ready #research-panel[hidden],.reader-ready [data-reader-destination][hidden],.reader-ready [data-record][hidden],.reader-ready [data-instrument][hidden],.reader-ready [data-source][hidden],.reader-ready [data-entry][hidden]{display:block!important}.reader-ready tr[data-source][hidden]{display:table-row!important}.reader-context,.reader-context>*{display:block!important}}
+@media print{.reader-tabs,.reader-story-footer,.story-route,.reader-pager,.workspace-nav,.workspace-mobile,.reader-return{display:none!important}.reader-ready #research-panel[hidden],.reader-ready [data-reader-destination][hidden],.reader-ready [data-record][hidden],.reader-ready [data-instrument][hidden],.reader-ready [data-source][hidden],.reader-ready [data-entry][hidden]{display:block!important}.reader-ready tr[data-source][hidden]{display:table-row!important}.reader-context,.reader-context>*{display:block!important}.reader-ready .reader-js-only{display:none!important}}
 
 /* Evidence access uses the same bounded result model as record lists. */
 .reader-access{margin:20px 0 35px;border-top:1px solid var(--ink-6);padding-top:18px}

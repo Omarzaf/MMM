@@ -57,14 +57,23 @@ missing here, that does not mean nothing happened.**
   disclosure and the Google Ads Help page). `press` covers every news outlet,
   including APP and Radio Pakistan, which are state media. `type_detail` keeps
   the finer label used in `research_dataset.json`.
-- **Confidence:**
-  - **High:** the primary record was opened, and the event is only what that
-    record shows.
-  - **Medium:** an official text was opened but its issuance is uncertain
-    (BF-003), or two state-media reports of the government's own event agree
-    (BF-002, BF-011).
-  - **Low:** private press only, or a single report. This follows the rubric's
-    "only a secondary record" test.
+- **Confidence:** levels follow `confidence_rubric` in
+  `research_dataset.json`, quoted here verbatim:
+  - **High:** "Direct, accessible primary record supports the event and
+    lifecycle status; material contradictions are resolved or explicitly
+    bounded." Applied here when the primary record was opened and the event
+    is only what that record shows.
+  - **Medium:** "Core event is supported, but the operative instrument,
+    implementation evidence, independent corroboration or important
+    particulars are missing." Applied here when an official text was opened
+    but its issuance is uncertain (BF-003); when two state-media reports of
+    the government's own event agree (BF-002: Radio Pakistan and APP); or
+    when a state-broadcaster report and a private-press report agree on the
+    event (BF-011: Radio Pakistan and The Nation).
+  - **Low:** "Only an indirect, secondary, inaccessible or contradictory
+    record supports the claim; no provision-level or implementation
+    conclusion is drawn." Applied here to private press only, or a single
+    report.
 - **Dates:** `day` precision means the event date, or the report date where
   the summary says so. `month` precision (date = 2026-09-01) means the event
   happened or was reported in September but no event day could be confirmed

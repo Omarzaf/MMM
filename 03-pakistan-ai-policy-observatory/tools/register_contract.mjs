@@ -73,7 +73,7 @@ export function validateRegister(records) {
   if (!Array.isArray(records)) return ["register must be an array"];
   const errors = [];
   if (records.length < MIN_RECORDS || records.length > MAX_RECORDS) {
-    errors.push(`register requires ${MIN_RECORDS}–${MAX_RECORDS} records (40-60); found ${records.length}`);
+    errors.push(`register requires ${MIN_RECORDS}–${MAX_RECORDS} records; found ${records.length}`);
   }
 
   const ids = new Set();

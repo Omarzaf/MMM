@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { loadLiving } from "./html/living_data.mjs";
-import { checkLivingOutput } from "./living_output_checks.mjs";
+import { checkLivingContracts, checkLivingOutput } from "./living_output_checks.mjs";
 
 const root = process.cwd();
 const intermediate = path.join(root, "intermediate");
@@ -24,7 +24,8 @@ const aliasHtmlPath = path.join(root, "pakistan-ai-policy-observatory.html");
 const html = readFileSync(htmlPath, "utf8");
 const aliasHtml = readFileSync(aliasHtmlPath, "utf8");
 const records = [...dataset.events, ...dataset.baselines];
-const living = loadLiving(root, dataset);
+const livingContracts = checkLivingContracts(() => loadLiving(root, dataset));
+const living = livingContracts.living;
 const checks = [];
 
 function check(name, condition, detail) {
@@ -449,8 +450,8 @@ check(
   "S052 uses the canonical URL and S067 carries its archive-only availability note",
 );
 
-check("living dataset contracts", true, `${living.register.length} instruments, ${living.backfill.events.length} backfill events, ${living.punjab.events.length} Punjab events and ${living.punjab.promises.length} promises passed validators and cross-reference checks`);
-checks.push(...checkLivingOutput(html, living));
+checks.push(livingContracts.check);
+if (living) checks.push(...checkLivingOutput(html, living, { searchCutoffUtc: dataset.report.search_cutoff_utc }));
 
 const reportHash = createHash("sha256").update(readFileSync(reportPath)).digest("hex");
 const failed = checks.filter((entry) => !entry.passed);

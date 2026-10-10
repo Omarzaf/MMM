@@ -5,22 +5,13 @@
 // the same inputs always produce the same bytes.
 import { DOMAINS } from "../register_contract.mjs";
 import {
-  byChrono, capitalise, codeLabel, esc, formatDate, periodEnd, precisionNote, slugify, words,
+  byChrono, capitalise, codeLabel, esc, formatDate, periodEnd, precisionNote, shortDate, slugify, sourceHref, words,
 } from "./format.mjs";
 
 const BLANK = 'target="_blank" rel="noopener noreferrer"';
 const STATUS_ORDER = ["In force", "Amended", "Draft", "Proposed", "Lapsed", "Repealed", "Unverified"];
 const MONO = 'font-family="IBM Plex Mono,monospace"';
 const SERIF = 'font-family="Newsreader,Georgia,serif"';
-
-/** Validate external links before escaping them into an HTML attribute. */
-const sourceHref = (value) => {
-  const url = new URL(value);
-  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) {
-    throw new Error("Source links require an HTTP(S) URL without credentials");
-  }
-  return esc(value);
-};
 
 /* ---------------------------------------------------------------------------
    Marks. Same line-geometry vocabulary as the ledger: filled, hollow, dashed.
@@ -198,7 +189,30 @@ ${body}
   };
 }
 
-function instrumentCard(record, byId) {
+const REGISTER_DATASET = "register/policies.json";
+
+/** Dated audit notes for register source URLs the 9 October check could not reach. */
+export function registerLinkIssues(audit) {
+  if (!audit?.results || !audit?.summary?.checked_at_utc) throw new Error("Register link notes require the dated living link audit");
+  const day = audit.summary.checked_at_utc.slice(0, 10);
+  const label = `${shortDate(day)} ${day.slice(0, 4)} audit`;
+  const issues = new Map();
+  for (const r of audit.results) {
+    if (r.category === "healthy" || !r.references.some((ref) => ref.dataset === REGISTER_DATASET)) continue;
+    const what = r.status ? `HTTP ${r.status}` : `network error ${r.error_code}`;
+    const note = r.category === "allowlisted-waf"
+      ? `Automated check blocked in ${label} (${what}); the publisher’s site may still open in a browser.`
+      : r.category === "transient-network"
+        ? `Link could not be checked in ${label} (${what}).`
+        : `Link not reachable in ${label} (${what}).`;
+    issues.set(r.url, note);
+  }
+  return issues;
+}
+
+const linkWarning = (slot, kind, note) => `<span class="link-warning mono sm" data-link-warning="${kind}">${esc(slot)}: ${esc(note)}</span>`;
+
+function instrumentCard(record, byId, linkIssues = new Map()) {
   const domains = record.domains.map(slugify);
   const search = [record.id, record.title, record.short_name, record.type, record.issuing_body, record.status, record.summary, ...record.key_provisions, ...record.domains, ...record.affects]
     .join(" ").toLowerCase();
@@ -214,21 +228,24 @@ function instrumentCard(record, byId) {
   ${unverified ? '<p class="unverified-note">Unverified. Current status could not be established from an opened official source; the record is carried, not confirmed.</p>' : ""}
   <p class="record-change">${esc(record.summary)}</p>
   <p class="domains">${record.domains.map((d) => `<span class="mono sm">${esc(d)}</span>`).join("")}</p>
-  <p class="source-links"><a class="primary" href="${sourceHref(record.primary_source_url)}" ${BLANK}>Primary source →</a></p>
+  <p class="source-links"><a class="primary" href="${sourceHref(record.primary_source_url)}" ${BLANK}>Primary source →</a></p>${linkIssues.has(record.primary_source_url) ? `<p class="link-warnings">${linkWarning("Primary source", "primary", linkIssues.get(record.primary_source_url))}</p>` : ""}
   <details class="dossier"><summary aria-label="Provisions and sources — ${esc(record.title)}"><span>Provisions and sources</span></summary><dl>
     ${fieldHtml("Key provisions", `<ul>${record.key_provisions.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`)}
     ${field("Affects", record.affects.join(", "))}
     ${field("Last amended", amended)}
     ${field("Controversy or discrepancy", record.controversy)}
     ${fieldHtml("Related instruments", related.length ? `<span class="source-links">${idLinks(related, (id) => `#reg-${esc(id)}`)}</span>` : "")}
-    ${fieldHtml("Secondary sources", record.secondary_sources.length ? `<span class="source-links">${record.secondary_sources.map((url, i) => `<a href="${sourceHref(url)}" ${BLANK}>Source ${i + 1}</a>`).join("")}</span>` : "")}
+    ${fieldHtml("Secondary sources", record.secondary_sources.length ? `<span class="source-links">${record.secondary_sources.map((url, i) => `<a href="${sourceHref(url)}" ${BLANK}>Source ${i + 1}</a>`).join("")}</span>${record.secondary_sources.map((url, i) => linkIssues.has(url) ? linkWarning(`Source ${i + 1}`, "secondary", linkIssues.get(url)) : "").join("")}` : "")}
     ${field("Verification", `${record.verification} — last checked upstream ${formatDate(record.last_verified, "day")}`)}
   </dl><p class="mono sm machine-id">${esc(record.id)} · ${esc(record.type)} · register</p></details>
 </div>
 </article>`;
 }
 
-export function registerSection(register, stats, { num, figNo, provenance }) {
+export function registerSection(register, stats, { num, figNo, provenance, linkAudit }) {
+  const linkIssues = registerLinkIssues(linkAudit);
+  const auditDay = linkAudit.summary.checked_at_utc.slice(0, 10);
+  const register404 = linkAudit.results.filter((r) => r.status === 404 && r.references.some((ref) => ref.dataset === REGISTER_DATASET)).length;
   const byId = new Set(register.map((r) => r.id));
   const sorted = [...register].sort(byChrono((r) => r.date_enacted, (r) => r.date_precision, (r) => r.id)).reverse();
   const figure = registerFigure(register, figNo);
@@ -240,7 +257,7 @@ export function registerSection(register, stats, { num, figNo, provenance }) {
   return `<section id="sec-paper">
   <span class="mono num">${num}.</span>
   <h2>What the state has written down</h2>
-  <p class="coverage-caveat">Some source URLs were inaccessible in the <a href="./intermediate/living_link_health_2026-10-09.md">9 October 2026 link audit</a>, including eleven that returned HTTP 404. The import retains its original sources and historical verification labels; those labels do not establish availability or current legal status on this edition’s date.</p>
+  <p class="coverage-caveat">Some source URLs were inaccessible in the <a href="./intermediate/living_link_health_${esc(auditDay)}.md">${formatDate(auditDay, "day")} link audit</a>${register404 ? `, including ${words(register404)} that returned HTTP 404` : ""}; each affected card names the link and its response. The import retains its original sources and historical verification labels; those labels do not establish availability or current legal status on this edition’s date.</p>
   <p>${capitalise(words(stats.registerTotal))} instruments across ${words(stats.registerDomains)} domains: ${statuses.map((s) => `${stats.registerByStatus[s]} ${s.toLowerCase()}`).join(", ")}. They come from the PakTechPolicy register, imported byte-for-byte (${esc(provenance)}) rather than re-researched here, and each links its primary source. Register records were last verified upstream on ${verifiedRange}; this edition did not re-check their legal status.</p>
   ${figure.html}
   ${note("On reading the register", "A status records what an instrument’s own source says about legal effect. It is not evidence that anything under it is funded, staffed or running — that is the question Part two asks.")}
@@ -252,7 +269,7 @@ export function registerSection(register, stats, { num, figNo, provenance }) {
   </div>
   <p class="explorer-count mono sm" aria-live="polite" aria-atomic="true"><span id="reg-count">${register.length}</span> of ${register.length} instruments shown · newest first</p>
   <p class="empty-state" id="reg-empty" hidden>No instrument matches the current filters. <button type="button" id="reg-reset">Clear filters</button></p>
-  <div class="instruments">${sorted.map((r) => instrumentCard(r, byId)).join("")}</div>
+  <div class="instruments">${sorted.map((r) => instrumentCard(r, byId, linkIssues)).join("")}</div>
 </section>`;
 }
 

@@ -41,6 +41,8 @@ test("non-array input is rejected", () => {
 test("record count must be 40-60", () => {
   assertFails(REGISTER.slice(0, 39), /40.60/);
   assertFails([...REGISTER, ...REGISTER.slice(0, 10).map((r) => ({ ...r, id: `${r.id}-x` }))], /40.60/);
+  const [message] = validateRegister(REGISTER.slice(0, 39)).filter((e) => /requires/.test(e));
+  assert.equal(message, "register requires 40–60 records; found 39");
 });
 
 test("missing required field is reported", () => {

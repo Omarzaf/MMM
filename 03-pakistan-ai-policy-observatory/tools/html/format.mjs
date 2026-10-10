@@ -37,6 +37,33 @@ export function formatDate(iso, precision = "day") {
   throw new Error(`formatDate: unknown precision ${precision}`);
 }
 
+const SHORT_MONTHS = MONTHS.map((m) => m.slice(0, 3));
+
+/** "2026-09-03T04:15:00Z" → "03 Sep 2026 · 04:15 UTC", the verified-snapshot cutoff label. */
+export function utcStamp(value) {
+  const d = new Date(value);
+  if (Number.isNaN(d.valueOf())) throw new Error(`utcStamp: not a date: ${value}`);
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${pad(d.getUTCDate())} ${SHORT_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()} · ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`;
+}
+
+/** "2026-09-03" → "3 Sep"; a compact day label for ranges in reader chrome. */
+export function shortDate(iso) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso ?? ""));
+  if (!match) throw new Error(`shortDate: not an ISO date: ${iso}`);
+  return `${Number(match[3])} ${SHORT_MONTHS[Number(match[2]) - 1]}`;
+}
+
+/** Only an HTTP(S) URL without credentials may become a source link. */
+export function sourceHref(value) {
+  let url;
+  try { url = new URL(value); } catch { throw new Error("Source links require an HTTP(S) URL without credentials"); }
+  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) {
+    throw new Error("Source links require an HTTP(S) URL without credentials");
+  }
+  return esc(value);
+}
+
 /** A short note for dates the source does not establish to the day. */
 export const precisionNote = (precision) =>
   precision === "month" ? "Day not established" : precision === "year" ? "Month and day not established" : "";

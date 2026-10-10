@@ -5,13 +5,13 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadLiving } from "./html/living_data.mjs";
-import { checkLivingOutput } from "./living_output_checks.mjs";
+import { checkLivingContracts, checkLivingOutput } from "./living_output_checks.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const research = JSON.parse(readFileSync(path.join(ROOT, "intermediate/research_dataset.json"), "utf8"));
 const living = loadLiving(ROOT, research);
 const html = readFileSync(path.join(ROOT, "index.html"), "utf8");
-const failures = (input) => checkLivingOutput(input, living).filter((check) => !check.passed);
+const failures = (input) => checkLivingOutput(input, living, { searchCutoffUtc: research.report.search_cutoff_utc }).filter((check) => !check.passed);
 const fails = (input, pattern) => assert.ok(failures(input).some((check) => pattern.test(check.name)), JSON.stringify(failures(input)));
 
 test("living output gates pass the built page", () => assert.deepEqual(failures(html), []));
@@ -48,4 +48,25 @@ test("counts, unverified disclosures, statuses and external scripts fail indepen
   const card = html.slice(start, end).replace(`>${promise.status}</span>`, '>Delivered</span>');
   fails(html.slice(0, start) + card + html.slice(end), /promise status/);
   fails(`${html}<script src="https://example.org/runtime.js"></script>`, /scripts embedded/);
+});
+
+test("living contract check reports a loader failure instead of a hard-coded pass", () => {
+  const ok = checkLivingContracts(() => living);
+  assert.equal(ok.check.passed, true);
+  assert.equal(ok.living, living);
+  assert.match(ok.check.detail, new RegExp(`${living.register.length} instruments`));
+  const bad = checkLivingContracts(() => { throw new Error("Living-edition data failed its contracts:\nregister: broken"); });
+  assert.equal(bad.check.passed, false);
+  assert.equal(bad.living, null);
+  assert.match(bad.check.detail, /register: broken/);
+});
+
+test("the reader TL;DR must name the retrospective backfill", () => {
+  const tldr = html.match(/<div class="tldr">[\s\S]*?<\/div>/)[0];
+  fails(html.replace(tldr, tldr.replaceAll("retrospective backfill", "retrospective update")), /TL;DR/);
+});
+
+test("the reader hero must keep the search cutoff and the census disclaimer", () => {
+  fails(html.replace("Search cutoff — 03 Sep 2026 · 04:15 UTC", "Search cutoff — 03 Sep 2026"), /hero disclosures/);
+  fails(html.replace("Status — source-bounded, not a census", "Status — complete"), /hero disclosures/);
 });

@@ -6,7 +6,8 @@
   const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   if (!$('story-panel') || !$('research-panel')) return;
   const destinations = {register:'sec-paper',implementation:'sec-5',updates:'sec-since',punjab:'sec-punjab',methods:'sec-10'};
-  const locations = {register:'Register · 51 instruments · status last checked upstream in July',implementation:'Implementation · 36 events and 16 baselines · 18 Aug–3 Sep',updates:'Updates · retrospective backfill · 3 Sep–9 Oct',punjab:'Punjab · press-reported events and promises · evidence as of 9 Oct',methods:'Sources & method · source access, review limits and reproducible files'};
+  // Location lines are rendered from the data at build time; the script only moves them.
+  const locations = Object.fromEntries(all('.workspace-nav [data-destination]').map(a=>[a.dataset.destination,a.dataset.location]));
   const scenes = all('.reader-scene');
   all('details').forEach((el,i)=>{if(!el.id)el.id='reader-dossier-'+i;});
   all('.reader-point,.reader-matrix a').forEach((el,i)=>{if(!el.id)el.id='reader-selection-'+i;});
@@ -19,7 +20,7 @@
   };
   const state = {panel:'story',scene:0,destination:'register',category:'all',access:'all',pages:{register:0,implementation:0,updates:0,sources:0,access:0},emphasis:{paper:'all',operation:'all',updates:'all'}};
   const size = 12;
-  let skipHash = false;
+  let handledHash = null;
   let lastResearchScroll = 0;
   const values = () => Object.fromEntries(Object.values(groups).flatMap(g => g.controls).map(id => [id,$(id).value]));
   function snapshot() { return {readerWorkspace:true, state:JSON.parse(JSON.stringify(state)), values:values(), y:window.scrollY, hash:location.hash, researchY:lastResearchScroll, focusId:document.activeElement?.id, expanded:all('details[open]').map(el=>el.id), selected:document.querySelector('.reader-selected')?.id}; }
@@ -75,11 +76,11 @@
     state.scene=Math.max(0,Math.min(scenes.length-1,index));
     scenes.forEach((el,i)=>{el.hidden=i!==state.scene;});
     all('[data-story-index]').forEach(b=>{const on=Number(b.dataset.storyIndex)===state.scene;if(on)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.tabIndex=on?0:-1;});
-    $('reader-progress').textContent=String(state.scene+1).padStart(2,'0')+' / 05';
+    $('reader-progress').textContent=String(state.scene+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');
     $('story-prev').disabled=state.scene===0;
     $('story-next').textContent=state.scene===scenes.length-1?'Explore the evidence →':'Next →';
-    $('story-completion').textContent=state.scene===scenes.length-1?'Story complete · 5 / 5':'Policy → evidence → limits';
-    if(announce)$('reader-announce').textContent='Scene '+(state.scene+1)+' of 5: '+scenes[state.scene].querySelector('h2').textContent;
+    $('story-completion').textContent=state.scene===scenes.length-1?'Story complete · '+scenes.length+' / '+scenes.length:'Policy → evidence → limits';
+    if(announce)$('reader-announce').textContent='Scene '+(state.scene+1)+' of '+scenes.length+': '+scenes[state.scene].querySelector('h2').textContent;
     renderEmphasis();
   }
   function renderEmphasis() {
@@ -187,8 +188,10 @@
     const article=detail.closest('article');
     all('article details[open]', $('research-panel')).forEach(other=>{if(other!==detail&&other.closest('article')!==article)other.open=false;});
   },true);
-  window.addEventListener('popstate',event=>{skipHash=true;if(event.state?.readerWorkspace)restore(event.state);else openHash();setTimeout(()=>{skipHash=false;},0);});
-  window.addEventListener('hashchange',()=>{if(!skipHash)openHash();});
+  // popstate already applied this history entry; a hashchange for the same fragment is
+  // its echo and is skipped. Any other fragment is a new navigation.
+  window.addEventListener('popstate',event=>{const saved=event.state?.readerWorkspace?event.state:null;handledHash=saved?saved.hash:location.hash;if(saved)restore(saved);else openHash();});
+  window.addEventListener('hashchange',()=>{const echo=handledHash!==null&&location.hash===handledHash;handledHash=null;if(!echo)openHash();});
   renderAll();showScene(0);showPanel('story');
   document.documentElement.classList.add('reader-ready');
   if(location.hash){

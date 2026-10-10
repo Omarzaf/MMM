@@ -5,20 +5,27 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {esc} from './html/format.mjs';
 import {loadLiving} from './html/living_data.mjs';
-import {STORY_COPY, DESTINATIONS, registerCells, evidenceCells, eventTimeline, originalTimeline, promiseBoard, sourceAccess} from './html/reader_experience.mjs';
+import {DESTINATIONS, registerCells, evidenceCells, eventTimeline, originalTimeline, promiseBoard, sourceAccess, readerEntrance, readerFacts, storyCopy, evidenceMatrix, workspaceHeader} from './html/reader_experience.mjs';
+import {registerSection, livingStats} from './html/living_sections.mjs';
+import {utcStamp} from './html/format.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const data=JSON.parse(read('intermediate/research_dataset.json'));
 const living=loadLiving(root,data);
 const records=[...data.events.map(r=>({...r,recordType:'Event'})),...data.baselines.map(r=>({...r,recordType:'Baseline'}))];
-const html=read('index.html').replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'');
+const fullHtml=read('index.html');
+const html=fullHtml.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'');
+const audit=JSON.parse(read('intermediate/living_link_health_2026-10-09.json'));
+const rungFixture=recs=>[{key:'operating',name:'Reported running',members:recs.slice(0,6),total:6,byConfidence:{High:0,Medium:6,Low:0}}];
+const ctxFor=(over={})=>({living,records,rungRows:rungFixture(records),report:data.report,briefingCount:14,sourceCount:data.sources.length,linkAudit:audit,...over});
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 const count=(s,re)=>[...s.matchAll(re)].length;
 const words=s=>s.replace(/<[^>]*>/g,' ').trim().split(/\s+/).filter(Boolean).length;
 
 test('short reading budgets are enforced, with one exact evidence destination per scene',()=>{
-  assert.equal(STORY_COPY.length,5);
-  for(const scene of STORY_COPY){assert.ok(words(scene.title)<=8,scene.title);assert.ok(words(scene.body)<=25,scene.id);assert.ok(ids.includes(scene.target),scene.target);assert.match(html,new RegExp('id="story-'+scene.id+'"'));}
+  const story=storyCopy(readerFacts(ctxFor()));
+  assert.equal(story.length,5);
+  for(const scene of story){assert.ok(words(scene.title)<=8,scene.title);assert.ok(words(scene.body)<=25,scene.id);assert.ok(ids.includes(scene.target),scene.target);assert.match(html,new RegExp('id="story-'+scene.id+'"'));}
   const tldr=html.match(/<div class="tldr">([\s\S]*?)<\/div>/)[1];
   assert.equal(count(tldr,/<li>/g),4);assert.ok(words(tldr)<=100,words(tldr));
   assert.equal(DESTINATIONS.length,5);
@@ -80,7 +87,7 @@ test('month precision stays a span and never becomes a first-of-month event clai
 
 test('ambiguous original dates remain explicit text and are not plotted on an invented day',()=>{
   const fixture=[{event_id:'ambiguous',normalized_event_title:'Multiple source dates',event_date:'issued 2026-08-25; posted 2026-08-27',confidence:'High'}, {event_id:'exact',normalized_event_title:'Exact date',event_date:'2026-08-26',confidence:'Medium'}];
-  const chart=originalTimeline(fixture);const svg=chart.match(/<svg[\s\S]*?<\/svg>/)[0];
+  const chart=originalTimeline(fixture,{start:'2026-08-18',end:'2026-09-03',briefings:14});const svg=chart.match(/<svg[\s\S]*?<\/svg>/)[0];
   assert.ok(svg.includes('#rec-exact'));assert.ok(!svg.includes('#rec-ambiguous'));assert.ok(chart.includes('issued 2026-08-25; posted 2026-08-27'));
   assert.ok(chart.includes('#rec-ambiguous'));
 });
@@ -92,7 +99,7 @@ test('Punjab board keeps evidence status and the still-open October month',()=>{
 });
 
 test('dated source-access categories use the audit, independent of source confidence',()=>{
-  const audit=JSON.parse(read('intermediate/living_link_health_2026-10-09.json'));const access=sourceAccess(audit);
+  const access=sourceAccess(audit,{sourceCount:data.sources.length});
   assert.equal(audit.results.length,152);assert.equal(count(access,/data-access-category=/g),152);
   for(const [key,total]of Object.entries(audit.summary).filter(([key])=>audit.results.some(r=>r.category===key)))assert.equal(count(access,new RegExp('data-access-category="'+key+'"','g')),total);
   assert.match(access,/separate from claim verification or current legal status/);
@@ -102,4 +109,78 @@ test('dated source-access categories use the audit, independent of source confid
 test('chart prose and source fields cannot introduce active markup',()=>{
   const chart=eventTimeline([{id:'BF-test',date:'2026-09-04',date_precision:'day',confidence:'High',title:'<img src=x onerror="bad()">'}],'test-safe',{from:'2026-09-03',to:'2026-10-09'});
   assert.doesNotMatch(chart,/<img/);assert.match(chart,/&lt;img/);
+});
+
+test('the reader TL;DR, scope line and update scene name the retrospective backfill',()=>{
+  const tldr=html.match(/<div class="tldr">([\s\S]*?)<\/div>/)[1];
+  assert.match(tldr,/retrospective backfill/);
+  assert.match(html.match(/<p class="reader-scope">([\s\S]*?)<\/p>/)[1],/Retrospective backfill/);
+  assert.match(html.match(/id="story-updates"[\s\S]*?<p class="scene-body">([\s\S]*?)<\/p>/)[1],/retrospective backfill/);
+  assert.doesNotMatch(html,/retrospective update/i);
+});
+
+test('the reader hero keeps the verified search cutoff and the census disclaimer',()=>{
+  const hero=html.match(/<header class="hero reader-hero">[\s\S]*?<\/header>/)[0];
+  const d=new Date(data.report.search_cutoff_utc);
+  const expected=`${String(d.getUTCDate()).padStart(2,'0')} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]} ${d.getUTCFullYear()} · ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')} UTC`;
+  assert.equal(utcStamp(data.report.search_cutoff_utc),expected);
+  assert.ok(hero.includes('Search cutoff — '+expected),expected);
+  assert.ok(hero.includes('Status — source-bounded, not a census'));
+});
+
+test('register cards carry a dated warning for every source the audit could not reach',()=>{
+  const card=id=>html.match(new RegExp('<article class="instrument" id="reg-'+id+'"[\\s\\S]*?</article>'))[0];
+  const expected=new Map();
+  for(const r of audit.results.filter(r=>r.category!=='healthy'))for(const ref of r.references.filter(x=>x.dataset==='register/policies.json')){
+    const rec=living.register.find(x=>x.id===ref.record_id);
+    const slot=ref.field_path.endsWith('primary_source_url')?'Primary source':'Source '+(rec.secondary_sources.indexOf(r.url)+1);
+    const code=r.status?'HTTP '+r.status:'network error '+r.error_code;
+    if(!expected.has(rec.id))expected.set(rec.id,[]);expected.get(rec.id).push([slot,code]);
+  }
+  assert.ok(expected.size>0);
+  for(const [id,issues] of expected){
+    const c=card(id);
+    assert.equal(count(c,/data-link-warning=/g),issues.length,id);
+    for(const [slot,code] of issues)assert.ok(new RegExp(slot+': [^<]*9 Oct 2026 audit \\('+code+'\\)').test(c),id+' '+slot+' '+code);
+  }
+  for(const r of living.register.filter(r=>!expected.has(r.id)))assert.equal(count(card(r.id),/data-link-warning=/g),0,r.id);
+  assert.match(card('wasl-reference-architecture-2026'),/Primary source: Link not reachable in 9 Oct 2026 audit \(HTTP 404\)/);
+});
+
+test('source-access rows use the same categories as their filters and only HTTP(S) links',()=>{
+  const access=sourceAccess(audit,{sourceCount:data.sources.length});
+  const filters=[...access.matchAll(/data-access-filter="([^"]+)"/g)].map(m=>m[1]).filter(k=>k!=='all');
+  for(const key of filters)assert.equal(count(access,new RegExp('data-access-category="'+key+'"','g')),audit.summary[key],key);
+  assert.doesNotMatch(access,/<span class="mono sm">(undefined)?<\/span>/);
+  const bad={...audit,results:[{...audit.results[0],url:'javascript:alert(1)'}]};
+  assert.throws(()=>sourceAccess(bad,{sourceCount:1}),/HTTP\(S\)/);
+});
+
+test('living numbers are computed: a perturbed population leaves no stale literal behind',()=>{
+  const dropFirst=(list,pred)=>{const i=list.findIndex(pred);return list.filter((_,j)=>j!==i);};
+  const register=dropFirst(living.register,r=>r.verification==='Unverified');
+  const backfill={...living.backfill,events:dropFirst(living.backfill.events,e=>e.confidence==='Low'),watchlist_followups:dropFirst(living.backfill.watchlist_followups,f=>f.status.startsWith('No outcome'))};
+  const punjab={...living.punjab,promises:dropFirst(living.punjab.promises,p=>p.status.startsWith('Not evidenced'))};
+  const recs=dropFirst(dropFirst(dropFirst(records,r=>r.recordType==='Baseline'),r=>r.recordType==='Baseline'),r=>r.recordType==='Baseline');
+  const auditLess={...audit,results:audit.results.slice(1)};
+  const ctx=ctxFor({living:{...living,register,backfill,punjab},records:recs,rungRows:[{key:'operating',name:'Reported running',members:recs.slice(0,5),total:5,byConfidence:{High:0,Medium:5,Low:0}}],briefingCount:13,sourceCount:110,linkAudit:auditLess});
+  const out=readerEntrance(ctx)+workspaceHeader(readerFacts(ctx))+evidenceMatrix(recs,readerFacts(ctx))+originalTimeline(recs,{start:'2026-08-18',end:'2026-09-03',briefings:13})+sourceAccess(auditLess,{sourceCount:110});
+  for(const stale of ['All 51','9 unverified','All 52','6 running claims','All 16','9 low confidence','51 INSTRUMENTS','9 UNVERIFIED','Fifty-one instruments','Fifty-two','Sixteen events','Six original-window','Seven milestones','Seven reported promises','Eight watchlist','Eight original watch','Five watch','36 events and 16 baselines','52 RECORDS','14 briefing units','All 152','checked 152','111-source','51 instruments','nine remain','adds 16','six are not'])assert.ok(!out.includes(stale),'stale literal: '+stale);
+  for(const fresh of ['All 50','8 unverified','All 49','5 running claims','All 15','8 low confidence','50 INSTRUMENTS','42 VERIFIED','8 UNVERIFIED','Fifty instruments','Forty-nine original-window','Fifteen events','Five original-window','Six milestones','Seven watchlist','Four watch items','36 events and 13 baselines','49 RECORDS','13 briefing units','All 151','110-source'])assert.ok(out.includes(fresh),'missing computed value: '+fresh);
+  const stats=livingStats({register,backfill,punjab,asOf:living.asOf});
+  const reg=registerSection(register,stats,{num:1,figNo:1,provenance:'x',linkAudit:{...audit,results:audit.results.filter(r=>r.status!==404||r.url!==audit.results.find(x=>x.status===404).url)}});
+  assert.match(reg,/including ten that returned HTTP 404/);
+  const js=read('tools/html/reader_workspace.js');
+  assert.doesNotMatch(js,/'[^']*\b(51|52|36|16|152|111)\b[^']*'/,'workspace script must read counts from the page');
+  assert.doesNotMatch(js,/\/ 05|5 \/ 5|of 5:/);
+});
+
+test('history restore compares hashes instead of racing a timer, and hidden beats JS-only display',()=>{
+  const js=read('tools/html/reader_workspace.js');
+  assert.doesNotMatch(js,/setTimeout\(\(\)=>\{skipHash=false/);
+  assert.match(js,/location\.hash===handledHash/);
+  const css=read('tools/html/reader_experience.css');
+  assert.doesNotMatch(css,/\.reader-ready \.reader-js-only\{display:flex!important\}/);
+  assert.match(css,/\.reader-ready \.reader-js-only:where\(:not\(\[hidden\]\)\)\{display:flex!important\}/);
+  assert.match(css,/\.reader-ready :where\(button,p\)\.reader-js-only:where\(:not\(\[hidden\]\)\)\{display:revert!important\}/);
 });
