@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FIGURE_IDS, SOURCE_TIERS, tierOf } from './html/explanatory_figures.mjs';
+import { FIGURE_IDS, SOURCE_TIERS, explanatoryFigures, tierOf } from './html/explanatory_figures.mjs';
+import { esc } from './html/format.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
@@ -66,4 +67,64 @@ test('figures are drawn from the data: one mark per record, source, watch item a
 test('wide figures scroll inside their own region instead of widening the page', () => {
   for (const id of [FIGURE_IDS.corridor, FIGURE_IDS.calendar]) assert.match(figure(id), /<div class="fig-body scroll-x" tabindex="0" role="region" aria-label="[^"]+">/);
   assert.match(html, /\.scroll-x\{min-width:0;max-width:100%;overflow-x:auto/);
+});
+
+test('figure numbers run 01, 02, ... in the built page reading order', () => {
+  const numbers = [...html.matchAll(/class="mono sm fig-no">Fig\. (\d{2})/g)].map(m => Number(m[1]));
+  assert.deepEqual(numbers, numbers.map((_, i) => i + 1));
+  assert.ok(numbers.length >= Object.keys(FIGURE_IDS).length);
+});
+
+/* A minimal stand-in for the build's derived reading, enough to drive the figures. */
+function figureContext(mutate) {
+  const d = structuredClone(data);
+  mutate(d);
+  const recs = [...d.events, ...d.baselines];
+  const RUNGS = ['signalled', 'committed', 'procuring', 'published', 'operating'].map(key => ({ key, name: key }));
+  const rungOf = r => RUNGS[recs.indexOf(r) % RUNGS.length].key;
+  const CONFIDENCE = ['High', 'Medium', 'Low'];
+  const rungRows = RUNGS.map(r => { const members = recs.filter(x => rungOf(x) === r.key); return { ...r, members, total: members.length, byConfidence: Object.fromEntries(CONFIDENCE.map(c => [c, members.filter(m => m.confidence === c).length])) }; });
+  const categories = [...new Set(recs.map(r => r.category))];
+  return {
+    data: d, records: recs, RUNGS, rungRows, rungOf, CONFIDENCE, sourceMap: new Map(d.sources.map(s => [s.source_id, s])),
+    briefings: [{ briefing_id: 'B<1>&', window_start_utc: '2026-08-20T14:00:00Z', window_end_utc: '2026-08-20T14:30:00Z' }],
+    days: ['2026-08-18', '2026-08-19', '2026-08-20'], start: new Date('2026-08-18T00:00:00Z'), end: new Date('2026-08-20T00:00:00Z'), windowStart: '2026-08-18',
+    coverageShare: 1, categoryCounts: categories.map(category => ({ category, count: recs.filter(r => r.category === category).length })),
+    dotFor: (c, x, y, r = 3.4) => `<circle cx="${x}" cy="${y}" r="${r}"/>`, esc, slug: v => String(v).toLowerCase().replace(/_/g, '-'),
+    month: v => ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][v.getUTCMonth()], dayMonth: v => `${v.getUTCDate()} Sep`, fig: () => '01',
+  };
+}
+
+test('data text reaching the figures is escaped: watch topics, category names, briefing ids', () => {
+  const ctx = figureContext(d => { d.watchlist[0].topic = 'R&D <x>'; d.watchlist[8].topic = 'R&D <x>'; d.events[0].category = 'R&D <x>'; });
+  const out = Object.values(explanatoryFigures(ctx)).filter(v => typeof v === 'string').join('\n');
+  assert.ok(!out.includes('<x>'), 'raw markup leaked');
+  assert.ok(!out.includes('<1>'), 'raw briefing id leaked');
+  assert.ok(!/R&D|R&d/.test(out), 'raw ampersand leaked');
+  assert.ok(out.includes('R&amp;D &lt;x&gt;'), 'watch topic escaped');
+  assert.ok(out.includes('R&amp;d &lt;x&gt;'), 'category name escaped');
+  assert.ok(out.includes('data-category="r&amp;d &lt;x&gt;"'), 'category attribute escaped');
+});
+
+test('ported literals follow the data: centre count, operating caveats and the calendar span', () => {
+  const ctx = figureContext(() => {});
+  const op = ctx.rungRows.find(r => r.key === 'operating');
+  const figs = explanatoryFigures(ctx);
+  assert.ok(figs.orrery.includes(`IN USE — ${op.byConfidence.High}`));
+  assert.equal(figs.orrery.includes('No record reaches it.'), op.byConfidence.High === 0);
+  assert.ok(!/inside the next month/.test(figs.calendarLead));
+  assert.match(figs.calendarLead, /days after the .* search cutoff/);
+});
+
+test('the orrery key filters the ledger through the workspace state, and the hero readout is computed', () => {
+  const js = read('tools/html/reader_workspace.js');
+  assert.match(js, /button\?\.dataset\.orbCategory\)\{remember\(\);state\.category=/);
+  assert.match(js, /\[data-orb-category\]'\)\.forEach\(b=>b\.setAttribute\('aria-pressed'/);
+  const readout = html.match(/<aside class="hero-readout" aria-label="The record at a glance">([\s\S]*?)<\/aside>/);
+  assert.ok(readout, 'hero readout present');
+  const values = [...readout[1].matchAll(/<b>([^<]+)<\/b>/g)].map(m => m[1]);
+  const audit = JSON.parse(read('intermediate/audit_summary.json'));
+  assert.deepEqual(values.slice(0, 1).concat(values.slice(3)), [String(records.length), `${audit.observed_strict_window_share_of_span_percent.toFixed(2)}%`]);
+  assert.equal(values.length, 4);
+  assert.ok(html.indexOf('<aside class="hero-readout"') > html.indexOf('<div class="tldr">'), 'readout follows the TL;DR');
 });

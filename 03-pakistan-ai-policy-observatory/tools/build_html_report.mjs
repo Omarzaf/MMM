@@ -5,7 +5,7 @@ import { loadLinkAudit, loadLiving } from './html/living_data.mjs';
 import { LIVING_CSS, LIVING_JS, backfillSection, livingStats, partMark, punjabSection, readingGuide, registerSection } from './html/living_sections.mjs';
 import { enhanceReaderHtml } from './html/reader_experience.mjs';
 import { formatDate, roman, utcStamp } from './html/format.mjs';
-import { FIGURES_CSS, FIGURES_JS, explanatoryFigures } from './html/explanatory_figures.mjs';
+import { FIGURES_CSS, explanatoryFigures, figuresJs, heroReadout } from './html/explanatory_figures.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'intermediate/research_dataset.json'), 'utf8'));
@@ -340,7 +340,13 @@ const PARTS = [
 const contents = PARTS.flatMap(part => part.sections).map(([id, title], index) => [id, roman(index + 1), title]);
 const numeral = Object.fromEntries(contents.map(([id, n]) => [id, n]));
 const part = index => partMark(PARTS[index].label, PARTS[index].title, PARTS[index].sub);
-const FIGURES = ['register', 'ladder', 'ground', 'corridor', 'window', 'field', 'orrery', 'calendar', 'backfill', 'punjab', 'hierarchy', 'pipeline', 'release'];
+/* Figure numbers follow the built page's reading order, after the reader layer
+   has moved sections: the ledger (with the orrery) leads the Implementation
+   view, the original findings follow it. The register, backfill and Punjab
+   figures are replaced in the built page by record-linked workspace figures;
+   they are numbered last so they can never collide. A test checks that the
+   visible numbers run 01, 02, ... in DOM order. */
+const FIGURES = ['orrery', 'ladder', 'ground', 'corridor', 'window', 'field', 'calendar', 'hierarchy', 'pipeline', 'release', 'register', 'backfill', 'punjab'];
 const fig = key => { const i = FIGURES.indexOf(key); if (i < 0) throw new Error(`unknown figure ${key}`); return String(i + 1).padStart(2, '0'); };
 /* The explanatory figures first drawn for the original window (PR #3), placed
    where each serves the reader: grounding and corridor beside the ladder, the
@@ -898,11 +904,11 @@ document.addEventListener('click',function(e){var link=e.target.closest&&e.targe
 revealHash();
 })();
 ${LIVING_JS}
-${FIGURES_JS}
+${figuresJs(RUNGS)}
 </script>
 </body></html>`;
 
-html = enhanceReaderHtml(html, {living, records, rungRows, report: data.report, briefingCount: briefings.length, sourceCount: data.sources.length, linkAudit}, {css:fs.readFileSync(path.join(root,'tools/html/reader_experience.css'),'utf8'),js:fs.readFileSync(path.join(root,'tools/html/reader_workspace.js'),'utf8')});
+html = enhanceReaderHtml(html, {living, records, rungRows, report: data.report, briefingCount: briefings.length, sourceCount: data.sources.length, linkAudit, heroReadout: heroReadout({ records, rungRows, coverageShare, periodLabel, esc })}, {css:fs.readFileSync(path.join(root,'tools/html/reader_experience.css'),'utf8'),js:fs.readFileSync(path.join(root,'tools/html/reader_workspace.js'),'utf8')});
 
 // Empty optional fields leave indented blank lines; keep the artifact diff-clean.
 fs.writeFileSync(pagePath, html.replace(/^[ \t]+$/gm, ''));

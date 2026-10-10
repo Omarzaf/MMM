@@ -74,10 +74,13 @@ export function explanatoryFigures(ctx) {
     coverageShare, categoryCounts, dotFor, esc, slug, month, dayMonth, fig } = ctx;
   const rung = key => rungRows.find(r => r.key === key);
   const procuringRung = rung('procuring'), operatingRung = rung('operating'), publishedRung = rung('published');
+  /* The orrery's centre is independently verified operation; the ledger's
+     closest proxy is a high-confidence running claim. */
+  const verifiedNone = operatingRung.byConfidence.High === 0;
   const byConfidence = (a, b) => CONFIDENCE.indexOf(a.confidence) - CONFIDENCE.indexOf(b.confidence);
   const recordAnchor = record => `rec-${record.event_id}`;
   const pointFor = (record, cx, cy, r = 3.4) =>
-    `<a class="pt" href="#${recordAnchor(record)}" data-category="${slug(record.category)}"><title>${esc(record.normalized_event_title)}</title>${dotFor(record.confidence, r1(cx), r1(cy), r)}</a>`;
+    `<a class="pt" href="#${recordAnchor(record)}" data-category="${esc(slug(record.category))}"><title>${esc(record.normalized_event_title)}</title>${dotFor(record.confidence, r1(cx), r1(cy), r)}</a>`;
 
   /* ---- Orrery: every record is one point; orbit = rung, sector = domain. ---- */
   const ORBIT = { operating: 66, published: 112, procuring: 158, committed: 204, signalled: 250 };
@@ -99,7 +102,7 @@ export function explanatoryFigures(ctx) {
     const members = records.filter(x => x.category === category && rungOf(x) === r.key).sort(byConfidence);
     return members.map((record, j) => {
       const [x, y] = polar(orbC, orbC, ORBIT[r.key], sectorStart(index) + sectorSpan * (j + 1) / (members.length + 1));
-      return `<g class="orb-pt" data-category="${slug(category)}">${pointFor(record, x, y, 4)}</g>`;
+      return `<g class="orb-pt" data-category="${esc(slug(category))}">${pointFor(record, x, y, 4)}</g>`;
     }).join('');
   }).join('')).join('');
   const driftTicks = Array.from({ length: 72 }, (_, i) => {
@@ -110,7 +113,7 @@ export function explanatoryFigures(ctx) {
   }).join('');
   const orrerySvg = `<svg class="orrery" viewBox="0 0 640 640" width="100%" role="group" aria-labelledby="figOrr-t figOrr-d">
 <title id="figOrr-t">All ${records.length} records as one system: rungs as orbits, policy domains as sectors</title>
-<desc id="figOrr-d">${RUNGS.slice().reverse().map(r => `${r.name}, orbit ${Object.keys(ORBIT).indexOf(r.key) + 1} from the centre: ${rung(r.key).total} records.`).join(' ')} Sectors, clockwise from the top: ${categoryCounts.map((c, i) => `${String(i + 1).padStart(2, '0')} ${domainName(c.category)} (${c.count})`).join(', ')}. No record sits at the centre, which stands for independently verified operation.</desc>
+<desc id="figOrr-d">${RUNGS.slice().reverse().map(r => `${r.name}, orbit ${Object.keys(ORBIT).indexOf(r.key) + 1} from the centre: ${rung(r.key).total} records.`).join(' ')} Sectors, clockwise from the top: ${categoryCounts.map((c, i) => `${String(i + 1).padStart(2, '0')} ${esc(domainName(c.category))} (${c.count})`).join(', ')}. ${verifiedNone ? 'No record sits at the centre, which stands for independently verified operation.' : `The centre stands for independently verified operation; ${operatingRung.byConfidence.High} running ${operatingRung.byConfidence.High === 1 ? 'claim carries' : 'claims carry'} high confidence.`}</desc>
 <g class="drift">${driftTicks}</g>
 <circle cx="${orbC}" cy="${orbC}" r="282" fill="none" stroke="var(--ink-7)" stroke-width=".75"/>
 ${Object.entries(ORBIT).map(([key, r]) => `<circle cx="${orbC}" cy="${orbC}" r="${r}" fill="none" stroke="${key === 'operating' ? 'var(--ink-5)' : 'var(--ink-7)'}" stroke-width="${key === 'operating' ? 1 : .75}"/>`).join('')}
@@ -119,12 +122,12 @@ ${orreryNumbers}
 ${orreryPoints}
 ${Object.entries(ORBIT).map(([key, r]) => ringLabel(orbC, orbC - r, ORBIT_LABEL[key])).join('')}
 <circle cx="${orbC}" cy="${orbC}" r="3" fill="var(--copper)"/>
-${monoText(orbC, orbC + 20, 'VERIFIED', { size: 8, anchor: 'middle', fill: 'var(--copper)' })}${monoText(orbC, orbC + 31, 'IN USE — 0', { size: 8, anchor: 'middle', fill: 'var(--copper)' })}
+${monoText(orbC, orbC + 20, 'VERIFIED', { size: 8, anchor: 'middle', fill: 'var(--copper)' })}${monoText(orbC, orbC + 31, `IN USE — ${operatingRung.byConfidence.High}`, { size: 8, anchor: 'middle', fill: 'var(--copper)' })}
 </svg>`;
-  const orreryKey = categoryCounts.map((c, i) => `<li><button type="button" data-orb-category="${slug(c.category)}" aria-pressed="false"><span class="mono sm">${String(i + 1).padStart(2, '0')}</span><span class="k">${domainName(c.category)}</span><span class="mono sm">${c.count}</span></button></li>`).join('');
+  const orreryKey = categoryCounts.map((c, i) => `<li><button type="button" data-orb-category="${esc(slug(c.category))}" aria-pressed="false"><span class="mono sm">${String(i + 1).padStart(2, '0')}</span><span class="k">${esc(domainName(c.category))}</span><span class="mono sm">${c.count}</span></button></li>`).join('');
   const orrery = `<figure class="figure-block orrery-block" id="${FIGURE_IDS.orrery}"><div class="fig-body">${orrerySvg}</div>
-  <figcaption><span class="mono sm fig-no">Fig. ${fig('orrery')} — The whole record</span><p>Each point is one record. Its orbit is the rung its own stated status reaches — intentions on the outside, reported operation nearest the centre — and its sector is its domain. Filled points are high confidence, hollow medium, dashed low.</p><p>The centre stands for independently verified operation. No record reaches it.</p>
-    <ol class="orb-key" aria-label="Domains, clockwise from the top; select one to pick out its points">${orreryKey}</ol>
+  <figcaption><span class="mono sm fig-no">Fig. ${fig('orrery')} — The whole record</span><p>Each point is one record. Its orbit is the rung its own stated status reaches — intentions on the outside, reported operation nearest the centre — and its sector is its domain. Filled points are high confidence, hollow medium, dashed low.</p><p>Select a domain in the key to filter the ledger below; select it again to clear it.</p><p>The centre stands for independently verified operation. ${verifiedNone ? 'No record reaches it.' : `${capFirst(words(operatingRung.byConfidence.High))} running ${operatingRung.byConfidence.High === 1 ? 'claim carries' : 'claims carry'} high confidence and ${operatingRung.byConfidence.High === 1 ? 'sits' : 'sit'} nearest it.`}</p>
+    <ol class="orb-key" aria-label="Domains, clockwise from the top; select one to filter the ledger below">${orreryKey}</ol>
     <p class="orb-readout" id="orb-readout"><span class="mono sm">Reading a point</span><span class="t">Point at a record to read it. Select it to open its dossier in the ledger.</span></p>
   </figcaption>
 </figure>`;
@@ -161,7 +164,9 @@ ${monoText(orbC, orbC + 20, 'VERIFIED', { size: 8, anchor: 'middle', fill: 'var(
     <figcaption><span class="mono sm fig-no">Fig. ${fig('ground')} — What each rung stands on</span>Each small orrery is one rung. The claim sits at the centre; rings count outward by how directly the strongest cited primary source speaks to it. ${capFirst(groundInner(publishedRung) === publishedRung.total ? `all ${publishedRung.total}` : `${groundInner(publishedRung)} of ${publishedRung.total}`)} published rules rest on an operative record. ${groundInner(operatingRung) === 0 ? `None of the ${operatingRung.total} running claims does: every one rests on what an authority or company said about itself, which is why the copper centre is bare.` : `${groundInner(operatingRung)} of the ${operatingRung.total} running claims do.`}${groundKey}</figcaption>
   </figure>`;
   const groundLead = `<h3 class="sub">What each rung stands on</h3>
-  <p>The inversion has a mechanism, and the source register shows it. A rule is its own evidence: the gazette or register that notifies it is the record. A claim of operation arrives as a statement — a release, a broadcast, a company report — and nothing in the ledger sits beneath it. Place each record on the ring of the strongest primary source it cites, and the rungs come apart.</p>`;
+  <p>${groundInner(publishedRung) === publishedRung.total && groundInner(operatingRung) === 0
+    ? 'The inversion has a mechanism, and the source register shows it. A rule is its own evidence: the gazette or register that notifies it is the record. A claim of operation arrives as a statement — a release, a broadcast, a company report — and nothing in the ledger sits beneath it.'
+    : `The source register shows how far each rung rests on the instrument itself: ${groundInner(publishedRung)} of ${publishedRung.total} published rules and ${groundInner(operatingRung)} of ${operatingRung.total} running claims cite an operative record.`} Place each record on the ring of the strongest primary source it cites, and the rungs come apart.</p>`;
 
   /* ---- Procurement corridor: the procuring rung by stated stage. ---- */
   const tenderStageOf = record => TENDER_STAGES.find(([, expression]) => expression.test(record.status_stage))[0];
@@ -189,7 +194,7 @@ ${monoText(x, corridorY + 26, station.name.toUpperCase(), { anchor: 'middle', fi
   const corridorLead = `<h3 class="sub">${capFirst(words(procuringRung.total))} procurements, ${pastGate === 0 ? 'none' : words(pastGate)} past evaluation</h3>
   <p>Procurement is the busiest route from a policy to a working system, and in this window it stops at one gate. ${capFirst(words(tenderCounts.open))} ${tenderCounts.open === 1 ? 'procedure is' : 'procedures are'} still open, ${words(tenderCounts.closed)} ${tenderCounts.closed === 1 ? 'has' : 'have'} closed to bids and ${words(tenderCounts.evaluating)} ${tenderCounts.evaluating === 1 ? 'is' : 'are'} in evaluation. ${pastGate === 0 ? 'Not one reached award.' : `${capFirst(words(pastGate))} reached award.`} Everything a reader might picture as capacity — contracts, deliveries, accepted systems — lies on the far side.</p>`;
   const corridor = `<figure class="figure-block full" id="${FIGURE_IDS.corridor}"><div class="fig-body scroll-x" tabindex="0" role="region" aria-label="Procurement corridor, scrolls sideways on narrow screens">${corridorSvg}</div>
-    <figcaption><span class="mono sm fig-no">Fig. ${fig('corridor')} — The procurement corridor</span>The ${words(procuringRung.total)} records on the procurement rung, placed at the stage their stated status names. The double rule is award. The stations beyond it are drawn but empty: no award, contract, delivery or acceptance was verified inside the window. The ${words(operatingRung.total)} records on the top rung describe other systems; none is the far end of these procedures.</figcaption>
+    <figcaption><span class="mono sm fig-no">Fig. ${fig('corridor')} — The procurement corridor</span>The ${words(procuringRung.total)} records on the procurement rung, placed at the stage their stated status names. The double rule is award. ${pastGate === 0 ? 'The stations beyond it are drawn but empty: no award, contract, delivery or acceptance was verified inside the window.' : `${capFirst(words(pastGate))} ${pastGate === 1 ? 'record stands' : 'records stand'} beyond it.`} The ${words(operatingRung.total)} records on the top rung describe other systems; none is the far end of these procedures.</figcaption>
   </figure>`;
 
   /* ---- Field of view: the briefing windows on a one-turn-per-day spiral. ---- */
@@ -216,7 +221,7 @@ ${monoText(x, corridorY + 26, station.name.toUpperCase(), { anchor: 'middle', fi
   const inBeam = briefings.filter(unit => { const h = hourOfDay(unit.window_start_utc); return h >= beamStart && h < beamEnd; }).length;
   const spiralSvg = `<svg viewBox="0 0 640 640" width="100%" role="img" aria-labelledby="figFov-t figFov-d">
 <title id="figFov-t">${briefings.length} briefing windows on a ${spiralTurns}-day clock</title>
-<desc id="figFov-d">Each turn of the spiral is one UTC day, midnight at the top, from ${dayMonth(start)} at the centre to ${dayMonth(end)} at the rim. ${inBeam} of the ${briefings.length} windows open between 13:30 and 15:30 UTC. Together they cover ${coverageShare.toFixed(2)}% of the observed span. Windows: ${briefings.map(u => `${u.briefing_id} ${u.window_start_utc.slice(0, 16).replace('T', ' ')} to ${u.window_end_utc.slice(11, 16)} UTC`).join('; ')}.</desc>
+<desc id="figFov-d">Each turn of the spiral is one UTC day, midnight at the top, from ${dayMonth(start)} at the centre to ${dayMonth(end)} at the rim. ${inBeam} of the ${briefings.length} windows open between 13:30 and 15:30 UTC. Together they cover ${coverageShare.toFixed(2)}% of the observed span. Windows: ${briefings.map(u => `${esc(u.briefing_id)} ${esc(u.window_start_utc.slice(0, 16).replace('T', ' '))} to ${esc(u.window_end_utc.slice(11, 16))} UTC`).join('; ')}.</desc>
 <circle cx="${spiralC}" cy="${spiralC}" r="282" fill="none" stroke="var(--ink-7)" stroke-width=".75"/>
 ${Array.from({ length: 96 }, (_, i) => { const long = i % 4 === 0; const [x1, y1] = polar(spiralC, spiralC, 282, -90 + i * 3.75); const [x2, y2] = polar(spiralC, spiralC, long ? 290 : 286, -90 + i * 3.75); return `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="var(--ink-7)" stroke-width="${long ? 1 : .6}"/>`; }).join('')}
 ${[0, 6, 12, 18].map(h => { const [x, y] = polar(spiralC, spiralC, 304, -90 + h * 15); return monoText(x, y + 3, `${String(h).padStart(2, '0')}:00${h === 0 ? ' UTC' : ''}`, { anchor: 'middle' }); }).join('')}
@@ -249,7 +254,7 @@ ${(() => { const [x, y] = polar(spiralC, spiralC, spiralR1 + 36, -90 + (beamStar
   const undatedC = [940, 118], undatedR = 50;
   const calendarSvg = `<svg viewBox="0 0 1100 240" width="100%" role="group" aria-labelledby="figCal-t figCal-d">
 <title id="figCal-t">When the ${data.watchlist.length} named triggers fall due</title>
-<desc id="figCal-d">${dated.length} triggers carry a date between ${dayMonth(new Date(calStart))} and ${dayMonth(new Date(calEnd - 86400000))}: ${dated.map(w => `${w.n} ${w.topic} on ${w.date_or_trigger}`).join('; ')}. ${undated.length} carry no date and wait on the next disclosure: ${undated.map(w => `${w.n} ${w.topic}`).join('; ')}.</desc>
+<desc id="figCal-d">${dated.length} triggers carry a date between ${dayMonth(new Date(calStart))} and ${dayMonth(new Date(calEnd - 86400000))}: ${dated.map(w => `${w.n} ${esc(w.topic)} on ${esc(w.date_or_trigger)}`).join('; ')}. ${undated.length} carry no date and wait on the next disclosure: ${undated.map(w => `${w.n} ${esc(w.topic)}`).join('; ')}.</desc>
 <line x1="${calX(calStart)}" y1="${calY}" x2="${r1(calX(calEnd))}" y2="${calY}" stroke="var(--ink-5)" stroke-width="1"/>
 ${Array.from({ length: calDays + 1 }, (_, i) => { const stamp = calStart + i * 86400000, x = calX(stamp), d = new Date(stamp); const mark = i % 7 === 0; return `<line x1="${r1(x)}" y1="${calY}" x2="${r1(x)}" y2="${calY + (mark ? 8 : 4)}" stroke="var(--ink-7)" stroke-width="1"/>${mark ? monoText(x, calY + 24, `${d.getUTCDate()} ${month(d).toUpperCase()}`, { size: 8.5, anchor: 'middle' }) : ''}`; }).join('')}
 <circle cx="${calX(calStart)}" cy="${calY}" r="3" fill="var(--copper)"/>
@@ -262,7 +267,7 @@ ${undated.map((w, i) => { const a = -90 + i * 360 / undated.length; const [x, y]
 ${monoText(undatedC[0], 30, `${undated.length} UNDATED`, { size: 9, anchor: 'middle' })}
 ${monoText(undatedC[0], 218, 'WAITING ON THE NEXT DISCLOSURE', { size: 8.5, anchor: 'middle' })}
 </svg>`;
-  const calendarLead = `${capFirst(words(dated.length))} carry a date inside the next month. The other ${words(undated.length)} wait on a disclosure nobody has scheduled.`;
+  const calendarLead = `${capFirst(words(dated.length))} carry a date, the last of them ${words(calDays - 1)} days after the ${dayMonth(new Date(calStart))} search cutoff. The other ${words(undated.length)} wait on a disclosure nobody has scheduled.`;
   const calendar = `<figure class="figure-block full" id="${FIGURE_IDS.calendar}"><div class="fig-body scroll-x" tabindex="0" role="region" aria-label="Verification calendar, scrolls sideways on narrow screens">${calendarSvg}</div>
     <figcaption><span class="mono sm fig-no">Fig. ${fig('calendar')} — The verification calendar</span>Dated triggers on a day axis from the search cutoff; undated triggers held on their own orbit. Numbers match the cards below — select one to jump to it. The calendar shows what was due as of the ${dayMonth(new Date(calStart))} cutoff; the retrospective follow-ups say what was found later.</figcaption>
   </figure>`;
@@ -285,7 +290,30 @@ ${[1, 2, 3].map((t, i) => ringLabel(hierC, hierC - HIER_RADIUS[t], `${TIER[t].na
   return { orrery, ground, groundLead, corridor, corridorLead, field, fieldLead, calendar, calendarLead, hierarchy, tierCounts, inBeam, pastGate };
 }
 
-export const FIGURES_CSS = `/* explanatory figures (orrery, grounding, corridor, field of view, calendar, hierarchy) */
+/**
+ * PR #3's hero readout: the original window's four headline numbers, each
+ * computed. Placed under the TL;DR, labelled as the original window, so it
+ * reads as the verified-record baseline rather than a repeat of the bullets.
+ */
+export function heroReadout({ records, rungRows, coverageShare, periodLabel, esc }) {
+  const published = rungRows.find(r => r.key === 'published'), operating = rungRows.find(r => r.key === 'operating');
+  const dominant = r => ['High', 'Medium', 'Low'].find(c => r.byConfidence[c] === r.total);
+  const rows = [
+    [String(records.length), `verified records, ${esc(periodLabel)}`],
+    [String(published.total), `published rules — ${dominant(published) ? `all ${dominant(published).toLowerCase()} confidence` : `${published.byConfidence.High} high confidence`}`],
+    [String(operating.total), `claims that something is running — ${operating.byConfidence.High === 0 ? 'none high confidence' : `${operating.byConfidence.High} high confidence`}`],
+    [`${coverageShare.toFixed(2)}%`, 'of the observed window was actually watched'],
+  ];
+  return `<aside class="hero-readout" aria-label="The record at a glance"><p class="mono sm readout-head">Original verified window at a glance</p>${rows.map(([value, text]) => `<div class="readout-row"><b>${value}</b><span>${text}</span></div>`).join('')}</aside>`;
+}
+
+export const FIGURES_CSS = `.hero-readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--space-4);margin:var(--space-4) 0 0;padding-top:var(--space-2);border-top:1px solid var(--rule-structural)}
+.hero-readout .readout-head{grid-column:1/-1;margin:0 0 var(--space-2)}
+.readout-row{min-width:0;padding:var(--space-2) 0;border-top:1px solid var(--rule-hairline)}
+.readout-row b{display:block;font-family:var(--font-display);font-weight:400;font-size:30px;line-height:1.1;color:var(--text-display)}
+.readout-row span{display:block;margin-top:var(--space-1);font-size:14px;line-height:1.4;color:var(--text-support)}
+@media(max-width:640px){.hero-readout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* explanatory figures (orrery, grounding, corridor, field of view, calendar, hierarchy) */
 .content h3.sub{margin-top:var(--gap-section)}
 .fig-body{min-width:0;max-width:100%}
 .scroll-x{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
@@ -331,14 +359,21 @@ export const FIGURES_CSS = `/* explanatory figures (orrery, grounding, corridor,
 @media print{.drift{animation:none}.figure-block .scroll-x>svg{width:100%}}
 `;
 
-/* Orrery focus and readout. Points are ordinary in-page links, so selecting
-   one is handled by the reader workspace like any other record link. */
-export const FIGURES_JS = `(function(){
+/* Orrery readout and hover preview. Selecting a domain in the key filters the
+   evidence ledger; that state belongs to the reader workspace (state.category),
+   which also marks the orrery, so this script only previews on hover/focus and
+   writes the readout. Rung and confidence are shown by their display names. */
+export function figuresJs(RUNGS) {
+  const names = JSON.stringify(Object.fromEntries(RUNGS.map(r => [r.key, r.name])));
+  return `(function(){
 var orrery=document.querySelector('.orrery'),readout=document.getElementById('orb-readout');if(!orrery||!readout)return;
-var initial=readout.innerHTML,focus='all',keys=[].slice.call(document.querySelectorAll('[data-orb-category]'));
-function highlight(cat){focus=cat;orrery.classList.toggle('is-focus',cat!=='all');[].slice.call(orrery.querySelectorAll('.orb-pt')).forEach(function(p){p.classList.toggle('on',p.dataset.category===cat);});keys.forEach(function(k){k.setAttribute('aria-pressed',String(k.dataset.orbCategory===cat));});}
-keys.forEach(function(b){b.addEventListener('click',function(){highlight(focus===b.dataset.orbCategory?'all':b.dataset.orbCategory);});});
-function show(point){var card=document.getElementById(point.getAttribute('href').slice(1));if(!card)return;var key=document.querySelector('[data-orb-category="'+card.dataset.category+'"] .k');var head=card.querySelector('h3');readout.textContent='';var m=document.createElement('span');m.className='mono sm';m.textContent=(card.dataset.rung||'')+' · '+(card.dataset.confidence||'')+(key?' · '+key.textContent:'');var t=document.createElement('span');t.className='t';t.textContent=head?head.textContent:'';readout.appendChild(m);readout.appendChild(t);}
+var RUNG_NAME=${names},initial=readout.innerHTML,keys=[].slice.call(document.querySelectorAll('[data-orb-category]'));
+function pressed(){var on=keys.filter(function(k){return k.getAttribute('aria-pressed')==='true';})[0];return on?on.dataset.orbCategory:'all';}
+function highlight(cat){orrery.classList.toggle('is-focus',cat!=='all');[].slice.call(orrery.querySelectorAll('.orb-pt')).forEach(function(p){p.classList.toggle('on',p.dataset.category===cat);});}
+keys.forEach(function(b){['mouseenter','focus'].forEach(function(ev){b.addEventListener(ev,function(){highlight(b.dataset.orbCategory);});});['mouseleave','blur'].forEach(function(ev){b.addEventListener(ev,function(){highlight(pressed());});});});
+function label(v){return v?v.charAt(0).toUpperCase()+v.slice(1):'';}
+function show(point){var card=document.getElementById(point.getAttribute('href').slice(1));if(!card)return;var key=document.querySelector('[data-orb-category="'+card.dataset.category+'"] .k');var head=card.querySelector('h3');readout.textContent='';var m=document.createElement('span');m.className='mono sm';m.textContent=[RUNG_NAME[card.dataset.rung]||'',label(card.dataset.confidence)+' confidence',key?key.textContent:''].filter(Boolean).join(' · ');var t=document.createElement('span');t.className='t';t.textContent=head?head.textContent:'';readout.appendChild(m);readout.appendChild(t);}
 [].slice.call(orrery.querySelectorAll('.pt')).forEach(function(p){['mouseenter','focus'].forEach(function(ev){p.addEventListener(ev,function(){show(p);});});});
 orrery.addEventListener('mouseleave',function(){readout.innerHTML=initial;});
 })();`;
+}

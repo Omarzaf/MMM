@@ -55,6 +55,10 @@
     if(key==='implementation') {
       $('evidence-filter-status').textContent=(state.category==='all'?'All categories':state.category.replace(/-/g,' '))+' · '+$('type-filter').selectedOptions[0].textContent+' · '+$('confidence-filter').selectedOptions[0].textContent+' · '+$('rung-filter').selectedOptions[0].textContent;
       all('[data-category-button]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.categoryButton===state.category)));
+      // The orrery key is a second view of the same category filter.
+      all('[data-orb-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.orbCategory===state.category)));
+      const orrery=document.querySelector('.orrery');
+      if(orrery){orrery.classList.toggle('is-focus',state.category!=='all');all('.orb-pt',orrery).forEach(p=>p.classList.toggle('on',p.dataset.category===state.category));}
       all('[data-matrix-count]').forEach(count=>{const a=count.closest('a');const n=Number(a.dataset['matrix'+(value('type-filter')==='all'?'All':value('type-filter')==='event'?'Event':'Baseline')]);count.textContent=n;a.setAttribute('aria-label',a.dataset.evidenceCategory.replace(/-/g,' ')+', '+a.dataset.evidenceConfidence+': '+n+' '+(value('type-filter')==='all'?'records':value('type-filter')+' records'));all('[data-dot-type]',a).forEach(dot=>{dot.style.display=value('type-filter')==='all'||dot.dataset.dotType===value('type-filter')?'':'none';});});
     }
   }
@@ -149,6 +153,7 @@
     if(button?.classList.contains('reader-return')){navigate(scenes[state.scene].id);return;}
     if(button?.dataset.storyIndex!==undefined){enterScene(Number(button.dataset.storyIndex));return;}
     if(button?.dataset.storyEmphasis){state.emphasis[button.dataset.scene]=button.dataset.storyEmphasis;renderEmphasis();remember();return;}
+    if(button?.dataset.orbCategory){remember();state.category=state.category===button.dataset.orbCategory?'all':button.dataset.orbCategory;state.pages.implementation=0;renderGroup('implementation');remember();return;}
     if(button?.dataset.categoryButton){remember();clear('implementation');state.category=button.dataset.categoryButton;renderGroup('implementation');navigate('sec-5',{saveDeparting:false});return;}
     if(!link)return;
     let target;try{target=decodeURIComponent(link.getAttribute('href').slice(1));}catch{return;}

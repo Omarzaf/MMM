@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {esc} from './html/format.mjs';
@@ -38,6 +39,11 @@ test('short reading budgets are enforced, with one exact evidence destination pe
 test('short-story numeric claims still agree with the unchanged populations',()=>{
   // Register counts are pinned to the import record, so a re-import updates them through PROVENANCE.md, not here.
   const [,total,verified,unverified]=read('register/PROVENANCE.md').match(/^- Records: (\d+) total, (\d+) Verified, (\d+) Unverified/m).map(Number);
+  const provenance=read('register/PROVENANCE.md');
+  const sha=f=>createHash('sha256').update(fs.readFileSync(path.join(root,'register',f))).digest('hex');
+  for(const f of ['policies.json','content-schema.md'])assert.equal(sha(f),provenance.match(new RegExp('^- sha256 of `'+f.replace('.','\\.')+'`: `([0-9a-f]{64})`','m'))?.[1],f+' sha256 must match PROVENANCE.md');
+  const domains=Number(provenance.match(/^- Records: .*\((\d+) domains\)/m)[1]);
+  assert.equal(new Set(living.register.flatMap(r=>r.domains)).size,domains);
   assert.equal(living.register.length,total);assert.equal(living.register.filter(r=>r.verification==='Verified').length,verified);assert.equal(living.register.filter(r=>r.verification==='Unverified').length,unverified);
   assert.equal(data.events.length,36);assert.equal(data.baselines.length,16);
   assert.equal(living.backfill.events.length,16);assert.equal(living.backfill.events.filter(r=>r.confidence==='Low').length,9);
