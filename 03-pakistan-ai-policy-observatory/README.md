@@ -10,7 +10,7 @@ Open [`index.html`](index.html) locally; its data links resolve to files beside 
 
 > **Local living-edition update — publication pending.** Includes the 51-instrument register, 16 retrospective events, 8 watchlist follow-ups, 8 Punjab events and 7 promises, alongside the unchanged original 52-record / 111-source evidence package. Source CI and internal planning files are excluded. The imported register and its schema remain byte-identical to upstream.
 >
-> Rebuild with `node tools/build_html_report.mjs`, run `node tools/verify_outputs.mjs`, then rebuild once more to incorporate the verification count. Run tests with `node --test tools/*.test.mjs`. The source passed 83 tests and 57 output checks. The dated live URL audit did **not** pass: see [the access report](intermediate/living_link_health_2026-10-09.md).
+> Rebuild with `node tools/build_html_report.mjs`, run `node tools/verify_outputs.mjs`, then rebuild once more to incorporate the verification count. Run tests with `node --test tools/*.test.mjs`. The source passed 92 tests and 59 output checks. The dated live URL audit did **not** pass: see [the access report](intermediate/living_link_health_2026-10-09.md).
 >
 > This copy has not been pushed or deployed. Rebuilding must reproduce its committed HTML.
 
