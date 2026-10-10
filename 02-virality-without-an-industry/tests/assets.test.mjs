@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import manifest from '../assets/hiphop-pakistan/manifest.json' with { type: 'json' };
 import { assetDefinitions, fetchAllAssets, fetchCommonsAsset } from '../tools/fetch-assets.mjs';
@@ -196,8 +197,7 @@ test('rejects non-HTTPS thumbnail URLs before any local reuse or write', async (
 
 test('rejects redirected thumbnail responses outside approved HTTPS hosts', async () => {
   const definition = assetDefinitions[0];
-  const localPath = path.join(projectRoot, manifest[0].variants['960'].path);
-  const backupPath = `${localPath}.test-backup`;
+  const fixtureRoot = await mkdtemp(path.join(tmpdir(), 'hiphop-assets-redirect-'));
   let apiCalls = 0;
   const fetchImpl = async (url) => {
     if (url.includes('/w/api.php')) {
@@ -208,12 +208,18 @@ test('rejects redirected thumbnail responses outside approved HTTPS hosts', asyn
     }
     return response({ bytes: new Uint8Array(), url: 'https://evil.example/redirected.png' });
   };
-  await rename(localPath, backupPath);
   try {
-    await assert.rejects(() => fetchCommonsAsset(definition, fetchImpl), /approved HTTPS hosts/i);
+    // The downloader resolves assets beside its module. Use an empty fixture
+    // project so this test never renames assets read by concurrent test files.
+    const fixtureTools = path.join(fixtureRoot, 'tools');
+    await mkdir(fixtureTools);
+    const fixtureModule = path.join(fixtureTools, 'fetch-assets.mjs');
+    await copyFile(path.join(projectRoot, 'tools', 'fetch-assets.mjs'), fixtureModule);
+    const { fetchCommonsAsset: fetchFixtureAsset } = await import(pathToFileURL(fixtureModule).href);
+    await assert.rejects(() => fetchFixtureAsset(definition, fetchImpl), /approved HTTPS hosts/i);
     assert.equal(apiCalls, 2);
   } finally {
-    await rename(backupPath, localPath);
+    await rm(fixtureRoot, { recursive: true, force: true });
   }
 });
 
