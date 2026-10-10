@@ -14,6 +14,18 @@ export const LIVING_PATHS = {
   punjab: "intermediate/punjab_ai_office.json",
 };
 
+/** The dated living link audit the page reports. Older snapshots stay committed as history. */
+export const LINK_AUDIT_PATH = "intermediate/living_link_health_2026-10-10.json";
+
+/** Load the dated audit and refuse one whose check date does not match its file name. */
+export function loadLinkAudit(root, relative = LINK_AUDIT_PATH) {
+  const audit = readJson(root, relative);
+  const day = audit?.summary?.checked_at_utc?.slice(0, 10);
+  if (!day || !relative.endsWith(`_${day}.json`)) throw new Error(`${relative}: checked_at_utc ${day} does not match the file date`);
+  if (!Array.isArray(audit.results) || audit.results.length !== audit.summary.source_count) throw new Error(`${relative}: result count does not match its summary`);
+  return audit;
+}
+
 export function loadLiving(root, research) {
   const register = readJson(root, LIVING_PATHS.register);
   const backfill = readJson(root, LIVING_PATHS.backfill);

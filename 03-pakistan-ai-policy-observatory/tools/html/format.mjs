@@ -116,3 +116,31 @@ export function roman(value) {
   for (const [size, glyph] of ROMAN) while (n >= size) { out += glyph; n -= size; }
   return out;
 }
+
+/**
+ * Split the register's upstream `last_verified` dates into what each one checked.
+ * The earliest date is the register-wide legal-status check. A later date marks
+ * a record whose cited sources upstream re-opened afterwards (PakTechPolicy's
+ * 10 October 2026 source repair changed links and dates, never a status or
+ * verification label), so it re-checks the links, not legal status.
+ */
+export function registerChecks(register) {
+  const dates = register.map((r) => r.last_verified).sort();
+  const statusDate = dates[0];
+  const linkRechecks = [...new Set(dates.filter((d) => d > statusDate))]
+    .map((date) => ({ date, count: dates.filter((d) => d === date).length }));
+  return { statusDate, linkRechecks };
+}
+
+/** "source links for 15 records were re-checked on 10 October 2026" (joined with "; "), or "". */
+export function linkRecheckPhrase(linkRechecks, dateFormat = (iso) => formatDate(iso, "day")) {
+  return linkRechecks.map(({ date, count }) =>
+    `source links for ${count} ${count === 1 ? "record were" : "records were"} re-checked on ${dateFormat(date)}`).join("; ");
+}
+
+/** Per-record check label: legal status date, plus a later link re-check when there is one. */
+export function recordCheckLabel(record, statusDate, dateFormat = (iso) => formatDate(iso, "day")) {
+  return record.last_verified > statusDate
+    ? `legal status last checked upstream ${dateFormat(statusDate)}; source links re-checked ${dateFormat(record.last_verified)}`
+    : `legal status last checked upstream ${dateFormat(record.last_verified)}`;
+}

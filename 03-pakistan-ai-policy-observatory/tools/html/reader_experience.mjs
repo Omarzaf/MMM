@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // A short reading route and record-linked figures over the unchanged research.
-import { capitalise, esc, formatDate, MONTHS, shortDate, slugify, sourceHref, utcStamp, words } from './format.mjs';
+import { capitalise, esc, formatDate, linkRecheckPhrase, MONTHS, recordCheckLabel, registerChecks, shortDate, slugify, sourceHref, utcStamp, words } from './format.mjs';
 
 export const DESTINATIONS = [
   ['register', 'Register', 'sec-paper'], ['implementation', 'Implementation', 'sec-5'],
@@ -17,7 +17,7 @@ const monthName = iso => MONTHS[Number(iso.slice(5, 7)) - 1];
 export function readerFacts({ living, records, rungRows, report, briefingCount, sourceCount, linkAudit }) {
   if (!report || !Number.isInteger(briefingCount) || !Number.isInteger(sourceCount) || !linkAudit?.summary) throw new Error('Reader facts require the report, briefing and source counts, and the link audit');
   const register = living.register;
-  const verifiedDates = register.map(r => r.last_verified).sort();
+  const checks = registerChecks(register);
   const operating = rungRows.find(r => r.key === 'operating');
   const promises = living.punjab.promises;
   const followups = living.backfill.watchlist_followups ?? [];
@@ -26,7 +26,7 @@ export function readerFacts({ living, records, rungRows, report, briefingCount, 
     asOf: living.asOf,
     register: register.length,
     unverified: register.filter(r => r.verification === 'Unverified').length,
-    verifiedFrom: verifiedDates[0], verifiedTo: verifiedDates.at(-1),
+    statusCheckedOn: checks.statusDate, linkRechecks: checks.linkRechecks,
     records: records.length,
     events: records.filter(r => r.recordType === 'Event').length,
     baselines: records.filter(r => r.recordType === 'Baseline').length,
@@ -49,7 +49,8 @@ export function readerFacts({ living, records, rungRows, report, briefingCount, 
     auditUrls: linkAudit.results.length, auditDay: linkAudit.summary.checked_at_utc.slice(0, 10),
   };
 }
-const verifiedRange = f => f.verifiedFrom === f.verifiedTo ? formatDate(f.verifiedTo, 'day') : `between ${formatDate(f.verifiedFrom, 'day')} and ${formatDate(f.verifiedTo, 'day')}`;
+/** "25 July 2026; 15 records’ source links re-checked 10 October 2026" — link re-checks never extend the legal-status date. */
+const checkedLine = (f, fmt = iso => formatDate(iso, 'day')) => fmt(f.statusCheckedOn) + (f.linkRechecks.length ? '; ' + linkRecheckPhrase(f.linkRechecks, fmt) : '');
 
 export function storyCopy(f) {
   const none = f.operatingHigh === 0 ? `None of those ${words(f.operating)} has high-confidence support.` : `${Words(f.operatingHigh)} of those ${words(f.operating)} ${plural(f.operatingHigh, 'has', 'have')} high-confidence support.`;
@@ -63,7 +64,7 @@ export function storyCopy(f) {
 }
 export function destinationLocations(f) {
   return {
-    register: `Register · ${f.register} instruments · status last checked upstream in ${monthName(f.verifiedTo)}`,
+    register: `Register · ${f.register} instruments · status last checked upstream ${checkedLine(f, iso => `${shortDate(iso)} ${iso.slice(0, 4)}`)}`,
     implementation: `Implementation · ${f.events} events and ${f.baselines} baselines · ${range(f.windowStart, f.windowEnd)}`,
     updates: `Updates · retrospective backfill · ${range(f.backfillFrom, f.backfillTo)}`,
     punjab: `Punjab · press-reported events and promises · evidence as of ${shortDate(f.asOf)}`,
@@ -91,7 +92,7 @@ export function evidenceCells(records) {
 export function storyFigures({ living, records, rungRows }, f) {
   const instruments = living.register;
   const paper = svg('story-paper-art', `${Words(f.register)} instruments, historical verification`, `Each point is one imported instrument: ${f.register - f.unverified} were verified upstream and ${words(f.unverified)} were unverified. Verification dates are historical, not ${monthName(f.asOf)} legal-status checks.`,
-    text(26, 32, `${f.register} INSTRUMENTS · ${monthName(f.verifiedTo).toUpperCase()} STATUS SNAPSHOT`) + instruments.map((r, i) => point(`reg-${r.id}`, `${r.title}; ${r.verification}; checked ${r.last_verified}`, circle(r.verification === 'Unverified' ? 'Low' : 'High', 42 + (i % 13) * 47, 75 + Math.floor(i / 13) * 48, 8), `data-story-mark="paper" data-highlight="${r.verification === 'Unverified' ? 'unverified' : 'verified'}"`)).join('') + text(26, 288, `${f.register - f.unverified} VERIFIED UPSTREAM`, 12) + text(350, 288, `${f.unverified} UNVERIFIED`, 12));
+    text(26, 32, `${f.register} INSTRUMENTS · ${monthName(f.statusCheckedOn).toUpperCase()} STATUS SNAPSHOT`) + instruments.map((r, i) => point(`reg-${r.id}`, `${r.title}; ${r.verification}; ${recordCheckLabel(r, f.statusCheckedOn, iso => iso)}`, circle(r.verification === 'Unverified' ? 'Low' : 'High', 42 + (i % 13) * 47, 75 + Math.floor(i / 13) * 48, 8), `data-story-mark="paper" data-highlight="${r.verification === 'Unverified' ? 'unverified' : 'verified'}"`)).join('') + text(26, 288, `${f.register - f.unverified} VERIFIED UPSTREAM`, 12) + text(350, 288, `${f.unverified} UNVERIFIED`, 12));
   const operation = svg('story-operation-art', `${Words(f.records)} original-window records by lifecycle reading`, `One point per record. ${Words(f.operating)} reported-running records, ${f.operatingHigh === 0 ? 'none' : words(f.operatingHigh)} high confidence. The lifecycle placement is an editorial rule applied to stated status, not an implementation score.`, rungRows.map((r, row) => {
     const y = 45 + row * 53;
     return text(8, y + 4, r.name, 12) + `<line x1="176" y1="${y}" x2="640" y2="${y}" stroke="var(--ink-7)"/>` + r.members.map((m, i) => point(`rec-${m.event_id}`, `${m.normalized_event_title}; ${m.confidence}; ${r.name}`, circle(m.confidence, 189 + i * 13.5, y, 4.8), `data-story-mark="operation" data-highlight="${r.key}"`)).join('');
@@ -154,7 +155,7 @@ export function readerEntrance(ctx) {
   const figures = storyFigures(ctx, f);
   const year = f.asOf.slice(0, 4);
   const captions = {
-    paper: `Each point is one instrument. Solid: verified upstream; dashed: unverified. Status last checked ${verifiedRange(f)}; current availability and legal status are not established here.`,
+    paper: `Each point is one instrument. Solid: verified upstream; dashed: unverified. Status last checked ${checkedLine(f)}. Current availability and legal status are not established here.`,
     operation: `Each point is one original-window record, ${range(f.windowStart, f.windowEnd)}. Fill encodes confidence; rows use the disclosed lifecycle rule. No correspondence to the ${f.register} instruments is implied.`,
     updates: `Retrospective backfill, ${range(f.backfillFrom, f.backfillTo)}. Filled high, hollow medium, dashed low. Month-only dates occupy spans clipped to this axis. Unequal collection coverage prevents event-rate comparisons.`,
     promises: `Reported milestone months, not observed completion dates. Status is evidence found by ${dayMonth(f.asOf)}; absence is not proof of non-delivery. Sources are press and state media.`,
@@ -163,7 +164,7 @@ export function readerEntrance(ctx) {
   const operatingLine = f.operatingHigh === 0 ? `None of those ${words(f.operating)} has high-confidence support.` : `${Words(f.operatingHigh)} of those ${words(f.operating)} ${plural(f.operatingHigh, 'has', 'have')} high-confidence support.`;
   const total = cap(story.length);
   return `<header class="hero reader-hero"><p class="mono sm">Entry III · Pakistan AI Policy Observatory</p><p class="masthead mono sm">Living edition · last updated ${formatDate(f.asOf, 'day')}</p><h1>On paper, and what runs.</h1><p class="reader-deck">Pakistan’s AI and technology policy, read against the evidence of delivery.</p><div class="tldr"><span class="mono sm">TL;DR · 30 seconds</span><ul>
-<li>The register contains ${f.register} instruments; ${words(f.unverified)} remain unverified. Legal status was last checked upstream in ${monthName(f.verifiedTo)}.</li>
+<li>The register contains ${f.register} instruments; ${words(f.unverified)} remain unverified. Legal status was last checked upstream on ${formatDate(f.statusCheckedOn, 'day')}${f.linkRechecks.length ? `; ${linkRecheckPhrase(f.linkRechecks)}, not their legal status` : ''}.</li>
 <li>${Words(f.operating)} of ${f.records} original-window records claim something is operating. ${operatingLine}</li>
 <li>The retrospective backfill adds ${f.backfill} events, compiled after the fact; ${words(f.backfillLow)} ${plural(f.backfillLow, 'has', 'have')} low-confidence evidence.</li>
 <li>Of ${words(f.promises)} Punjab promises, ${words(f.promisesNot)} ${plural(f.promisesNot, 'is', 'are')} not evidenced and ${words(f.promisesPartly)} partly evidenced as of ${dayMonth(f.asOf)}. Missing evidence does not establish non-delivery.</li>

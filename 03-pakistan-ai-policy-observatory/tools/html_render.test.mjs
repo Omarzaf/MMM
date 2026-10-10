@@ -4,7 +4,7 @@ import fs from "node:fs";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { esc } from "./html/format.mjs";
-import { loadLiving } from "./html/living_data.mjs";
+import { loadLinkAudit, loadLiving } from "./html/living_data.mjs";
 import { backfillSection, livingStats, punjabSection, registerSection } from "./html/living_sections.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -13,7 +13,7 @@ const living = loadLiving(fileURLToPath(root), research);
 const stats = livingStats(living);
 const ctx = { num: "I", figNo: "01", asOf: living.asOf, ledgerIds: living.ledgerIds,
   watchIds: living.watchIds, dotFor: () => "", confidenceMark: () => "" };
-const linkAudit = JSON.parse(fs.readFileSync(new URL("intermediate/living_link_health_2026-10-09.json", root)));
+const linkAudit = loadLinkAudit(fileURLToPath(root));
 const registerHtml = (register) => registerSection(register, stats, { ...ctx, provenance: "test fixture", linkAudit });
 
 test("register search covers provisions and escapes record text", () => {

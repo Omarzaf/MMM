@@ -15,7 +15,7 @@
     {
       "host": "www.secp.gov.pk",
       "statuses": [403, 406, 429],
-      "rationale": "SECP pages can reject bot-like requests despite being reachable in a browser."
+      "rationale": "SECP pages can reject bot-like requests despite being reachable in a browser. Re-confirmed 2026-10-10: PakTechPolicy commit 710ab9b (research/access-protection-allowlist.json) records HTTP 403 to curl, including with a browser user agent, while the cited draft cloud adoption guidelines page opened normally in a browser."
     },
     {
       "host": "www.datacenterdynamics.com",
@@ -26,6 +26,11 @@
       "host": "www.brecorder.com",
       "statuses": [403, 406, 429],
       "rationale": "Business Recorder may rate-limit or block automation while allowing interactive access."
+    },
+    {
+      "host": "www.sbp.org.pk",
+      "statuses": [403],
+      "rationale": "State Bank of Pakistan's web application firewall returns HTTP 403 to scripted checks. Confirmed in a browser on 2026-10-10 upstream (PakTechPolicy commit 710ab9b, research/access-protection-allowlist.json): the cited BPRD circular pages opened normally. A 403 here is access protection, not source verification."
     }
   ]
 }

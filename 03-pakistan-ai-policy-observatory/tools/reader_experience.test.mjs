@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {esc} from './html/format.mjs';
-import {loadLiving} from './html/living_data.mjs';
+import {LINK_AUDIT_PATH, loadLinkAudit, loadLiving} from './html/living_data.mjs';
 import {DESTINATIONS, registerCells, evidenceCells, eventTimeline, originalTimeline, promiseBoard, sourceAccess, readerEntrance, readerFacts, storyCopy, evidenceMatrix, workspaceHeader} from './html/reader_experience.mjs';
 import {registerSection, livingStats} from './html/living_sections.mjs';
-import {utcStamp} from './html/format.mjs';
+import {utcStamp, shortDate, registerChecks} from './html/format.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const data=JSON.parse(read('intermediate/research_dataset.json'));
@@ -15,7 +15,10 @@ const living=loadLiving(root,data);
 const records=[...data.events.map(r=>({...r,recordType:'Event'})),...data.baselines.map(r=>({...r,recordType:'Baseline'}))];
 const fullHtml=read('index.html');
 const html=fullHtml.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'');
-const audit=JSON.parse(read('intermediate/living_link_health_2026-10-09.json'));
+const audit=loadLinkAudit(root);
+const auditLabel=shortDate(audit.summary.checked_at_utc)+' '+audit.summary.checked_at_utc.slice(0,4)+' audit';
+// The 9 Oct snapshot stays committed as history; it is the fixture with register HTTP 404s.
+const audit1009=loadLinkAudit(root,'intermediate/living_link_health_2026-10-09.json');
 const rungFixture=recs=>[{key:'operating',name:'Reported running',members:recs.slice(0,6),total:6,byConfidence:{High:0,Medium:6,Low:0}}];
 const ctxFor=(over={})=>({living,records,rungRows:rungFixture(records),report:data.report,briefingCount:14,sourceCount:data.sources.length,linkAudit:audit,...over});
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
@@ -141,10 +144,13 @@ test('register cards carry a dated warning for every source the audit could not 
   for(const [id,issues] of expected){
     const c=card(id);
     assert.equal(count(c,/data-link-warning=/g),issues.length,id);
-    for(const [slot,code] of issues)assert.ok(new RegExp(slot+': [^<]*9 Oct 2026 audit \\('+code+'\\)').test(c),id+' '+slot+' '+code);
+    for(const [slot,code] of issues)assert.ok(new RegExp(slot+': [^<]*'+auditLabel+' \\('+code+'\\)').test(c),id+' '+slot+' '+code);
   }
   for(const r of living.register.filter(r=>!expected.has(r.id)))assert.equal(count(card(r.id),/data-link-warning=/g),0,r.id);
-  assert.match(card('wasl-reference-architecture-2026'),/Primary source: Link not reachable in 9 Oct 2026 audit \(HTTP 404\)/);
+  assert.equal(LINK_AUDIT_PATH,'intermediate/living_link_health_2026-10-10.json');
+  assert.match(card('punjab-transparency-rti-act-2013'),/Primary source: Link could not be checked in 10 Oct 2026 audit \(network error ETIMEDOUT\)/);
+  assert.match(card('secp-cloud-adoption-guidelines-2021-draft'),/Primary source: Automated check blocked in 10 Oct 2026 audit \(HTTP 403\)/);
+  assert.equal(count(card('wasl-reference-architecture-2026'),/data-link-warning=/g),0,'repaired upstream on 10 Oct 2026');
 });
 
 test('source-access rows use the same categories as their filters and only HTTP(S) links',()=>{
@@ -168,8 +174,8 @@ test('living numbers are computed: a perturbed population leaves no stale litera
   for(const stale of ['All 51','9 unverified','All 52','6 running claims','All 16','9 low confidence','51 INSTRUMENTS','9 UNVERIFIED','Fifty-one instruments','Fifty-two','Sixteen events','Six original-window','Seven milestones','Seven reported promises','Eight watchlist','Eight original watch','Five watch','36 events and 16 baselines','52 RECORDS','14 briefing units','All 152','checked 152','111-source','51 instruments','nine remain','adds 16','six are not'])assert.ok(!out.includes(stale),'stale literal: '+stale);
   for(const fresh of ['All 50','8 unverified','All 49','5 running claims','All 15','8 low confidence','50 INSTRUMENTS','42 VERIFIED','8 UNVERIFIED','Fifty instruments','Forty-nine original-window','Fifteen events','Five original-window','Six milestones','Seven watchlist','Four watch items','36 events and 13 baselines','49 RECORDS','13 briefing units','All 151','110-source'])assert.ok(out.includes(fresh),'missing computed value: '+fresh);
   const stats=livingStats({register,backfill,punjab,asOf:living.asOf});
-  const reg=registerSection(register,stats,{num:1,figNo:1,provenance:'x',linkAudit:{...audit,results:audit.results.filter(r=>r.status!==404||r.url!==audit.results.find(x=>x.status===404).url)}});
-  assert.match(reg,/including ten that returned HTTP 404/);
+  const reg=registerSection(register,stats,{num:1,figNo:1,provenance:'x',linkAudit:{...audit1009,results:audit1009.results.filter(r=>r.status!==404||r.url!==audit1009.results.find(x=>x.status===404).url)}});
+  assert.match(reg,/twenty-five register source URLs could not be reached, including ten that returned HTTP 404; three more returned access-protection responses/);
   const js=read('tools/html/reader_workspace.js');
   assert.doesNotMatch(js,/'[^']*\b(51|52|36|16|152|111)\b[^']*'/,'workspace script must read counts from the page');
   assert.doesNotMatch(js,/\/ 05|5 \/ 5|of 5:/);
@@ -183,4 +189,47 @@ test('history restore compares hashes instead of racing a timer, and hidden beat
   assert.doesNotMatch(css,/\.reader-ready \.reader-js-only\{display:flex!important\}/);
   assert.match(css,/\.reader-ready \.reader-js-only:where\(:not\(\[hidden\]\)\)\{display:flex!important\}/);
   assert.match(css,/\.reader-ready :where\(button,p\)\.reader-js-only:where\(:not\(\[hidden\]\)\)\{display:revert!important\}/);
+});
+
+test('register check dates are computed: link re-checks never extend the legal-status date',()=>{
+  const checks=registerChecks(living.register);
+  assert.equal(checks.statusDate,'2026-07-25');
+  assert.deepEqual(checks.linkRechecks,[{date:'2026-10-10',count:15}]);
+  const tldr=html.match(/<div class="tldr">([\s\S]*?)<\/div>/)[1];
+  assert.match(tldr,/Legal status was last checked upstream on 25 July 2026; source links for 15 records were re-checked on 10 October 2026, not their legal status\./);
+  assert.doesNotMatch(html,/last checked upstream in (July|October)/);
+  assert.doesNotMatch(html,/OCTOBER STATUS SNAPSHOT/);
+  assert.match(html,/51 INSTRUMENTS · JULY STATUS SNAPSHOT/);
+  const sec=html.match(/<section id="sec-paper"[^>]*>[\s\S]*?<\/section>/)[0];
+  assert.match(sec,/which confirms the links, not legal status\. This edition did not re-check legal status\./);
+  assert.equal(count(sec,/Verified — legal status last checked upstream 25 July 2026; source links re-checked 10 October 2026|Unverified — legal status last checked upstream 25 July 2026; source links re-checked 10 October 2026/g),15);
+  // With one shared date there is no re-check clause, and that single date is the status date.
+  const flat=living.register.map(r=>({...r,last_verified:'2026-07-25'}));
+  const f=readerFacts(ctxFor({living:{...living,register:flat}}));
+  assert.deepEqual(f.linkRechecks,[]);
+  const out=readerEntrance(ctxFor({living:{...living,register:flat}}));
+  assert.match(out,/Legal status was last checked upstream on 25 July 2026\.<\/li>/);
+  assert.doesNotMatch(out,/re-checked/);
+});
+
+test('the page reports the 10 Oct audit counts, including register URLs that still fail',()=>{
+  const s=audit.summary;
+  assert.equal(audit.results.length,s.source_count);
+  const sec=html.match(/<section id="sec-paper"[^>]*>[\s\S]*?<\/section>/)[0];
+  const reg=audit.results.filter(r=>r.references.some(x=>x.dataset==='register/policies.json'));
+  const failing=reg.filter(r=>!['healthy','allowlisted-waf'].includes(r.category)).length;
+  if(failing)assert.ok(sec.includes('10 October 2026 link audit</a>, '+(failing===3?'three':String(failing))+' register source URL'),'register failures must be stated');
+  assert.ok(html.includes('The 10 October 2026 audit checked '+s.source_count+' unique URLs'));
+  assert.ok(html.includes('living_link_health_2026-10-10.md'));
+  assert.ok(!html.includes('living_link_health_2026-10-09'),'the page points at the newest snapshot only');
+});
+
+test('allowlist policy: SBP and SECP 403 are browser-confirmed; commerce.gov.pk is not allowlisted',()=>{
+  const policy=JSON.parse(read('intermediate/link_health_policy.json'));
+  const byHost=new Map(policy.waf_allowlist.map(e=>[e.host,e]));
+  for(const host of ['www.sbp.org.pk','www.secp.gov.pk']){
+    assert.ok(byHost.get(host)?.statuses.includes(403),host);
+    assert.match(byHost.get(host).rationale,/2026-10-10/);
+  }
+  assert.ok(![...byHost.keys()].some(h=>/commerce\.gov\.pk$/.test(h)),'commerce.gov.pk was never confirmed in a browser');
 });

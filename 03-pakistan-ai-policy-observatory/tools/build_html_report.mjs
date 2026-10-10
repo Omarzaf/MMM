@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadLiving } from './html/living_data.mjs';
+import { loadLinkAudit, loadLiving } from './html/living_data.mjs';
 import { LIVING_CSS, LIVING_JS, backfillSection, livingStats, partMark, punjabSection, readingGuide, registerSection } from './html/living_sections.mjs';
 import { enhanceReaderHtml } from './html/reader_experience.mjs';
 import { formatDate, roman, utcStamp } from './html/format.mjs';
@@ -33,7 +33,7 @@ if (JSON.stringify(data.audit) !== JSON.stringify(audit)) throw new Error('resea
 /* The living edition: register, retrospective backfill and Punjab lane. The
    build stops here if any of them breaks its contract. */
 const living = loadLiving(root, data);
-const linkAudit = JSON.parse(fs.readFileSync(path.join(root, 'intermediate/living_link_health_2026-10-09.json'), 'utf8'));
+const linkAudit = loadLinkAudit(root);
 const livingFacts = livingStats(living);
 const asOfLong = formatDate(living.asOf, 'day');
 

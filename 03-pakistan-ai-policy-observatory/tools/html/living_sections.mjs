@@ -5,7 +5,8 @@
 // the same inputs always produce the same bytes.
 import { DOMAINS } from "../register_contract.mjs";
 import {
-  byChrono, capitalise, codeLabel, esc, formatDate, periodEnd, precisionNote, shortDate, slugify, sourceHref, words,
+  byChrono, capitalise, codeLabel, esc, formatDate, linkRecheckPhrase, periodEnd, precisionNote, recordCheckLabel,
+  registerChecks, shortDate, slugify, sourceHref, words,
 } from "./format.mjs";
 
 const BLANK = 'target="_blank" rel="noopener noreferrer"';
@@ -77,7 +78,7 @@ function backfillBanner(methodNote, lead) {
 --------------------------------------------------------------------------- */
 export function livingStats({ register, backfill, punjab, asOf }) {
   const count = (list, key) => list.reduce((acc, item) => ({ ...acc, [item[key]]: (acc[item[key]] ?? 0) + 1 }), {});
-  const verifiedDates = register.map((r) => r.last_verified).sort();
+  const checks = registerChecks(register);
   return {
     asOf,
     registerTotal: register.length,
@@ -85,8 +86,8 @@ export function livingStats({ register, backfill, punjab, asOf }) {
     registerVerified: register.filter((r) => r.verification === "Verified").length,
     registerDomains: new Set(register.flatMap((r) => r.domains)).size,
     registerByStatus: count(register, "status"),
-    registerVerifiedFrom: verifiedDates[0],
-    registerVerifiedTo: verifiedDates[verifiedDates.length - 1],
+    registerStatusCheckedOn: checks.statusDate,
+    registerLinkRechecks: checks.linkRechecks,
     backfillTotal: backfill.events.length,
     backfillByConfidence: count(backfill.events, "confidence"),
     backfillMonthOnly: backfill.events.filter((e) => e.date_precision !== "day").length,
@@ -191,7 +192,7 @@ ${body}
 
 const REGISTER_DATASET = "register/policies.json";
 
-/** Dated audit notes for register source URLs the 9 October check could not reach. */
+/** Dated audit notes for register source URLs the dated living link audit could not reach. */
 export function registerLinkIssues(audit) {
   if (!audit?.results || !audit?.summary?.checked_at_utc) throw new Error("Register link notes require the dated living link audit");
   const day = audit.summary.checked_at_utc.slice(0, 10);
@@ -212,7 +213,7 @@ export function registerLinkIssues(audit) {
 
 const linkWarning = (slot, kind, note) => `<span class="link-warning mono sm" data-link-warning="${kind}">${esc(slot)}: ${esc(note)}</span>`;
 
-function instrumentCard(record, byId, linkIssues = new Map()) {
+function instrumentCard(record, byId, linkIssues = new Map(), statusDate = record.last_verified) {
   const domains = record.domains.map(slugify);
   const search = [record.id, record.title, record.short_name, record.type, record.issuing_body, record.status, record.summary, ...record.key_provisions, ...record.domains, ...record.affects]
     .join(" ").toLowerCase();
@@ -236,7 +237,7 @@ function instrumentCard(record, byId, linkIssues = new Map()) {
     ${field("Controversy or discrepancy", record.controversy)}
     ${fieldHtml("Related instruments", related.length ? `<span class="source-links">${idLinks(related, (id) => `#reg-${esc(id)}`)}</span>` : "")}
     ${fieldHtml("Secondary sources", record.secondary_sources.length ? `<span class="source-links">${record.secondary_sources.map((url, i) => `<a href="${sourceHref(url)}" ${BLANK}>Source ${i + 1}</a>`).join("")}</span>${record.secondary_sources.map((url, i) => linkIssues.has(url) ? linkWarning(`Source ${i + 1}`, "secondary", linkIssues.get(url)) : "").join("")}` : "")}
-    ${field("Verification", `${record.verification} — last checked upstream ${formatDate(record.last_verified, "day")}`)}
+    ${field("Verification", `${record.verification} — ${recordCheckLabel(record, statusDate)}`)}
   </dl><p class="mono sm machine-id">${esc(record.id)} · ${esc(record.type)} · register</p></details>
 </div>
 </article>`;
@@ -245,20 +246,30 @@ function instrumentCard(record, byId, linkIssues = new Map()) {
 export function registerSection(register, stats, { num, figNo, provenance, linkAudit }) {
   const linkIssues = registerLinkIssues(linkAudit);
   const auditDay = linkAudit.summary.checked_at_utc.slice(0, 10);
-  const register404 = linkAudit.results.filter((r) => r.status === 404 && r.references.some((ref) => ref.dataset === REGISTER_DATASET)).length;
+  const registerResults = linkAudit.results.filter((r) => r.references.some((ref) => ref.dataset === REGISTER_DATASET));
+  const unreachable = registerResults.filter((r) => r.category !== "healthy" && r.category !== "allowlisted-waf");
+  const register404 = unreachable.filter((r) => r.status === 404).length;
+  const blocked = registerResults.filter((r) => r.category === "allowlisted-waf").length;
+  const archived = new Set(register.flatMap((r) => [r.primary_source_url, ...r.secondary_sources]).filter((url) => /^https:\/\/web\.archive\.org\//.test(url))).size;
+  const auditLink = `<a href="./intermediate/living_link_health_${esc(auditDay)}.md">${formatDate(auditDay, "day")} link audit</a>`;
+  const urls = (n) => `${words(n)} register source ${n === 1 ? "URL" : "URLs"}`;
+  const blockedNote = (more) => `${words(blocked)}${more} returned access-protection ${blocked === 1 ? "response" : "responses"} to the automated check`;
+  const accessSentence = unreachable.length
+    ? `In the ${auditLink}, ${urls(unreachable.length)} could not be reached${register404 ? `, including ${words(register404)} that returned HTTP 404` : ""}${blocked ? `; ${blockedNote(" more")}` : ""}. Each affected card names the link and its response.`
+    : blocked
+      ? `In the ${auditLink}, every register source URL responded; ${blockedNote("")}. Each affected card names the link and its response.`
+      : `In the ${auditLink}, every register source URL responded.`;
   const byId = new Set(register.map((r) => r.id));
   const sorted = [...register].sort(byChrono((r) => r.date_enacted, (r) => r.date_precision, (r) => r.id)).reverse();
   const figure = registerFigure(register, figNo);
   const statuses = STATUS_ORDER.filter((s) => stats.registerByStatus[s]);
   const domainCounts = DOMAINS.map((d) => [d, register.filter((r) => r.domains.includes(d)).length]);
-  const verifiedRange = stats.registerVerifiedFrom === stats.registerVerifiedTo
-    ? formatDate(stats.registerVerifiedFrom, "day")
-    : `${formatDate(stats.registerVerifiedFrom, "day")} and ${formatDate(stats.registerVerifiedTo, "day")}`;
+  const rechecks = linkRecheckPhrase(stats.registerLinkRechecks);
   return `<section id="sec-paper">
   <span class="mono num">${num}.</span>
   <h2>What the state has written down</h2>
-  <p class="coverage-caveat">Some source URLs were inaccessible in the <a href="./intermediate/living_link_health_${esc(auditDay)}.md">${formatDate(auditDay, "day")} link audit</a>${register404 ? `, including ${words(register404)} that returned HTTP 404` : ""}; each affected card names the link and its response. The import retains its original sources and historical verification labels; those labels do not establish availability or current legal status on this edition’s date.</p>
-  <p>${capitalise(words(stats.registerTotal))} instruments across ${words(stats.registerDomains)} domains: ${statuses.map((s) => `${stats.registerByStatus[s]} ${s.toLowerCase()}`).join(", ")}. They come from the PakTechPolicy register, imported byte-for-byte (${esc(provenance)}) rather than re-researched here, and each links its primary source. Register records were last verified upstream on ${verifiedRange}; this edition did not re-check their legal status.</p>
+  <p class="coverage-caveat">${accessSentence} The import carries upstream’s cited sources${archived ? `, ${words(archived)} of them Internet Archive captures of the original official URLs,` : ""} and its historical verification labels; those labels do not establish availability or current legal status on this edition’s date.</p>
+  <p>${capitalise(words(stats.registerTotal))} instruments across ${words(stats.registerDomains)} domains: ${statuses.map((s) => `${stats.registerByStatus[s]} ${s.toLowerCase()}`).join(", ")}. They come from the PakTechPolicy register, imported byte-for-byte (${esc(provenance)}) rather than re-researched here, and each links its primary source. Legal status was last checked upstream on ${formatDate(stats.registerStatusCheckedOn, "day")}${rechecks ? `; ${rechecks}, which confirms the links, not legal status` : ""}. This edition did not re-check legal status.</p>
   ${figure.html}
   ${note("On reading the register", "A status records what an instrument’s own source says about legal effect. It is not evidence that anything under it is funded, staffed or running — that is the question Part two asks.")}
   <noscript><p class="mono sm">Filtering is unavailable without JavaScript; all ${register.length} instruments remain readable below.</p></noscript>
@@ -269,7 +280,7 @@ export function registerSection(register, stats, { num, figNo, provenance, linkA
   </div>
   <p class="explorer-count mono sm" aria-live="polite" aria-atomic="true"><span id="reg-count">${register.length}</span> of ${register.length} instruments shown · newest first</p>
   <p class="empty-state" id="reg-empty" hidden>No instrument matches the current filters. <button type="button" id="reg-reset">Clear filters</button></p>
-  <div class="instruments">${sorted.map((r) => instrumentCard(r, byId, linkIssues)).join("")}</div>
+  <div class="instruments">${sorted.map((r) => instrumentCard(r, byId, linkIssues, stats.registerStatusCheckedOn)).join("")}</div>
 </section>`;
 }
 
