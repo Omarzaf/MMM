@@ -10,7 +10,7 @@ Open [`index.html`](index.html) locally; its data links resolve to files beside 
 
 > **Local living-edition update — publication pending.** Includes the 51-instrument register, 16 retrospective events, 8 watchlist follow-ups, 8 Punjab events and 7 promises, alongside the unchanged original 52-record / 111-source evidence package. Source CI and internal planning files are excluded. The imported register and its schema remain byte-identical to upstream.
 >
-> Rebuild with `node tools/build_html_report.mjs`, run `node tools/verify_outputs.mjs`, then rebuild once more to incorporate the verification count. Run tests with `node --test tools/*.test.mjs`. The source passed 95 tests and 59 output checks. The register is the repaired upstream import (`710ab9b`). The 10 October URL audit is still not clean: three register URLs could not be reached. See [the access report](intermediate/living_link_health_2026-10-10.md); the [9 October report](intermediate/living_link_health_2026-10-09.md) is kept as history.
+> Rebuild with `node tools/build_html_report.mjs`, run `node tools/verify_outputs.mjs`, then rebuild once more to incorporate the verification count. Run tests with `node --test tools/*.test.mjs`. The source passed 100 tests and 59 output checks. The register is the reconciled upstream import (`613e727`): 41 Verified, 10 Unverified. The 10 October URL audit is still not clean: three register URLs could not be reached. See [the access report](intermediate/living_link_health_2026-10-10.md); the [9 October report](intermediate/living_link_health_2026-10-09.md) is kept as history.
 >
 > This copy has not been pushed or deployed. Rebuilding must reproduce its committed HTML.
 
@@ -50,7 +50,7 @@ The combined Entry III adds a searchable **51-instrument register**, **16 retros
 
 | Living input | Boundary |
 | --- | --- |
-| [Register](register/policies.json), [provenance](register/PROVENANCE.md) and [schema](register/content-schema.md) | Byte-identical PakTechPolicy import at commit `710ab9b` (10 October 2026 source repair); changes land upstream first. Legal status was last checked upstream on 25 July 2026, not reverified for this edition; source links for 15 records were re-checked upstream on 10 October 2026. |
+| [Register](register/policies.json), [provenance](register/PROVENANCE.md) and [schema](register/content-schema.md) | Byte-identical PakTechPolicy import at commit `613e727` (10 October 2026 source repair reconciled with upstream main, which marks the Sindh RTI Act Unverified); changes land upstream first. Legal status was last checked upstream on 25 July 2026, not reverified for this edition; source links for 15 records were re-checked upstream on 10 October 2026. |
 | [Backfill](intermediate/backfill_2026-09-03_to_2026-10-09.json) and [research notes](intermediate/backfill_notes.md) | Retrospective backfill, not continuous monitoring. Nine of sixteen events have Low confidence; blocked sources and coverage limits remain visible. |
 | [Punjab lane](intermediate/punjab_ai_office.json) and [research notes](intermediate/punjab_notes.md) | Press evidence, including state media; official provincial pages were unavailable. Promises retain attribution and separate delivery status. Unverified handles remain unlinked. |
 
@@ -64,6 +64,8 @@ node tools/verify_outputs.mjs
 node tools/build_html_report.mjs
 node --test tools/*.test.mjs
 ```
+
+The research view also carries the six explanatory figures first drawn for the original window: an orrery of all 52 records above the ledger, what each rung stands on and the procurement corridor beside the ladder, the field of view beside the observed window, the verification calendar over the watchlist, and the source hierarchy in method. Each is computed from the dataset and described in text.
 
 The reader keeps one short scene visible at a time, opens plotted marks at their exact evidence dossiers, and paginates research results in groups of 12. Mobile navigation, browser Back and a no-JavaScript full-text fallback preserve access to the underlying record. The source-access view uses the dated 10 October audit; it makes no live requests.
 
