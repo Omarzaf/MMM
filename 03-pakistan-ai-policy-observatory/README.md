@@ -10,7 +10,7 @@ Open [`index.html`](index.html) locally; its data links resolve to files beside 
 
 > **Local living-edition update — publication pending.** Includes the 51-instrument register, 16 retrospective events, 8 watchlist follow-ups, 8 Punjab events and 7 promises, alongside the unchanged original 52-record / 111-source evidence package. Source CI and internal planning files are excluded. The imported register and its schema remain byte-identical to upstream.
 >
-> Rebuild with `node tools/build_html_report.mjs`, run `node tools/verify_outputs.mjs`, then rebuild once more to incorporate the verification count. Run tests with `node --test tools/*.test.mjs`. The source passed 92 tests and 59 output checks. The dated live URL audit did **not** pass: see [the access report](intermediate/living_link_health_2026-10-09.md).
+> Rebuild with `node tools/build_html_report.mjs`, run `node tools/verify_outputs.mjs`, then rebuild once more to incorporate the verification count. Run tests with `node --test tools/*.test.mjs`. The source passed 95 tests and 59 output checks. The register is the repaired upstream import (`710ab9b`). The 10 October URL audit is still not clean: three register URLs could not be reached. See [the access report](intermediate/living_link_health_2026-10-10.md); the [9 October report](intermediate/living_link_health_2026-10-09.md) is kept as history.
 >
 > This copy has not been pushed or deployed. Rebuilding must reproduce its committed HTML.
 
@@ -50,7 +50,7 @@ The combined Entry III adds a searchable **51-instrument register**, **16 retros
 
 | Living input | Boundary |
 | --- | --- |
-| [Register](register/policies.json), [provenance](register/PROVENANCE.md) and [schema](register/content-schema.md) | Byte-identical PakTechPolicy import at commit `0e8c6ea`; changes land upstream first. Legal status was last checked upstream on 25 July 2026, not reverified for this edition. |
+| [Register](register/policies.json), [provenance](register/PROVENANCE.md) and [schema](register/content-schema.md) | Byte-identical PakTechPolicy import at commit `710ab9b` (10 October 2026 source repair); changes land upstream first. Legal status was last checked upstream on 25 July 2026, not reverified for this edition; source links for 15 records were re-checked upstream on 10 October 2026. |
 | [Backfill](intermediate/backfill_2026-09-03_to_2026-10-09.json) and [research notes](intermediate/backfill_notes.md) | Retrospective backfill, not continuous monitoring. Nine of sixteen events have Low confidence; blocked sources and coverage limits remain visible. |
 | [Punjab lane](intermediate/punjab_ai_office.json) and [research notes](intermediate/punjab_notes.md) | Press evidence, including state media; official provincial pages were unavailable. Promises retain attribution and separate delivery status. Unverified handles remain unlinked. |
 
@@ -65,14 +65,14 @@ node tools/build_html_report.mjs
 node --test tools/*.test.mjs
 ```
 
-The reader keeps one short scene visible at a time, opens plotted marks at their exact evidence dossiers, and paginates research results in groups of 12. Mobile navigation, browser Back and a no-JavaScript full-text fallback preserve access to the underlying record. The source-access view uses the dated 9 October audit; it makes no live requests.
+The reader keeps one short scene visible at a time, opens plotted marks at their exact evidence dossiers, and paginates research results in groups of 12. Mobile navigation, browser Back and a no-JavaScript full-text fallback preserve access to the underlying record. The source-access view uses the dated 10 October audit; it makes no live requests.
 
 The verifier runs register, backfill and Punjab contracts, validates cross-references, and checks every rendered record anchor, counts, retrospective labels, coverage caveats, month-only dates, unverified disclosures, promise statuses and attribution, and embedded scripts. Negative fixtures exercise these gates. CI runs the entire Node test suite.
 
 For an explicitly requested live audit of the new material:
 
 ```bash
-node tools/check_link_health.mjs --living-only --output tmp/link-health/living-2026-10-09.json
+node tools/check_link_health.mjs --living-only --output tmp/link-health/living-2026-10-10.json
 ```
 
 The extractor covers primary and secondary register URLs, backfill event and watchlist follow-up sources, Punjab actor/handle URLs, events, promise sources and delivery evidence. It checks each exact living URL once and retains every dataset, record ID and field path in the report (152 unique URLs across 201 citation occurrences in this edition). `--include-living` adds the frozen source register; without either flag, the command audits the original 111 sources. These options use the existing URL safety, DNS/redirect and WAF policy checks. Reachability does not establish source quality, current legal status or delivery; WAF and network failures need review.
@@ -200,9 +200,13 @@ When the repository is private, these licenses describe intended publication sco
 
 The consolidated living edition was prepared locally on 2026-10-09. Publication, repository visibility, deployment and scheduled monitoring remain separate approval gates; finished local artifacts do not imply a public release. The DOCX/XLSX and original evidence model retain the frozen 18 August–3 September window.
 
-## Link audit — 9 October 2026
+## Link audit — 10 October 2026
 
-The [complete living-edition audit](intermediate/living_link_health_2026-10-09.md) checked 152 distinct URLs: 123 healthy, 3 allowlisted access-protection responses, 11 HTTP 404s, 12 other HTTP errors and 3 network failures. All failures are in the imported register. The audit returned exit code 1; it is not a clean publication-readiness result. The register remains unchanged pending upstream source review. HTTP access does not establish current legal status or claim accuracy.
+After the repaired register (`710ab9b`) was imported, the [re-run audit](intermediate/living_link_health_2026-10-10.md) checked the same 152 distinct URLs: 146 healthy, 3 allowlisted access-protection responses (SECP, HTTP 403), 0 HTTP 404s, 0 other HTTP errors and 3 network failures. All three failures are register URLs: the PTA telecom framework PDF (a TLS certificate-chain error in Node; curl received HTTP 200) and the Punjab and KP RTI Act PDFs (timeouts). The page names each one. The command exits 0 because it counts network failures as transient, so this is still not a fully clean result. `www.sbp.org.pk` was added to the access-protection allowlist after upstream browser confirmation on 2026-10-10; `www.commerce.gov.pk` was not. To make the page use a newer snapshot, change `LINK_AUDIT_PATH` in `tools/html/living_data.mjs`.
+
+## Link audit — 9 October 2026 (history)
+
+The [complete living-edition audit](intermediate/living_link_health_2026-10-09.md) checked 152 distinct URLs: 123 healthy, 3 allowlisted access-protection responses, 11 HTTP 404s, 12 other HTTP errors and 3 network failures. All failures are in the imported register. The audit returned exit code 1; it is not a clean publication-readiness result. The register was unchanged at the time, pending upstream source review. HTTP access does not establish current legal status or claim accuracy.
 
 ## Local implementation handoff
 
