@@ -1,0 +1,66 @@
+name: Verify research packages
+
+'on':
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  virality:
+    name: Entry II offline checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: 02-virality-without-an-industry
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, verified 2026-10-10
+        with:
+          persist-credentials: false
+      - name: Use Node.js 22
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6, verified 2026-10-10
+        with:
+          node-version: '22'
+      - name: Build reader
+        run: |
+          node tools/build-site.mjs
+          node tools/prepare-article.mjs
+      - name: Test source and reader
+        run: node --test tests/*.test.mjs
+      - name: Verify built reader
+        run: node tools/verify-site.mjs
+
+  observatory:
+    name: Entry III offline checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: 03-pakistan-ai-policy-observatory
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, verified 2026-10-10
+        with:
+          persist-credentials: false
+      - name: Use Node.js 22
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6, verified 2026-10-10
+        with:
+          node-version: '22'
+      - name: Check archive verifier availability
+        run: command -v unzip
+      - name: Test research contracts and renderer
+        run: node --test tools/*.test.mjs
+      - name: Build and verify living reader
+        run: |
+          node tools/build_html_report.mjs
+          node tools/verify_outputs.mjs
+          node tools/build_html_report.mjs
